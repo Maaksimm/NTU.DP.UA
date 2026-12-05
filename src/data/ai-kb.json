@@ -1,5 +1,5 @@
 {
-	"_about": "База відповідей AI Student. q - ключові слова й фрази (українською та англійською), a - відповідь українською, en - англійською, l - посилання [назва, адреса]. Посилання на сторінки сайту - відносні, на сайт університету - https://nmu.org.ua/. Після змін: npm run build.",
+	"_about": "База відповідей Students AI. q - ключові слова й фрази (українською та англійською), a - відповідь українською, en - англійською, l - посилання [назва, адреса]. Посилання на сторінки сайту - відносні, на сайт університету - https://nmu.org.ua/. Після змін: npm run build.",
 	"entries": [
 		{
 			"id": "hello",
@@ -14,8 +14,8 @@
 				"hi",
 				"hey"
 			],
-			"a": "Привіт! Я AI Student - помічник студентської платформи World Students. Питайте про розділи сайту, вступ, навчання, чат, акаунт чи студентське життя.",
-			"en": "Hi! I am AI Student, the assistant of the World Students platform. Ask me about the site sections, admission, studies, the chat, your account or student life."
+			"a": "Привіт! Я Students AI - помічник студентської платформи World Students. Питайте про розділи сайту, вступ, навчання, чат, акаунт чи студентське життя.",
+			"en": "Hi! I am Students AI, the assistant of the World Students platform. Ask me about the site sections, admission, studies, the chat, your account or student life."
 		},
 		{
 			"id": "thanks",
@@ -43,8 +43,8 @@
 				"ai student",
 				"ai студент"
 			],
-			"a": "Я AI Student - помічник студентської платформи World Students. Я шукаю відповіді в базі знань і на сторінках цього сайту, даю посилання на потрібний розділ, а за точними даними відсилаю на сайт університету. Не пишіть мені паролі, номери документів чи інші особисті дані - вони мені не потрібні.",
-			"en": "I am AI Student, the assistant of the World Students platform. I search the knowledge base and the pages of this site, link you to the right section and, for exact data, point you to the university website. Please do not send me passwords, document numbers or other personal data - I do not need them.",
+			"a": "Я Students AI - помічник студентської платформи World Students. Я шукаю відповіді в базі знань і на сторінках цього сайту, даю посилання на потрібний розділ, а за точними даними відсилаю на сайт університету. Не пишіть мені паролі, номери документів чи інші особисті дані - вони мені не потрібні.",
+			"en": "I am Students AI, the assistant of the World Students platform. I search the knowledge base and the pages of this site, link you to the right section and, for exact data, point you to the university website. Please do not send me passwords, document numbers or other personal data - I do not need them.",
 			"l": [
 				[
 					"Мапа сайту",

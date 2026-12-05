@@ -1166,7 +1166,7 @@
 		root.classList.remove('is-open')
 		if (noFocus !== true) fab.focus()
 	}
-	// відкрили AI Student - чат згортається
+	// відкрили Students AI - чат згортається
 	document.addEventListener('ntu:panel', function (e) { if (e.detail !== 'chat' && isOpen) shut(true) })
 	fab.addEventListener('click', function () { isOpen ? shut() : open() })
 	close.addEventListener('click', shut)

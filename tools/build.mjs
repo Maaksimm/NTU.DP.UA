@@ -288,8 +288,8 @@ for (const f of listDir(path.join(SRC, 'pages'), '.html')) {
 	pages.push(fm)
 }
 
-/* ---------------------------------------------------------------- AI Student index */
-// assets/data/ai-index.json: розділи кожної сторінки (заголовок + короткий текст) для пошуку AI Student,
+/* ---------------------------------------------------------------- Students AI index */
+// assets/data/ai-index.json: розділи кожної сторінки (заголовок + короткий текст) для пошуку Students AI,
 // плюс база відповідей src/data/ai-kb.json. Генерується з джерел, тож завжди відповідає сайту.
 {
 	const strip = s => s.replace(/<(script|style|svg|iframe|noscript|template)[\s\S]*?<\/\1>/gi, ' ').replace(/<br\s*\/?>/gi, ' ')

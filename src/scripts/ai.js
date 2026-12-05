@@ -1,4 +1,4 @@
-/* AI Student - помічник сайту: коротка розмова, погода та навігація по World Students.
+/* Students AI - помічник сайту: коротка розмова, погода та навігація по World Students.
    1) Погода - Open-Meteo (безкоштовно, без ключа, у браузері); дата/час і приклади - локально.
    2) Якщо доступний серверний помічник - відповідає мовна модель зі знаннями про сайт.
    3) Інакше - локальний модуль: розмовні відповіді + база знань і розділи сторінок.
@@ -138,8 +138,8 @@
 		how: ['Усе чудово, дякую! Сьогодні вже допоміг кільком студентам знайти потрібні сторінки. А як ваші справи?', 'Добре! Працюю без перерв на каву ☕ А у вас як справи?', 'Відмінно, особливо коли є з ким поговорити 🙂 Як ваш день?'],
 		good: ['Радий чути! 🙌 Якщо треба щось знайти на сайті - питайте.', 'Супер! Гарного навчання й легкої сесії 🎓', 'Чудово! Чим можу допомогти?'],
 		bad: ['Мені шкода, що так 😔 Зробіть коротку перерву, випийте води й прогуляйтеся 10 хвилин - це справді допомагає. А якщо хочеться поговорити з іншими студентами, відкрийте чат праворуч унизу.', 'Буває всяке, і це нормально. Спробуйте розбити справи на маленькі кроки й почати з найпростішого. Якщо тиснуть дедлайни - зазирніть на сторінку exam-prep.html, там є поради з підготовки.'],
-		who: 'Я AI Student - помічник студентської платформи World Students НТУ «Дніпровська політехніка». Можу трохи поговорити, пожартувати і, головне, допомогти знайти потрібне на сайті: вступ, навчання, розклад, рейтинг, акаунт.',
-		name: 'Мене звати AI Student. А вас?',
+		who: 'Я Students AI - помічник студентської платформи World Students НТУ «Дніпровська політехніка». Можу трохи поговорити, пожартувати і, головне, допомогти знайти потрібне на сайті: вступ, навчання, розклад, рейтинг, акаунт.',
+		name: 'Мене звати Students AI. А вас?',
 		can: 'Я вмію: підтримати коротку розмову, сказати дату й час, порахувати приклад, розповісти жарт, а ще - знайти потрібний розділ сайту.',
 		secret: 'Технічні подробиці роботи платформи (код, сервери, база даних, налаштування помічника) і особисті дані користувачів та команди я не розголошую - це питання безпеки. Можу допомогти знайти потрібне на сайті. Хочете долучитися до команди чи знайшли помилку - напишіть через contact.html.',
 		creator: 'Мене створила команда студентів - авторів World Students. Усіх їх можна побачити на сторінці authors.html.',
@@ -158,8 +158,8 @@
 		how: ['All good, thanks! I have already helped a few students today. How are you?', 'Great! Working without coffee breaks ☕ How are you doing?'],
 		good: ['Glad to hear it! 🙌 Ask me if you need anything on the site.', 'Awesome! Good luck with your studies 🎓'],
 		bad: ['Sorry to hear that 😔 Take a short break, drink some water and walk for 10 minutes - it really helps. If you want to talk to other students, open the chat in the bottom-right corner.'],
-		who: 'I am AI Student, the assistant of the World Students platform of Dnipro University of Technology. I can chat a bit, tell a joke and, most importantly, help you find things on the site.',
-		name: 'My name is AI Student. And yours?',
+		who: 'I am Students AI, the assistant of the World Students platform of Dnipro University of Technology. I can chat a bit, tell a joke and, most importantly, help you find things on the site.',
+		name: 'My name is Students AI. And yours?',
 		can: 'I can chat, tell the date and time, do simple maths, tell a joke and find the right section of the site.',
 		secret: 'I do not share technical details of how the platform works (code, servers, database, assistant settings) or personal data of users and the team - it is a security matter. I can help you find things on the site. Want to join the team or found a bug? Write to us via contact.html.',
 		creator: 'I was made by the student team behind World Students - see authors.html.',
@@ -350,19 +350,20 @@
 	var root = el('div', 'ai')
 	var fab = el('button', 'ai-fab')
 	fab.type = 'button'
-	fab.setAttribute('aria-label', t('Відкрити AI Student'))
+	fab.setAttribute('aria-label', t('Відкрити Students AI'))
 	fab.setAttribute('aria-expanded', 'false')
-	fab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z"/><path d="M19 14l.8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8zM5 15l.6 1.4L7 17l-1.4.6L5 19l-.6-1.4L3 17l1.4-.6z"/></svg><span class="ai-fab__label">AI</span>'
+	var AVATAR = '<img src="assets/img/favicon.svg" alt="" width="64" height="64" decoding="async">'
+	fab.innerHTML = AVATAR + '<span class="ai-fab__label">AI</span>'
 	var panel = el('section', 'ai-panel')
 	panel.hidden = true
 	panel.setAttribute('role', 'dialog')
-	panel.setAttribute('aria-label', 'AI Student')
+	panel.setAttribute('aria-label', 'Students AI')
 	var head = el('header', 'ai-head')
 	var logo = el('span', 'ai-head__logo')
-	logo.innerHTML = fab.querySelector('svg').outerHTML
+	logo.innerHTML = AVATAR
 	head.appendChild(logo)
 	var ht = el('div', 'ai-head__text')
-	ht.appendChild(el('strong', null, 'AI Student'))
+	ht.appendChild(el('strong', null, 'Students AI'))
 	var sub = el('span', 'ai-head__sub', t('Помічник World Students'))
 	ht.appendChild(sub)
 	head.appendChild(ht)
@@ -373,7 +374,7 @@
 	clearBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>'
 	var closeBtn = el('button', 'ai-head__btn', '✕')
 	closeBtn.type = 'button'
-	closeBtn.setAttribute('aria-label', t('Закрити AI Student'))
+	closeBtn.setAttribute('aria-label', t('Закрити Students AI'))
 	head.appendChild(clearBtn)
 	head.appendChild(closeBtn)
 	var log = el('div', 'ai-log')
@@ -386,7 +387,7 @@
 	input.type = 'text'
 	input.maxLength = 300
 	input.placeholder = t('Напишіть повідомлення…')
-	input.setAttribute('aria-label', t('Ваше питання для AI Student'))
+	input.setAttribute('aria-label', t('Ваше питання для Students AI'))
 	var send = el('button', 'ai-send')
 	send.type = 'submit'
 	send.setAttribute('aria-label', t('Надіслати'))
@@ -455,8 +456,8 @@
 	}
 	function greet() {
 		return { text: en()
-			? 'Hi! I am AI Student 👋 We can just chat, and I will help you find anything on World Students: admission, studies, timetable, rating, your account or student life.'
-			: 'Привіт! Я AI Student 👋 Можемо просто поговорити, а ще допоможу знайти будь-що на World Students: вступ, навчання, розклад, рейтинг, акаунт чи студентське життя.' }
+			? 'Hi! I am Students AI 👋 We can just chat, and I will help you find anything on World Students: admission, studies, timetable, rating, your account or student life.'
+			: 'Привіт! Я Students AI 👋 Можемо просто поговорити, а ще допоможу знайти будь-що на World Students: вступ, навчання, розклад, рейтинг, акаунт чи студентське життя.' }
 	}
 	function renderAll() {
 		log.textContent = ''
@@ -511,7 +512,7 @@
 	})
 	clearBtn.addEventListener('click', function () {
 		if (!history.length) return input.focus()
-		(window.NTU_AUTH && window.NTU_AUTH.confirm ? window.NTU_AUTH.confirm(t('Очистити всю розмову з AI Студентом?'), t('Очистити')) : Promise.resolve(window.confirm(t('Очистити всю розмову з AI Студентом?')))).then(function (ok) {
+		(window.NTU_AUTH && window.NTU_AUTH.confirm ? window.NTU_AUTH.confirm(t('Очистити всю розмову зі Students AI?'), t('Очистити')) : Promise.resolve(window.confirm(t('Очистити всю розмову зі Students AI?')))).then(function (ok) {
 			if (!ok) return
 			history = []; save(); renderAll(); input.focus()
 		})
@@ -541,7 +542,7 @@
 	panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); shut(true) } })
 	document.addEventListener('ntu:panel', function (e) { if (e.detail !== 'ai') shut() })
 	document.addEventListener('ntu:lang', function () {
-		fab.setAttribute('aria-label', t('Відкрити AI Student'))
+		fab.setAttribute('aria-label', t('Відкрити Students AI'))
 		if (isOpen) renderAll()
 	})
 
