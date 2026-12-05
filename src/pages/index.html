@@ -55,104 +55,92 @@
 }
 -->
 <main id="main">
-  <section class="hero hero--video">
+  <section class="hero hero--video hero--big">
     <div class="bg-video" aria-hidden="true"><video muted loop playsinline preload="none" poster="assets/video/hero-bg.webp" data-bg-video="assets/video/hero-bg.mp4"></video></div>
-    <div class="container hero-grid">
-      <div class="reveal hero-text-side">
+    <div class="container">
+      <div class="reveal hero-big__text">
         <h1>Студентська платформа <span class="h1-sub">Національного технічного університету «Дніпровська
             політехніка»</span></h1>
         <p class="lead">World Students - безкоштовна платформа від студентів для студентів: вступ, навчання й студентське життя в одному місці.</p>
-        <div class="actions actions__main actions__hero">
-          <a class="btn btn-primary" href="sections.html">Навігація</a>
-          <a class="btn btn-secondary" href="abiturient.html">Абітурієнтам</a>
-          <a class="btn btn-secondary" href="login.html" data-acct-link>Увійти</a>
-        </div>
       </div>
-      <div class="reveal hero-visual-side">
-        <div class="slider slider--tall">
-          <div class="slider__track">
-            <div class="slider__slide is-active">
-              <img src="assets/img/students-team-awards.webp" alt="Команда студентів Дніпровської політехніки з нагородами «Битви вишів»">
-            </div>
-            <div class="slider__slide">
-              <img src="assets/img/studentsFirst.webp" alt="Студентське життя">
-            </div>
-            <div class="slider__slide">
-              <img src="assets/img/ntudp-2022-slide-1.webp" alt="Головний корпус НТУ ДП">
-            </div>
-            <div class="slider__slide">
-              <img src="assets/img/studentsThird.webp" alt="Успішні випускники">
-            </div>
-            <div class="slider__arrow slider__arrow--prev">‹</div>
-            <div class="slider__arrow slider__arrow--next">›</div>
-            <div class="slider__dots"></div>
+      <!-- Великий слайдер: фото кіностудії «Юність» (YouKnow studio), поруч із кожним .jpg лежить .webp -->
+      <div class="reveal slider slider--hero" aria-roledescription="carousel" aria-label="Фото студентського життя">
+        <div class="slider__track">
+          <div class="slider__slide is-active">
+            <img src="assets/img/first-year-day-01.jpg" alt="Першокурсники Дніпровської політехніки на сцені Дня першокурсника" decoding="async">
+            <p class="slider__caption slider__caption--hero"><strong>День першокурсника</strong><span>Фото: кіностудія «Юність»</span></p>
           </div>
+          <div class="slider__slide">
+            <img src="assets/img/halloween-concert-01.jpg" alt="Студентський гурт виступає на концерті Halloween" loading="lazy" decoding="async">
+            <p class="slider__caption slider__caption--hero"><strong>Концерт Halloween</strong><span>Фото: кіностудія «Юність»</span></p>
+          </div>
+          <div class="slider__slide">
+            <img src="assets/img/first-year-day-02.jpg" alt="Танцювальний номер першокурсників" loading="lazy" decoding="async">
+            <p class="slider__caption slider__caption--hero"><strong>День першокурсника</strong><span>Фото: кіностудія «Юність»</span></p>
+          </div>
+          <div class="slider__slide">
+            <img src="assets/img/halloween-concert-02.jpg" alt="Солістки на концерті Halloween" loading="lazy" decoding="async">
+            <p class="slider__caption slider__caption--hero"><strong>Концерт Halloween</strong><span>Фото: кіностудія «Юність»</span></p>
+          </div>
+          <div class="slider__slide">
+            <img src="assets/img/first-year-day-03.jpg" alt="Команда факультету на Дні першокурсника" loading="lazy" decoding="async">
+            <p class="slider__caption slider__caption--hero"><strong>День першокурсника</strong><span>Фото: кіностудія «Юність»</span></p>
+          </div>
+          <div class="slider__slide">
+            <img src="assets/img/halloween-concert-03.jpg" alt="Ведучий концерту Halloween з гарбузом" loading="lazy" decoding="async">
+            <p class="slider__caption slider__caption--hero"><strong>Концерт Halloween</strong><span>Фото: кіностудія «Юність»</span></p>
+          </div>
+          <div class="slider__slide">
+            <img src="assets/img/first-year-day-04.jpg" alt="Ковбойський танець на Дні першокурсника" loading="lazy" decoding="async">
+            <p class="slider__caption slider__caption--hero"><strong>День першокурсника</strong><span>Фото: кіностудія «Юність»</span></p>
+          </div>
+          <div class="slider__slide">
+            <img src="assets/img/first-year-day-05.jpg" alt="Танцювальна четвірка на Дні першокурсника" loading="lazy" decoding="async">
+            <p class="slider__caption slider__caption--hero"><strong>День першокурсника</strong><span>Фото: кіностудія «Юність»</span></p>
+          </div>
+          <div class="slider__arrow slider__arrow--prev">‹</div>
+          <div class="slider__arrow slider__arrow--next">›</div>
+          <div class="slider__dots"></div>
         </div>
       </div>
     </div>
   </section>
+  <!-- chat-promo -->
+  <section class="section chatp" data-chatp aria-labelledby="chatpTitle">
+    <svg class="chatp__mark" viewBox="0 0 220 190" aria-hidden="true">
+      <defs><linearGradient id="chatpGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--chatp-1)"/><stop offset="1" stop-color="var(--chatp-2)"/></linearGradient></defs>
+      <path pathLength="1" style="--n:0" d="M40 20h140a26 26 0 0 1 26 26v66a26 26 0 0 1-26 26H92l-40 34v-34H40a26 26 0 0 1-26-26V46a26 26 0 0 1 26-26Z"/>
+      <path pathLength="1" style="--n:1" d="M52 62h112"/>
+      <path pathLength="1" style="--n:2" d="M52 92h76"/>
+    </svg>
+    <span class="chatp__shape chatp__shape--a" aria-hidden="true"></span>
+    <span class="chatp__shape chatp__shape--b" aria-hidden="true"></span>
+    <span class="chatp__shape chatp__shape--c" aria-hidden="true"></span>
+    <div class="container cdemo-wrap chatp__wrap">
+      <div class="cdemo-copy">
+        <div class="label chatp__label"><i aria-hidden="true"></i>Наживо 24/7</div>
+        <h2 class="chatp__title" id="chatpTitle"><span class="chatp__mask"><span>Студентський чат</span></span> <span class="chatp__mask"><span>World Students</span></span></h2>
+        <p class="lead chatp__lead">Питай про розклад, вступ, гуртожитки чи домашку - студенти Політехніки відповідають у загальному чаті та в особистих повідомленнях. Реакції, GIF, фото й файли.</p>
+        <ul class="chatp__facts">
+          <li><strong data-live="chat" data-live-arg="" aria-live="off">…</strong><span>у загальному чаті</span></li>
+          <li><strong>24/7</strong><span>на будь-якій сторінці сайту</span></li>
+        </ul>
+        <div class="actions chatp__actions"><button type="button" class="btn btn-primary" data-open-chat>Відкрити чат</button><a class="btn btn-secondary" href="register.html" data-acct-link>Приєднатися</a></div>
+      </div>
+      <div class="chatp__stage" data-chatp-tilt>
+        <span class="chatp__block" aria-hidden="true"></span>
+        <div class="cdemo" data-chat-demo aria-label="Приклад розмови в студентському чаті"><div class="cdemo__head"><span class="cdemo__av" aria-hidden="true">WS</span><div><strong>Загальний чат</strong><span>студенти онлайн</span></div></div><div class="cdemo__list"><p class="cdemo__msg cdemo__msg--out">Привіт! Де глянути розклад моєї групи?</p><p class="cdemo__msg cdemo__msg--in">Привіт! 👋 «Студентам → Розклад і календар», там усі факультети.</p><p class="cdemo__msg cdemo__msg--out">А хто вже здавав вишку? Як воно? 😅</p><p class="cdemo__msg cdemo__msg--in">Я! Скину конспект в особисті 📎</p><p class="cdemo__msg cdemo__msg--out">Ви найкращі 💙</p><p class="cdemo__msg cdemo__msg--in">Пиши, якщо що - тут завжди хтось онлайн.</p><span class="cdemo__typing" aria-label="Пише відповідь"><i></i><i></i><i></i></span></div></div>
+        <span class="chatp__badge" aria-hidden="true"><i></i>онлайн</span>
+      </div>
+    </div>
+  </section>
+  <!-- /chat-promo -->
   <section class="stories-section" aria-label="Сторіз студентів">
     <div class="container">
       <div class="stories-head"><h2>Сторіз студентів</h2><a href="student-stories.html">Усі історії →</a></div>
       <div class="stories" data-stories></div>
     </div>
   </section>
-  <!-- news -->
-  <section class="section news-section" id="news">
-    <div class="container">
-      <div class="section-head news-head reveal">
-        <div>
-          <div class="label">Новини <span class="news-new news-new--label">NEW</span></div>
-          <h2>Головне в університеті</h2>
-        </div><a class="btn btn-secondary" href="news.html">Усі новини університету</a>
-      </div>
-      <div class="news-grid">
-        <article class="news-card reveal"><a class="news-card__img"
-            href="news.html#mamai" tabindex="-1" aria-hidden="true">
-            <picture>
-              <source srcset="assets/img/news-mamai.webp" type="image/webp"><img
-                src="assets/img/news-mamai.jpg" alt="" loading="lazy" decoding="async">
-            </picture><span class="news-new">NEW</span>
-          </a>
-          <div class="news-card__body"><time datetime="2026-11-19">19.11.2026</time>
-            <h3><a
-                href="news.html#mamai">У Дніпровській політехніці тестують навігатор «Мамай», який працює без GPS</a></h3>
-            <p>Факультет інформаційних технологій розробив Android-навігатор, що прокладає маршрут і веде водія навіть без сигналу GPS.</p><a class="news-card__more"
-              href="news.html#mamai">Читати далі →</a>
-          </div>
-        </article>
-        <article class="news-card reveal"><a class="news-card__img"
-            href="news.html#ministers" tabindex="-1" aria-hidden="true">
-            <picture>
-              <source srcset="assets/img/news-ministers.webp" type="image/webp"><img
-                src="assets/img/news-ministers.jpg" alt="" loading="lazy" decoding="async">
-            </picture><span class="news-new">NEW</span>
-          </a>
-          <div class="news-card__body"><time datetime="2026-11-16">16.11.2026</time>
-            <h3><a
-                href="news.html#ministers">Дніпровська політехніка на зустрічах із міністрами у Дніпрі</a></h3>
-            <p>Підготовку фахівців для держави обговорили з міністеркою цифрової трансформації, а якість освіти в прифронтовому регіоні - з міністром освіти.</p><a class="news-card__more"
-              href="news.html#ministers">Читати далі →</a>
-          </div>
-        </article>
-        <article class="news-card reveal"><a class="news-card__img"
-            href="news.html#independence-flag" tabindex="-1" aria-hidden="true">
-            <picture>
-              <source srcset="assets/img/news-independence-flag.webp" type="image/webp"><img
-                src="assets/img/news-independence-flag.jpg" alt="" loading="lazy" decoding="async">
-            </picture><span class="news-new">NEW</span>
-          </a>
-          <div class="news-card__body"><time datetime="2026-11-12">12.11.2026</time>
-            <h3><a
-                href="news.html#independence-flag">Випускник подарував Дніпровській політехніці копію Прапора Незалежності</a></h3>
-            <p>Олег Манко, випускник електротехнічного факультету, передав університету одну з тисячі копій прапора, кошти від яких ідуть на потреби Сил оборони.</p><a class="news-card__more"
-              href="news.html#independence-flag">Читати далі →</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-  <!-- /news -->
   <!-- live-stats -->
   <section class="section live-section">
     <div class="container">
@@ -273,6 +261,62 @@
     </div>
   </section>
   <!-- /story -->
+  <!-- news -->
+  <section class="section news-section" id="news">
+    <div class="container">
+      <div class="section-head news-head reveal">
+        <div>
+          <div class="label">Новини <span class="news-new news-new--label">NEW</span></div>
+          <h2>Головне в університеті</h2>
+        </div><a class="btn btn-secondary" href="news.html">Усі новини університету</a>
+      </div>
+      <div class="news-grid">
+        <article class="news-card reveal"><a class="news-card__img"
+            href="news.html#mamai" tabindex="-1" aria-hidden="true">
+            <picture>
+              <source srcset="assets/img/news-mamai.webp" type="image/webp"><img
+                src="assets/img/news-mamai.jpg" alt="" loading="lazy" decoding="async">
+            </picture><span class="news-new">NEW</span>
+          </a>
+          <div class="news-card__body"><time datetime="2026-11-19">19.11.2026</time>
+            <h3><a
+                href="news.html#mamai">У Дніпровській політехніці тестують навігатор «Мамай», який працює без GPS</a></h3>
+            <p>Факультет інформаційних технологій розробив Android-навігатор, що прокладає маршрут і веде водія навіть без сигналу GPS.</p><a class="news-card__more"
+              href="news.html#mamai">Читати далі →</a>
+          </div>
+        </article>
+        <article class="news-card reveal"><a class="news-card__img"
+            href="news.html#ministers" tabindex="-1" aria-hidden="true">
+            <picture>
+              <source srcset="assets/img/news-ministers.webp" type="image/webp"><img
+                src="assets/img/news-ministers.jpg" alt="" loading="lazy" decoding="async">
+            </picture><span class="news-new">NEW</span>
+          </a>
+          <div class="news-card__body"><time datetime="2026-11-16">16.11.2026</time>
+            <h3><a
+                href="news.html#ministers">Дніпровська політехніка на зустрічах із міністрами у Дніпрі</a></h3>
+            <p>Підготовку фахівців для держави обговорили з міністеркою цифрової трансформації, а якість освіти в прифронтовому регіоні - з міністром освіти.</p><a class="news-card__more"
+              href="news.html#ministers">Читати далі →</a>
+          </div>
+        </article>
+        <article class="news-card reveal"><a class="news-card__img"
+            href="news.html#independence-flag" tabindex="-1" aria-hidden="true">
+            <picture>
+              <source srcset="assets/img/news-independence-flag.webp" type="image/webp"><img
+                src="assets/img/news-independence-flag.jpg" alt="" loading="lazy" decoding="async">
+            </picture><span class="news-new">NEW</span>
+          </a>
+          <div class="news-card__body"><time datetime="2026-11-12">12.11.2026</time>
+            <h3><a
+                href="news.html#independence-flag">Випускник подарував Дніпровській політехніці копію Прапора Незалежності</a></h3>
+            <p>Олег Манко, випускник електротехнічного факультету, передав університету одну з тисячі копій прапора, кошти від яких ідуть на потреби Сил оборони.</p><a class="news-card__more"
+              href="news.html#independence-flag">Читати далі →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- /news -->
   <!-- about-university -->
   <section class="section section-soft" id="about-university">
     <div class="container">
