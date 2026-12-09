@@ -2,7 +2,8 @@
 
 /* --- hero: text on top, full-width big slider below --- */
 .hero--big { padding: 48px 0 64px; }
-.hero-big__text { max-width: 860px; margin-bottom: 32px; }
+.hero-big__text { margin-bottom: 32px; text-align: center; }
+.hero-big__text h1 { margin: 0 auto; font-size: clamp(30px, 5.2vw, 72px); line-height: 1.08; letter-spacing: -.02em; }
 .slider--hero { border-radius: 32px; }
 .slider--hero .slider__track { aspect-ratio: auto; height: clamp(340px, 68vh, 720px); }
 .slider--hero .slider__slide img { object-position: center 35%; }
