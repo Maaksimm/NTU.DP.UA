@@ -1,4 +1,4 @@
-/* Students AI - помічник сайту: коротка розмова, погода та навігація по World Students.
+/* Міранда (Students AI) - віртуальна студентка й помічниця сайту: коротка розмова, погода та навігація по World Students.
    1) Погода - Open-Meteo (без ключа, у браузері); дата/час і приклади - локально.
    2) Якщо доступний серверний помічник - відповідає мовна модель зі знаннями про сайт.
    3) Інакше - локальний модуль: розмовні відповіді + база знань і розділи сторінок.
@@ -118,13 +118,13 @@
 			return { text: en() && kb.e.en ? kb.e.en : kb.e.a, links: links, pages: extra, also: true }
 		}
 		if (pages.length && top > 2.2) {
-			return { text: en() ? 'Here is what I found on the site:' : 'Ось що я знайшов на сайті:', pages: pages }
+			return { text: en() ? 'Here is what I found on the site:' : 'Ось що я знайшла на сайті:', pages: pages }
 		}
 		if (kb) return { text: en() && kb.e.en ? kb.e.en : kb.e.a, links: kb.e.l || [] }
 		return {
 			text: en()
 				? 'I could not find an answer on this site. Try rephrasing the question, open the site map or the university news.'
-				: 'Не знайшов відповіді на цьому сайті. Спробуйте переформулювати питання, відкрийте мапу сайту або новини університету.',
+				: 'Не знайшла відповіді на цьому сайті. Спробуйте переформулювати питання, відкрийте мапу сайту або новини університету.',
 			links: [['Мапа сайту', 'sections.html'], ['Новини університету', 'news.html']]
 		}
 	}
@@ -135,11 +135,11 @@
 	function userName() { try { return sessionStorage.getItem(NAME_KEY) || '' } catch (e) { return '' } }
 	function low(s) { return String(s || '').toLowerCase().replace(/[ʼ’`]/g, "'").replace(/\s+/g, ' ').trim() }
 	var UA = {
-		how: ['Усе чудово, дякую! Сьогодні вже допоміг кільком студентам знайти потрібні сторінки. А як ваші справи?', 'Добре! Працюю без перерв на каву ☕ А у вас як справи?', 'Відмінно, особливо коли є з ким поговорити 🙂 Як ваш день?'],
-		good: ['Радий чути! 🙌 Якщо треба щось знайти на сайті - питайте.', 'Супер! Гарного навчання й легкої сесії 🎓', 'Чудово! Чим можу допомогти?'],
+		how: ['Усе чудово, дякую! Сьогодні вже допомогла кільком студентам знайти потрібні сторінки. А як ваші справи?', 'Добре! Працюю без перерв на каву ☕ А у вас як справи?', 'Відмінно, особливо коли є з ким поговорити 🙂 Як ваш день?'],
+		good: ['Рада чути! 🙌 Якщо треба щось знайти на сайті - питайте.', 'Супер! Гарного навчання й легкої сесії 🎓', 'Чудово! Чим можу допомогти?'],
 		bad: ['Мені шкода, що так 😔 Зробіть коротку перерву, випийте води й прогуляйтеся 10 хвилин - це справді допомагає. А якщо хочеться поговорити з іншими студентами, відкрийте чат праворуч унизу.', 'Буває всяке, і це нормально. Спробуйте розбити справи на маленькі кроки й почати з найпростішого. Якщо тиснуть дедлайни - зазирніть на сторінку exam-prep.html, там є поради з підготовки.'],
-		who: 'Я Students AI - помічник студентської платформи World Students НТУ «Дніпровська політехніка». Можу трохи поговорити, пожартувати і, головне, допомогти знайти потрібне на сайті: вступ, навчання, розклад, рейтинг, акаунт.',
-		name: 'Мене звати Students AI. А вас?',
+		who: 'Я Міранда, віртуальна студентка платформи World Students НТУ «Дніпровська політехніка». Я не жива людина, а AI-помічниця. Можу трохи поговорити, пожартувати і, головне, допомогти знайти потрібне на сайті: вступ, навчання, розклад, рейтинг, акаунт.',
+		name: 'Мене звати Міранда. А вас?',
 		can: 'Я вмію: підтримати коротку розмову, сказати дату й час, порахувати приклад, розповісти жарт, а ще - знайти потрібний розділ сайту.',
 		secret: 'Технічні подробиці роботи платформи (код, сервери, база даних, налаштування помічника) і особисті дані користувачів та команди я не розголошую - це питання безпеки. Можу допомогти знайти потрібне на сайті. Хочете долучитися до команди чи знайшли помилку - напишіть через contact.html.',
 		creator: 'Мене створила команда студентів - авторів World Students. Усіх їх можна побачити на сторінці authors.html.',
@@ -158,8 +158,8 @@
 		how: ['All good, thanks! I have already helped a few students today. How are you?', 'Great! Working without coffee breaks ☕ How are you doing?'],
 		good: ['Glad to hear it! 🙌 Ask me if you need anything on the site.', 'Awesome! Good luck with your studies 🎓'],
 		bad: ['Sorry to hear that 😔 Take a short break, drink some water and walk for 10 minutes - it really helps. If you want to talk to other students, open the chat in the bottom-right corner.'],
-		who: 'I am Students AI, the assistant of the World Students platform of Dnipro University of Technology. I can chat a bit, tell a joke and, most importantly, help you find things on the site.',
-		name: 'My name is Students AI. And yours?',
+		who: 'I am Miranda, the virtual student of the World Students platform of Dnipro University of Technology. I am not a real person but an AI assistant. I can chat a bit, tell a joke and, most importantly, help you find things on the site.',
+		name: 'My name is Miranda. And yours?',
 		can: 'I can chat, tell the date and time, do simple maths, tell a joke and find the right section of the site.',
 		secret: 'I do not share technical details of how the platform works (code, servers, database, assistant settings) or personal data of users and the team - it is a security matter. I can help you find things on the site. Want to join the team or found a bug? Write to us via contact.html.',
 		creator: 'I was made by the student team behind World Students - see authors.html.',
@@ -272,7 +272,7 @@
 	function weather(w) {
 		var place = w.city ? geo(w.city) : Promise.resolve({ name: en() ? 'Dnipro' : 'Дніпро', latitude: 48.4647, longitude: 35.0462 })
 		return place.then(function (p) {
-			if (!p) return { text: en() ? 'I could not find that city. Try writing it like “weather in Kyiv”.' : 'Не знайшов такого міста. Спробуйте, наприклад, «погода в Києві» або «погода Львів».' }
+			if (!p) return { text: en() ? 'I could not find that city. Try writing it like “weather in Kyiv”.' : 'Не знайшла такого міста. Спробуйте, наприклад, «погода в Києві» або «погода Львів».' }
 			var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + p.latitude + '&longitude=' + p.longitude +
 				'&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m' +
 				'&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=3&wind_speed_unit=ms'
@@ -350,21 +350,21 @@
 	var root = el('div', 'ai')
 	var fab = el('button', 'ai-fab')
 	fab.type = 'button'
-	fab.setAttribute('aria-label', t('Відкрити Students AI'))
+	fab.setAttribute('aria-label', t('Відкрити чат з Мірандою'))
 	fab.setAttribute('aria-expanded', 'false')
-	var AVATAR = '<img src="assets/img/favicon.svg" alt="" width="64" height="64" decoding="async">'
-	fab.innerHTML = AVATAR + '<span class="ai-fab__label">AI</span>'
+	var AVATAR = '<picture><source srcset="assets/img/miranda.webp" type="image/webp"><img src="assets/img/miranda.jpg" alt="" width="64" height="64" decoding="async"></picture>'
+	fab.innerHTML = AVATAR + '<span class="ai-fab__online" aria-hidden="true"></span>'
 	var panel = el('section', 'ai-panel')
 	panel.hidden = true
 	panel.setAttribute('role', 'dialog')
-	panel.setAttribute('aria-label', 'Students AI')
+	panel.setAttribute('aria-label', t('Міранда'))
 	var head = el('header', 'ai-head')
 	var logo = el('span', 'ai-head__logo')
 	logo.innerHTML = AVATAR
 	head.appendChild(logo)
 	var ht = el('div', 'ai-head__text')
-	ht.appendChild(el('strong', null, 'Students AI'))
-	var sub = el('span', 'ai-head__sub', t('Помічник World Students'))
+	ht.appendChild(el('strong', null, t('Міранда')))
+	var sub = el('span', 'ai-head__sub', t('Віртуальна студентка World Students'))
 	ht.appendChild(sub)
 	head.appendChild(ht)
 	var clearBtn = el('button', 'ai-head__btn')
@@ -374,7 +374,7 @@
 	clearBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>'
 	var closeBtn = el('button', 'ai-head__btn', '✕')
 	closeBtn.type = 'button'
-	closeBtn.setAttribute('aria-label', t('Закрити Students AI'))
+	closeBtn.setAttribute('aria-label', t('Закрити чат з Мірандою'))
 	head.appendChild(clearBtn)
 	head.appendChild(closeBtn)
 	var log = el('div', 'ai-log')
@@ -387,7 +387,7 @@
 	input.type = 'text'
 	input.maxLength = 300
 	input.placeholder = t('Напишіть повідомлення…')
-	input.setAttribute('aria-label', t('Ваше питання для Students AI'))
+	input.setAttribute('aria-label', t('Ваше питання для Міранди'))
 	var send = el('button', 'ai-send')
 	send.type = 'submit'
 	send.setAttribute('aria-label', t('Надіслати'))
@@ -456,8 +456,8 @@
 	}
 	function greet() {
 		return { text: en()
-			? 'Hi! I am Students AI 👋 We can just chat, and I will help you find anything on World Students: admission, studies, timetable, rating, your account or student life.'
-			: 'Привіт! Я Students AI 👋 Можемо просто поговорити, а ще допоможу знайти будь-що на World Students: вступ, навчання, розклад, рейтинг, акаунт чи студентське життя.' }
+			? 'Hi! I am Miranda, the virtual student of World Students 👋 We can just chat, and I will help you find anything on World Students: admission, studies, timetable, rating, your account or student life.'
+			: 'Привіт! Я Міранда, віртуальна студентка World Students 👋 Можемо просто поговорити, а ще допоможу знайти будь-що на World Students: вступ, навчання, розклад, рейтинг, акаунт чи студентське життя.' }
 	}
 	function renderAll() {
 		log.textContent = ''
@@ -512,7 +512,7 @@
 	})
 	clearBtn.addEventListener('click', function () {
 		if (!history.length) return input.focus()
-		(window.NTU_AUTH && window.NTU_AUTH.confirm ? window.NTU_AUTH.confirm(t('Очистити всю розмову зі Students AI?'), t('Очистити')) : Promise.resolve(window.confirm(t('Очистити всю розмову зі Students AI?')))).then(function (ok) {
+		(window.NTU_AUTH && window.NTU_AUTH.confirm ? window.NTU_AUTH.confirm(t('Очистити всю розмову з Мірандою?'), t('Очистити')) : Promise.resolve(window.confirm(t('Очистити всю розмову з Мірандою?')))).then(function (ok) {
 			if (!ok) return
 			history = []; save(); renderAll(); input.focus()
 		})
@@ -542,7 +542,7 @@
 	panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); shut(true) } })
 	document.addEventListener('ntu:panel', function (e) { if (e.detail !== 'ai') shut() })
 	document.addEventListener('ntu:lang', function () {
-		fab.setAttribute('aria-label', t('Відкрити Students AI'))
+		fab.setAttribute('aria-label', t('Відкрити чат з Мірандою'))
 		if (isOpen) renderAll()
 	})
 

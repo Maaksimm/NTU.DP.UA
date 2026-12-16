@@ -103,36 +103,18 @@
       </div>
     </div>
   </section>
-  <!-- chat-promo -->
-  <section class="section chatp" data-chatp aria-labelledby="chatpTitle">
-    <svg class="chatp__mark" viewBox="0 0 220 190" aria-hidden="true">
-      <defs><linearGradient id="chatpGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--chatp-1)"/><stop offset="1" stop-color="var(--chatp-2)"/></linearGradient></defs>
-      <path pathLength="1" style="--n:0" d="M40 20h140a26 26 0 0 1 26 26v66a26 26 0 0 1-26 26H92l-40 34v-34H40a26 26 0 0 1-26-26V46a26 26 0 0 1 26-26Z"/>
-      <path pathLength="1" style="--n:1" d="M52 62h112"/>
-      <path pathLength="1" style="--n:2" d="M52 92h76"/>
-    </svg>
-    <span class="chatp__shape chatp__shape--a" aria-hidden="true"></span>
-    <span class="chatp__shape chatp__shape--b" aria-hidden="true"></span>
-    <span class="chatp__shape chatp__shape--c" aria-hidden="true"></span>
-    <div class="container cdemo-wrap chatp__wrap">
-      <div class="cdemo-copy">
-        <div class="label chatp__label"><i aria-hidden="true"></i>Наживо 24/7</div>
-        <h2 class="chatp__title" id="chatpTitle"><span class="chatp__mask"><span>Студентський чат</span></span> <span class="chatp__mask"><span>World Students</span></span></h2>
-        <p class="lead chatp__lead">Питай про розклад, вступ, гуртожитки чи домашку - студенти Політехніки відповідають у загальному чаті та в особистих повідомленнях. Реакції, GIF, фото й файли.</p>
-        <ul class="chatp__facts">
-          <li><strong data-live="chat" data-live-arg="" aria-live="off">…</strong><span>у загальному чаті</span></li>
-          <li><strong>24/7</strong><span>на будь-якій сторінці сайту</span></li>
-        </ul>
-        <div class="actions chatp__actions"><button type="button" class="btn btn-primary" data-open-chat>Відкрити чат</button><a class="btn btn-secondary" href="register.html" data-acct-link>Приєднатися</a></div>
-      </div>
-      <div class="chatp__stage" data-chatp-tilt>
-        <span class="chatp__block" aria-hidden="true"></span>
-        <div class="cdemo" data-chat-demo aria-label="Приклад розмови в студентському чаті"><div class="cdemo__head"><span class="cdemo__av" aria-hidden="true">WS</span><div><strong>Загальний чат</strong><span>студенти онлайн</span></div></div><div class="cdemo__list"><p class="cdemo__msg cdemo__msg--out">Привіт! Де глянути розклад моєї групи?</p><p class="cdemo__msg cdemo__msg--in">Привіт! 👋 «Студентам → Розклад і календар», там усі факультети.</p><p class="cdemo__msg cdemo__msg--out">А хто вже здавав вишку? Як воно? 😅</p><p class="cdemo__msg cdemo__msg--in">Я! Скину конспект в особисті 📎</p><p class="cdemo__msg cdemo__msg--out">Ви найкращі 💙</p><p class="cdemo__msg cdemo__msg--in">Пиши, якщо що - тут завжди хтось онлайн.</p><span class="cdemo__typing" aria-label="Пише відповідь"><i></i><i></i><i></i></span></div></div>
-        <span class="chatp__badge" aria-hidden="true"><i></i>онлайн</span>
-      </div>
+  <!-- intro -->
+  <section class="section home-intro" aria-labelledby="introTitle">
+    <div class="container home-intro__wrap reveal">
+      <h2 id="introTitle">Що це за сайт</h2>
+      <p class="lead">Ми студенти Дніпровської політехніки. Коли самі вступали, інформацію про університет збирали по шматочках: щось на сайті університету, щось у телеграм-каналах, щось питали в старшокурсників. Тому зробили одне місце, де все це лежить поруч.</p>
+      <p>Якщо ви абітурієнт, почніть з розділу «Абітурієнтам». Там є спеціальності, калькулятор конкурсного бала і пояснення, як проходить вступ 2026 року. Якщо вже навчаєтесь, вам знадобляться розклад, стипендії, гуртожитки та матеріали, якими діляться інші студенти.</p>
+      <p>Є і загальний чат. Заходите, ставите питання, і хтось зі студентів відповідає, зазвичай за кілька хвилин. Якщо в чаті тихо, можна спитати Міранду, нашу віртуальну студентку: кнопка з її фото є внизу ліворуч на кожній сторінці.</p>
+      <p>Ми не офіційний сайт університету і нічого за нього не вирішуємо. Документи, накази й точні дати завжди перевіряйте на <a href="https://nmu.org.ua/" target="_blank" rel="noopener">nmu.org.ua</a>. Хто ми і як працює платформа, розповіли на сторінці <a href="platform.html">«Про платформу»</a>.</p>
+      <div class="actions"><a class="btn btn-primary" href="abiturient.html">Абітурієнтам</a><a class="btn btn-secondary" href="student-info.html">Студентам</a><button type="button" class="btn btn-secondary" data-open-chat>Відкрити чат</button></div>
     </div>
   </section>
-  <!-- /chat-promo -->
+  <!-- /intro -->
   <section class="stories-section" aria-label="Сторіз студентів">
     <div class="container">
       <div class="stories-head"><h2>Сторіз студентів</h2><a href="student-stories.html">Усі історії →</a></div>
@@ -143,8 +125,7 @@
   <section class="section live-section">
     <div class="container">
       <div class="section-head center reveal">
-        <div class="label">Жива статистика</div>
-        <h2>Університет у цифрах - наживо</h2>
+        <h2>Трохи цифр про університет і про нас</h2>
       </div>
       <div class="live-stats">
         <div class="live-card reveal"><span class="live-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"
@@ -152,14 +133,14 @@
               <circle cx="12" cy="12" r="9" />
               <path d="M12 7v5l3 2" />
             </svg></span><strong class="live-card__big">125+ <small>років</small></strong><span
-            class="live-card__cap">історії Дніпровської політехніки - лічильник секунд з 1899 року</span><span
+            class="live-card__cap">Університет відкрився в 1899 році. Лічильник нижче рахує секунди, що минули відтоді.</span><span
             class="live-card__tick" data-live="since" data-live-arg="1899-01-01T00:00:00+02:00" aria-live="off">…</span>
         </div>
         <div class="live-card reveal"><span class="live-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"
               fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 12a8 8 0 0 1-11.7 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12Z" />
             </svg></span><strong class="live-card__big">24/7 <small>чат</small></strong><span
-            class="live-card__cap">повідомлень у студентському чаті платформи - оновлюється наживо</span><span
+            class="live-card__cap">Стільки повідомлень студенти вже написали в нашому чаті. Число оновлюється саме.</span><span
             class="live-card__tick" data-live="chat" data-live-arg="" aria-live="off">…</span></div>
         <div class="live-card reveal"><span class="live-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"
               fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -167,13 +148,13 @@
               <circle cx="9" cy="7" r="4" />
               <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
             </svg></span><strong class="live-card__big">Ми <small>World Students</small></strong><span
-            class="live-card__cap">зареєстрованих користувачів платформи - оновлюється наживо</span><span
+            class="live-card__cap">Стільки людей уже зареєструвалися на платформі. Приєднуйтесь, будемо раді.</span><span
             class="live-card__tick" data-live="users" data-live-arg="" aria-live="off">…</span></div>
         <div class="live-card reveal"><span class="live-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"
               fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6" />
             </svg></span><strong class="live-card__big">47 <small>кафедр</small></strong><span
-            class="live-card__cap">кафедр, що готують фахівців для ключових галузей</span><span class="live-card__tick"
+            class="live-card__cap">На кафедрах готують гірників, енергетиків, айтівців, економістів і юристів.</span><span class="live-card__tick"
             data-live="count" data-live-arg="9|інститутів і факультетів" aria-live="off">…</span></div>
       </div>
     </div>
@@ -182,9 +163,8 @@
   <section class="section ba-section">
     <div class="container">
       <div class="section-head reveal">
-        <div class="label">Наш універ мрії</div>
         <h2>Дніпровська політехніка: зараз і в мріях студентів</h2>
-        <p>Потягніть повзунок, щоб порівняти головний корпус сьогодні з візією оновленого входу до університету. <a
+        <p>Потягніть повзунок: ліворуч головний корпус такий, який він зараз, праворуч вхід до університету, яким його бачать студенти у своїх мріях. <a
             href="campus-dream.html">Дивитись усю візію →</a></p>
       </div>
       <div class="ba reveal" data-ba role="group" aria-label="Порівняння: зараз і візія">
@@ -210,26 +190,25 @@
   <section class="section">
     <div class="container">
       <div class="section-head reveal">
-        <div class="label">Університет у дії</div>
-        <h2>Середовище, де ідеї стають результатом</h2>
+        <h2>Чим живе університет, крім пар</h2>
       </div>
       <div class="story" data-story>
         <div class="story__steps">
-          <div class="story__step is-active" data-story-step="0"><span class="story__kicker">Навчання через дію</span>
-            <h3>Лабораторії, де теорія стає навичкою</h3>
-            <p>Автоматизація, електроніка, ЧПК і цифрове моделювання на практиці.</p>
+          <div class="story__step is-active" data-story-step="0">
+            <h3>Лабораторії</h3>
+            <p>На практичних збирають схеми, програмують верстати з ЧПК і моделюють процеси на комп'ютері. Саме тут стає зрозуміло, навіщо була вся та теорія.</p>
           </div>
-          <div class="story__step" data-story-step="1"><span class="story__kicker">Команди та реальні кейси</span>
-            <h3>Від ідеї до професійної команди</h3>
-            <p>Реальні задачі в командах із партнерами університету.</p>
+          <div class="story__step" data-story-step="1">
+            <h3>Команди</h3>
+            <p>Багато проєктів студенти роблять командами разом із компаніями-партнерами. Задачі там справжні, а не навчальні.</p>
           </div>
-          <div class="story__step" data-story-step="2"><span class="story__kicker">Технологічні партнери</span>
-            <h3>Пітчі, хакатони, стартапи</h3>
-            <p>Пітчі перед компаніями, Student Startup Fund і PolyTECH EDU.</p>
+          <div class="story__step" data-story-step="2">
+            <h3>Пітчі й стартапи</h3>
+            <p>Свою ідею можна показати компаніям на пітчі або подати на грант Student Startup Fund чи PolyTECH EDU.</p>
           </div>
-          <div class="story__step" data-story-step="3"><span class="story__kicker">Досягнення</span>
-            <h3>Талант отримує підтримку</h3>
-            <p>Олімпіади, конкурси, стипендії та міжнародні програми.</p>
+          <div class="story__step" data-story-step="3">
+            <h3>Нагороди</h3>
+            <p>Олімпіади, конкурси, іменні стипендії та навчання за кордоном за обміном. Тих, хто старається, тут помічають.</p>
           </div>
         </div>
         <div class="story__stage">
@@ -264,7 +243,6 @@
     <div class="container">
       <div class="section-head news-head reveal">
         <div>
-          <div class="label">Новини <span class="news-new news-new--label">NEW</span></div>
           <h2>Головне в університеті</h2>
         </div><a class="btn btn-secondary" href="news.html">Усі новини університету</a>
       </div>
@@ -319,7 +297,6 @@
   <section class="section section-soft" id="about-university">
     <div class="container">
       <div class="section-head reveal">
-        <div class="label">Про університет</div>
         <h2>Національний технічний університет «Дніпровська політехніка»</h2>
       </div>
       <figure class="about-photo reveal">
@@ -327,16 +304,11 @@
           loading="lazy" decoding="async" width="1280" height="853">
       </figure>
       <div class="seo-about seo-about--center reveal">
-        <div class="about-milestones">
-          <div class="about-milestone"><strong>2020</strong><span>перші наші сайти та оновлення для студентів</span></div>
-          <div class="about-milestone"><strong>2026</strong><span>працюємо як студентська платформа World Students</span></div>
-        </div>
         <p>Національний технічний університет «Дніпровська політехніка» (НТУ «ДП», Dnipro University of Technology,
           колишній Національний гірничий університет) - один із найстаріших технічних університетів України. Його
           історія почалася в 1899 році з Катеринославського вищого гірничого училища, а головний корпус і сьогодні
           стоїть на проспекті Дмитра Яворницького, 19 у Дніпрі.</p>
         <p>9 інститутів і факультетів, 47 кафедр, 114 освітніх програм - від гірництва й енергетики до ІТ, економіки та права. 19 наукових лабораторій і 17 університетів-партнерів у 10 країнах Європи.</p>
-        <p>World Students - платформа від студентів НТУ «Дніпровська політехніка»: вступ 2026, калькулятор бала, розклад, стипендії, гуртожитки та чат. Офіційні документи - на сайті університету.</p>
         <div class="actions"><a class="btn btn-secondary" href="about.html">Про університет</a><a
             class="btn btn-secondary" href="history.html">Історія з 1899 року</a><a class="btn btn-secondary"
             href="programs.html">Освітні програми</a></div>

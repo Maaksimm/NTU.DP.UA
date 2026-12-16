@@ -8,6 +8,7 @@
 		"i18n-en.js",
 		"chat-config.js",
 		"auth.js",
+		"acct-menu.js",
 		"main.js",
 		"profanity.js",
 		"profile-card.js",

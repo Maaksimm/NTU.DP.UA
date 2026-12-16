@@ -28,13 +28,11 @@
 <div class="auth-form act" data-action-root aria-live="polite">
 <div class="act__state" data-state="loading">
 <div class="act__spin" aria-hidden="true"></div>
-<div class="label">Зачекайте</div>
 <h1 class="act__title">Перевіряємо посилання…</h1>
 <p class="act__text">Це займе лише кілька секунд.</p>
 </div>
 <div class="act__state" data-state="verified" hidden>
 <svg class="act__check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-15"/></svg>
-<div class="label">Пошту підтверджено</div>
 <h2 class="act__title">Вітаємо у World Students!</h2>
 <p class="act__text">Адресу <b data-email></b> успішно підтверджено. Тепер вам доступні всі можливості платформи:</p>
 <ul class="act__perks">
@@ -47,21 +45,18 @@
 </div>
 <div class="act__state" data-state="email-changed" hidden>
 <svg class="act__check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-15"/></svg>
-<div class="label">Пошту змінено</div>
 <h2 class="act__title">Нова адреса підтверджена</h2>
 <p class="act__text">Відтепер входьте з адресою <b data-email></b>. Із міркувань безпеки потрібно увійти ще раз.</p>
 <div class="act__btns"><a class="btn btn-primary" href="login.html">Увійти</a><a class="btn btn-secondary" href="index.html">На головну</a></div>
 </div>
 <div class="act__state" data-state="recovered" hidden>
 <svg class="act__check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-15"/></svg>
-<div class="label">Адресу відновлено</div>
 <h2 class="act__title">Попередню пошту повернуто</h2>
 <p class="act__text">Акаунт знову прив’язано до <b data-email></b>. Якщо адресу змінили не ви, радимо одразу встановити новий пароль.</p>
 <div class="act__btns"><a class="btn btn-primary" href="forgot-password.html">Змінити пароль</a><a class="btn btn-secondary" href="login.html">Увійти</a></div>
 </div>
 <form class="act__state" data-state="reset" novalidate hidden>
 <div class="act__icon" aria-hidden="true">🔑</div>
-<div class="label">Новий пароль</div>
 <h2 class="act__title">Придумайте новий пароль</h2>
 <p class="act__text">Для акаунта <b data-email></b>. Щонайменше 6 символів; краще поєднати літери, цифри й знаки.</p>
 <div class="field"><label for="act-pass">Новий пароль</label><input id="act-pass" name="pass" type="password" required minlength="6" maxlength="128" autocomplete="new-password"></div>
@@ -73,14 +68,12 @@
 </form>
 <div class="act__state" data-state="reset-done" hidden>
 <svg class="act__check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-15"/></svg>
-<div class="label">Готово</div>
 <h2 class="act__title">Пароль змінено</h2>
 <p class="act__text">Тепер увійдіть з новим паролем. Старий пароль більше не діє.</p>
 <div class="act__btns"><a class="btn btn-primary" href="login.html">Увійти</a></div>
 </div>
 <div class="act__state" data-state="error" hidden>
 <div class="act__icon act__icon--warn" aria-hidden="true">!</div>
-<div class="label">Щось пішло не так</div>
 <h2 class="act__title" data-err-title>Посилання недійсне</h2>
 <p class="act__text" data-err-text>Можливо, його вже використано або минув строк дії.</p>
 <div class="act__btns"><button type="button" class="btn btn-primary" data-resend hidden>Надіслати лист ще раз</button><a class="btn btn-primary" href="login.html" data-err-login>Увійти</a><a class="btn btn-secondary" href="index.html">На головну</a></div>

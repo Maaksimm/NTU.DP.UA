@@ -22,10 +22,39 @@
 </div>
 </section>
 
+<!-- chat-promo -->
+<section class="section chatp" data-chatp aria-labelledby="chatpTitle">
+  <svg class="chatp__mark" viewBox="0 0 220 190" aria-hidden="true">
+    <defs><linearGradient id="chatpGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--chatp-1)"/><stop offset="1" stop-color="var(--chatp-2)"/></linearGradient></defs>
+    <path pathLength="1" style="--n:0" d="M40 20h140a26 26 0 0 1 26 26v66a26 26 0 0 1-26 26H92l-40 34v-34H40a26 26 0 0 1-26-26V46a26 26 0 0 1 26-26Z"/>
+    <path pathLength="1" style="--n:1" d="M52 62h112"/>
+    <path pathLength="1" style="--n:2" d="M52 92h76"/>
+  </svg>
+  <span class="chatp__shape chatp__shape--a" aria-hidden="true"></span>
+  <span class="chatp__shape chatp__shape--b" aria-hidden="true"></span>
+  <span class="chatp__shape chatp__shape--c" aria-hidden="true"></span>
+  <div class="container cdemo-wrap chatp__wrap">
+    <div class="cdemo-copy">
+      <h2 class="chatp__title" id="chatpTitle"><span class="chatp__mask"><span>Студентський чат</span></span> <span class="chatp__mask"><span>World Students</span></span></h2>
+      <p class="lead chatp__lead">Питай про розклад, вступ, гуртожитки чи домашку - студенти Політехніки відповідають у загальному чаті та в особистих повідомленнях. Реакції, GIF, фото й файли.</p>
+      <ul class="chatp__facts">
+        <li><strong data-live="chat" data-live-arg="" aria-live="off">…</strong><span>у загальному чаті</span></li>
+        <li><strong>24/7</strong><span>на будь-якій сторінці сайту</span></li>
+      </ul>
+      <div class="actions chatp__actions"><button type="button" class="btn btn-primary" data-open-chat>Відкрити чат</button><a class="btn btn-secondary" href="register.html" data-acct-link>Приєднатися</a></div>
+    </div>
+    <div class="chatp__stage" data-chatp-tilt>
+      <span class="chatp__block" aria-hidden="true"></span>
+      <div class="cdemo" data-chat-demo aria-label="Приклад розмови в студентському чаті"><div class="cdemo__head"><span class="cdemo__av" aria-hidden="true">WS</span><div><strong>Загальний чат</strong><span>студенти онлайн</span></div></div><div class="cdemo__list"><p class="cdemo__msg cdemo__msg--out">Привіт! Де глянути розклад моєї групи?</p><p class="cdemo__msg cdemo__msg--in">Привіт! 👋 «Студентам → Розклад і календар», там усі факультети.</p><p class="cdemo__msg cdemo__msg--out">А хто вже здавав вишку? Як воно? 😅</p><p class="cdemo__msg cdemo__msg--in">Я! Скину конспект в особисті 📎</p><p class="cdemo__msg cdemo__msg--out">Ви найкращі 💙</p><p class="cdemo__msg cdemo__msg--in">Пиши, якщо що - тут завжди хтось онлайн.</p><span class="cdemo__typing" aria-label="Пише відповідь"><i></i><i></i><i></i></span></div></div>
+      <span class="chatp__badge" aria-hidden="true"><i></i>онлайн</span>
+    </div>
+  </div>
+</section>
+<!-- /chat-promo -->
+
 <section class="section">
 <div class="container">
 <div class="panel panel-info reveal">
-<div class="label">Важливо розуміти</div>
 <h2 style="font-size:22px">Студентський проєкт</h2>
 <p>Ми - студентський проєкт: не приймаємо документи й не ухвалюємо рішень від імені університету. Офіційні питання - на
 <a href="contact.html">контакти університету</a> або до приймальної комісії
@@ -37,7 +66,6 @@
 <section class="section section-soft">
 <div class="container">
 <div class="section-head reveal">
-<div class="label">Навіщо ми це робимо</div>
 <h2>Місія платформи</h2>
 </div>
 <div class="grid-3">
@@ -62,7 +90,6 @@
 <section class="section">
 <div class="container">
 <div class="section-head reveal">
-<div class="label">Що вже є на платформі</div>
 <h2>Функції, які ми вже зробили</h2>
 </div>
 <div class="grid-4">
@@ -76,13 +103,11 @@
 <section class="section">
 <div class="container two-col">
 <div class="content reveal">
-<div class="label">Історія ідеї</div>
 <h2>З чого все починалося</h2>
 <p style="color:var(--muted);margin-top:14px">Платформа з'явилася з простого спостереження: студентам Політехніки доводиться збирати потрібну інформацію з десятка місць - сайту університету, чатів груп, соцмереж і розрізнених файлів. Нові студенти губляться в корпусах і термінах, старшокурсники по кілька разів пояснюють одне й те саме.</p>
 <p style="color:var(--muted);margin-top:12px">Тож ми зібрали все корисне в одному місці: матеріали, підготовку до сесії, події, фото й відео.</p>
 </div>
 <div class="panel panel-info reveal">
-<div class="label">Коротко</div>
 <ul class="checklist">
 <li><span>Створена студентами НТУ «Дніпровська політехніка»</span></li>
 <li><span>Відкрита для будь-кого</span></li>
@@ -97,7 +122,6 @@
 <section class="section section-soft">
 <div class="container">
 <div class="section-head reveal">
-<div class="label">Розділи</div>
 <h2>Що ви знайдете на платформі</h2>
 <p>Кожен розділ робить свою частину навчання та студентського життя простішою.</p>
 </div>
@@ -115,7 +139,6 @@
 <section class="section">
 <div class="container">
 <div class="section-head reveal">
-<div class="label">Принципи</div>
 <h2>На чому тримається платформа</h2>
 </div>
 <div class="grid-4">
@@ -130,7 +153,6 @@
 <section class="section section-soft">
 <div class="container two-col">
 <div class="content reveal">
-<div class="label">Дані та приватність</div>
 <h2>Що ми зберігаємо</h2>
 <p style="color:var(--muted);margin-top:14px">Платформа збирає мінімум даних. Ми не вимагаємо реєстрації для перегляду матеріалів, а форми надсилають лише те, що ви самі в них вписали.</p>
 </div>
@@ -148,7 +170,6 @@
 <section class="section">
 <div class="container">
 <div class="section-head reveal">
-<div class="label">Далі</div>
 <h2>Над чим ми працюємо</h2>
 <p>Платформа росте разом зі студентами. Ось напрями, які ми розвиваємо найближчим часом.</p>
 </div>
@@ -166,7 +187,6 @@
 <section class="section section-soft">
 <div class="container">
 <div class="section-head reveal">
-<div class="label">Команда</div>
 <h2>Хто робить платформу</h2>
 <p>Невелика команда студентів-ентузіастів - розробники, дизайнери та контент-менеджери. Познайомся з
  командою на сторінці «Автори».</p>
@@ -180,7 +200,6 @@
 <section class="section">
 <div class="container">
 <div class="section-head reveal">
-<div class="label">FAQ</div>
 <h2>Часті питання про платформу</h2>
 </div>
 <div class="faq-list reveal">
