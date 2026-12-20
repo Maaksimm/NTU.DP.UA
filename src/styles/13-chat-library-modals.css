@@ -101,9 +101,6 @@
 @media(max-width:600px){.vid-grid{grid-template-columns:1fr}}
 
 /* ===== Instagram embed ===== */
-.ig-wrap{max-width:540px;margin:0 auto;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 12px 34px rgba(26,111,196,.1)}
-.ig-wrap iframe{display:block;width:100%;height:calc(min(100vw - 48px,540px) * 1.02);border:0;overflow:hidden}
-.ig-actions{display:flex;justify-content:center;margin-top:22px}
 
 /* ===== Modal ===== */
 .modal{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,16,28,.7);overflow-y:auto}

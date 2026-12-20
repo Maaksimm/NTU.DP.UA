@@ -1,62 +1,362 @@
 [
  {
+  "id": "f-joy",
+  "src": "assets/emoji/f-joy.png",
+  "name": "Сміх до сліз",
+  "group": "Топ"
+ },
+ {
+  "id": "f-rofl",
+  "src": "assets/emoji/f-rofl.png",
+  "name": "Качаюсь від сміху",
+  "group": "Топ"
+ },
+ {
+  "id": "f-heart-eyes",
+  "src": "assets/emoji/f-heart-eyes.png",
+  "name": "Закоханий",
+  "group": "Топ"
+ },
+ {
+  "id": "f-hearts",
+  "src": "assets/emoji/f-hearts.png",
+  "name": "Обіймашки",
+  "group": "Топ"
+ },
+ {
+  "id": "f-holding-tears",
+  "src": "assets/emoji/f-holding-tears.png",
+  "name": "Ледь не плачу",
+  "group": "Топ"
+ },
+ {
+  "id": "f-cry",
+  "src": "assets/emoji/f-cry.png",
+  "name": "Ридаю",
+  "group": "Топ"
+ },
+ {
+  "id": "f-pleading",
+  "src": "assets/emoji/f-pleading.png",
+  "name": "Ну будь ласка",
+  "group": "Топ"
+ },
+ {
+  "id": "f-sunglasses",
+  "src": "assets/emoji/f-sunglasses.png",
+  "name": "Круто",
+  "group": "Топ"
+ },
+ {
+  "id": "f-wink",
+  "src": "assets/emoji/f-wink.png",
+  "name": "Підморгую",
+  "group": "Топ"
+ },
+ {
+  "id": "f-smirk",
+  "src": "assets/emoji/f-smirk.png",
+  "name": "Хитрий",
+  "group": "Топ"
+ },
+ {
+  "id": "f-thinking",
+  "src": "assets/emoji/f-thinking.png",
+  "name": "Думаю",
+  "group": "Топ"
+ },
+ {
+  "id": "f-exploding",
+  "src": "assets/emoji/f-exploding.png",
+  "name": "Мозок вибухнув",
+  "group": "Топ"
+ },
+ {
+  "id": "f-sweat-smile",
+  "src": "assets/emoji/f-sweat-smile.png",
+  "name": "Нервовий сміх",
+  "group": "Топ"
+ },
+ {
+  "id": "f-melting",
+  "src": "assets/emoji/f-melting.png",
+  "name": "Тану",
+  "group": "Топ"
+ },
+ {
+  "id": "f-salute",
+  "src": "assets/emoji/f-salute.png",
+  "name": "Є!",
+  "group": "Топ"
+ },
+ {
+  "id": "f-party-face",
+  "src": "assets/emoji/f-party-face.png",
+  "name": "Свято",
+  "group": "Топ"
+ },
+ {
+  "id": "f-star-struck",
+  "src": "assets/emoji/f-star-struck.png",
+  "name": "Вау",
+  "group": "Топ"
+ },
+ {
+  "id": "f-skull",
+  "src": "assets/emoji/f-skull.png",
+  "name": "Помер від сміху",
+  "group": "Топ"
+ },
+ {
+  "id": "f-clown",
+  "src": "assets/emoji/f-clown.png",
+  "name": "Клоун",
+  "group": "Топ"
+ },
+ {
+  "id": "f-sleeping",
+  "src": "assets/emoji/f-sleeping.png",
+  "name": "Сплю",
+  "group": "Топ"
+ },
+ {
+  "id": "f-nerd",
+  "src": "assets/emoji/f-nerd.png",
+  "name": "Ботан",
+  "group": "Топ"
+ },
+ {
+  "id": "f-hugging",
+  "src": "assets/emoji/f-hugging.png",
+  "name": "Обійми",
+  "group": "Топ"
+ },
+ {
+  "id": "f-eyes",
+  "src": "assets/emoji/f-eyes.png",
+  "name": "Очі",
+  "group": "Топ"
+ },
+ {
+  "id": "f-fire",
+  "src": "assets/emoji/f-fire.png",
+  "name": "Вогонь",
+  "group": "Топ"
+ },
+ {
+  "id": "f-red-heart",
+  "src": "assets/emoji/f-red-heart.png",
+  "name": "Червоне серце",
+  "group": "Топ"
+ },
+ {
+  "id": "f-blue-heart",
+  "src": "assets/emoji/f-blue-heart.png",
+  "name": "Синє серце",
+  "group": "Топ"
+ },
+ {
+  "id": "f-yellow-heart",
+  "src": "assets/emoji/f-yellow-heart.png",
+  "name": "Жовте серце",
+  "group": "Топ"
+ },
+ {
+  "id": "f-sparkles",
+  "src": "assets/emoji/f-sparkles.png",
+  "name": "Блиск",
+  "group": "Топ"
+ },
+ {
+  "id": "f-hundred",
+  "src": "assets/emoji/f-hundred.png",
+  "name": "100",
+  "group": "Топ"
+ },
+ {
+  "id": "f-thumbs-up",
+  "src": "assets/emoji/f-thumbs-up.png",
+  "name": "Клас",
+  "group": "Топ"
+ },
+ {
+  "id": "f-clap",
+  "src": "assets/emoji/f-clap.png",
+  "name": "Оплески",
+  "group": "Топ"
+ },
+ {
+  "id": "f-pray",
+  "src": "assets/emoji/f-pray.png",
+  "name": "Дякую",
+  "group": "Топ"
+ },
+ {
+  "id": "f-heart-hands",
+  "src": "assets/emoji/f-heart-hands.png",
+  "name": "Серце руками",
+  "group": "Топ"
+ },
+ {
+  "id": "f-muscle",
+  "src": "assets/emoji/f-muscle.png",
+  "name": "Сила",
+  "group": "Топ"
+ },
+ {
+  "id": "f-ok",
+  "src": "assets/emoji/f-ok.png",
+  "name": "Ок",
+  "group": "Топ"
+ },
+ {
+  "id": "f-rocket",
+  "src": "assets/emoji/f-rocket.png",
+  "name": "Ракета",
+  "group": "Топ"
+ },
+ {
+  "id": "f-books",
+  "src": "assets/emoji/f-books.png",
+  "name": "Книжки",
+  "group": "Топ"
+ },
+ {
+  "id": "f-coffee",
+  "src": "assets/emoji/f-coffee.png",
+  "name": "Кава",
+  "group": "Топ"
+ },
+ {
+  "id": "f-tree",
+  "src": "assets/emoji/f-tree.png",
+  "name": "Ялинка",
+  "group": "Новий рік"
+ },
+ {
+  "id": "f-santa",
+  "src": "assets/emoji/f-santa.png",
+  "name": "Святий Миколай",
+  "group": "Новий рік"
+ },
+ {
+  "id": "f-snowman",
+  "src": "assets/emoji/f-snowman.png",
+  "name": "Сніговик",
+  "group": "Новий рік"
+ },
+ {
+  "id": "f-snowflake",
+  "src": "assets/emoji/f-snowflake.png",
+  "name": "Сніжинка",
+  "group": "Новий рік"
+ },
+ {
+  "id": "f-gift",
+  "src": "assets/emoji/f-gift.png",
+  "name": "Подарунок",
+  "group": "Новий рік"
+ },
+ {
+  "id": "f-fireworks",
+  "src": "assets/emoji/f-fireworks.png",
+  "name": "Феєрверк",
+  "group": "Новий рік"
+ },
+ {
+  "id": "f-tada",
+  "src": "assets/emoji/f-tada.png",
+  "name": "Хлопавка",
+  "group": "Новий рік"
+ },
+ {
+  "id": "f-clinking",
+  "src": "assets/emoji/f-clinking.png",
+  "name": "Келихи",
+  "group": "Новий рік"
+ },
+ {
+  "id": "f-tangerine",
+  "src": "assets/emoji/f-tangerine.png",
+  "name": "Мандаринка",
+  "group": "Новий рік"
+ },
+ {
+  "id": "f-star",
+  "src": "assets/emoji/f-star.png",
+  "name": "Зірка",
+  "group": "Новий рік"
+ },
+ {
   "id": "k-alien-a",
   "src": "assets/emoji/k-alien-a.png",
-  "name": "Alien A"
+  "name": "Alien A",
+  "group": "Kawaii"
  },
  {
   "id": "k-alien-b",
   "src": "assets/emoji/k-alien-b.png",
-  "name": "Alien B"
+  "name": "Alien B",
+  "group": "Kawaii"
  },
  {
   "id": "k-angry-face",
   "src": "assets/emoji/k-angry-face.png",
-  "name": "Angry Face"
+  "name": "Angry Face",
+  "group": "Kawaii"
  },
  {
   "id": "k-anxious-face-with-sweat",
   "src": "assets/emoji/k-anxious-face-with-sweat.png",
-  "name": "Anxious Face With Sweat"
+  "name": "Anxious Face With Sweat",
+  "group": "Kawaii"
  },
  {
   "id": "k-baby",
   "src": "assets/emoji/k-baby.png",
-  "name": "Baby"
+  "name": "Baby",
+  "group": "Kawaii"
  },
  {
   "id": "k-call-me-hand",
   "src": "assets/emoji/k-call-me-hand.png",
-  "name": "Call Me Hand"
+  "name": "Call Me Hand",
+  "group": "Kawaii"
  },
  {
   "id": "k-face-savoring-food",
   "src": "assets/emoji/k-face-savoring-food.png",
-  "name": "Face Savoring Food"
+  "name": "Face Savoring Food",
+  "group": "Kawaii"
  },
  {
   "id": "k-face-with-monocle",
   "src": "assets/emoji/k-face-with-monocle.png",
-  "name": "Face With Monocle"
+  "name": "Face With Monocle",
+  "group": "Kawaii"
  },
  {
   "id": "k-face-with-raised-eyebrow",
   "src": "assets/emoji/k-face-with-raised-eyebrow.png",
-  "name": "Face With Raised Eyebrow"
+  "name": "Face With Raised Eyebrow",
+  "group": "Kawaii"
  },
  {
   "id": "k-face-with-rolling-eyes",
   "src": "assets/emoji/k-face-with-rolling-eyes.png",
-  "name": "Face With Rolling Eyes"
+  "name": "Face With Rolling Eyes",
+  "group": "Kawaii"
  },
  {
   "id": "k-smiling-cat-with-heart-eyes",
   "src": "assets/emoji/k-smiling-cat-with-heart-eyes.png",
-  "name": "Smiling Cat With Heart Eyes"
+  "name": "Smiling Cat With Heart Eyes",
+  "group": "Kawaii"
  },
  {
   "id": "k-thinking-face-a",
   "src": "assets/emoji/k-thinking-face-a.png",
-  "name": "Thinking Face A"
+  "name": "Thinking Face A",
+  "group": "Kawaii"
  }
 ]

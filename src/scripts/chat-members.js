@@ -112,9 +112,8 @@
 		rows.sort(function (x, y) {
 			var px = cp.isPinned(x.uid) ? 1 : 0, py = cp.isPinned(y.uid) ? 1 : 0
 			if (px !== py) return py - px
-			var ox = a.isOnline(x.s) ? 1 : 0, oy = a.isOnline(y.s) ? 1 : 0
-			if (ox !== oy) return oy - ox
-			return x.n.localeCompare(y.n)
+			// далі - хто був у мережі останнім
+			return ((y.s || 0) - (x.s || 0)) || x.n.localeCompare(y.n)
 		})
 		if (limitNote) { listEl.appendChild(el('p', 'chat-members__hint chat-members__hint--warn', t('Можна закріпити не більше 50 учасників.'))); limitNote = false }
 		var pinnedRows = rows.filter(function (p) { return cp.isPinned(p.uid) })

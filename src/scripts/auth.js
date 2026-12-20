@@ -237,7 +237,7 @@
 			for (var k in u) if (u[k].uid === uid) return Promise.resolve({ n: u[k].name, a: u[k].avatar || '' })
 			return Promise.resolve(null)
 		},
-		signUp: function (name, email, pass, role, subj) {
+		signUp: function (name, email, pass, role, subj, extra) {
 			role = role === 't' ? 't' : 's'
 			subj = role === 't' ? String(subj || '').trim().slice(0, 80) : ''
 			name = String(name || '').trim().replace(/\s+/g, ' ').slice(0, 40)
@@ -250,7 +250,10 @@
 					setSessionFrom(d)
 					return profilePut(session.uid, { n: name, ts: Date.now() })
 				}).then(function () {
-					return dbCall('PATCH', 'profiles/' + encodeURIComponent(session.uid), { role: 's', subj: '' }, true).catch(function () {})
+					var prof = cleanAbout(extra)
+					prof.role = 's'
+					prof.subj = ''
+					return dbCall('PATCH', 'profiles/' + encodeURIComponent(session.uid), prof, true).catch(function () {})
 				}).then(function () {
 					return role === 't' ? requestTeacher(session.uid, name, subj).catch(function () {}) : null
 				}).then(function () {
@@ -534,6 +537,30 @@
 	}
 
 	/* ---------- avatar helper: center-crop to 128x128 JPEG ---------- */
+	/* Дані про себе, які просимо при реєстрації: вік, стать, курс, факультет */
+	api.FACULTIES = [
+		'Електротехнічний факультет', 'Факультет інформаційних технологій', 'Механіко-машинобудівний факультет',
+		'Факультет архітектури, будівництва та землеустрою', 'Фінансово-економічний факультет', 'Факультет менеджменту',
+		'Навчально-науковий інститут природокористування', 'Навчально-науковий інститут природничих наук та технологій',
+		'Навчально-науковий інститут гуманітарних і соціальних наук', 'Навчально-науковий інститут державного управління',
+		'Аспірантура і докторантура', 'Міжгалузевий інститут безперервної освіти'
+	]
+	api.COURSES = ['1', '2', '3', '4', '5', '6', 'Магістратура', 'Аспірантура', 'Абітурієнт', 'Випускник', 'Не з університету']
+	api.COURSE_LABEL = { '1': '1 курс', '2': '2 курс', '3': '3 курс', '4': '4 курс', '5': '5 курс', '6': '6 курс' }
+	api.AGE_MIN = 10
+	api.AGE_MAX = 99
+	// перевірені поля «про мене» (ті самі обмеження, що й у правилах бази)
+	function cleanAbout(x) {
+		x = x || {}
+		var out = {}
+		var age = parseInt(x.age, 10)
+		if (age >= api.AGE_MIN && age <= api.AGE_MAX) out.age = age
+		if (x.g === 'm' || x.g === 'f') out.g = x.g
+		if (api.COURSES.indexOf(x.c) >= 0) out.c = x.c
+		if (api.FACULTIES.indexOf(x.f) >= 0) out.f = x.f
+		return out
+	}
+	api.cleanAbout = cleanAbout
 	/* Предмети, які може обрати викладач */
 	api.SUBJECTS = ['Вища математика', 'Фізика', 'Хімія', 'Програмування', 'Комп’ютерні науки', 'Інформаційні технології', 'Кібербезпека',
 		'Електротехніка', 'Електроенергетика', 'Автоматизація', 'Машинобудування', 'Гірництво', 'Геологія', 'Екологія', 'Будівництво', 'Архітектура',
@@ -1043,6 +1070,14 @@ document.addEventListener('DOMContentLoaded', function () {
 		if (ok && msg && !keep && !/(\.\.\.|…)$/.test(msg)) el._sayTimer = setTimeout(function () { el.textContent = '' }, 5000)
 	}
 
+	/* Реєстрація: списки курсів і факультетів (обов'язкові) */
+	function fillOpts(sel, items, labelFn) {
+		if (!sel) return
+		items.forEach(function (v) { var o = document.createElement('option'); o.value = v; o.textContent = labelFn ? labelFn(v) : t(v); sel.appendChild(o) })
+	}
+	fillOpts(document.querySelector('[data-course-select]'), A.COURSES, function (c) { return t(A.COURSE_LABEL[c] || c) })
+	fillOpts(document.querySelector('[data-faculty-select]'), A.FACULTIES)
+
 	/* Реєстрація: вибір ролі та предмета викладача */
 	var subjSel = document.querySelector('[data-subj-select]')
 	if (subjSel && A.SUBJECTS) {
@@ -1052,6 +1087,9 @@ document.addEventListener('DOMContentLoaded', function () {
 			var tch = (document.querySelector('input[name=role]:checked') || {}).value === 't'
 			subjWrap.hidden = !tch
 			subjSel.required = tch
+			// викладачу курс не потрібен
+			var cw = document.querySelector('[data-course-wrap]')
+			if (cw) { cw.hidden = tch; cw.querySelector('select').required = !tch }
 		}
 		document.querySelectorAll('input[name=role]').forEach(function (r) { r.addEventListener('change', syncRole) })
 		syncRole()
@@ -1085,6 +1123,11 @@ document.addEventListener('DOMContentLoaded', function () {
 					return bad(f.name, t('Ім’я: від 2 до 40 символів, має починатися з літери (дозволені літери, цифри, пробіл, апостроф, дефіс).'))
 				if (window.NTU_isProfane && window.NTU_isProfane(nm)) return bad(f.name, t('Ім’я містить неприпустимі слова.'))
 				if (f.role && f.role.value === 't' && f.subj && !f.subj.value) return bad(f.subj, t('Оберіть предмет, який ви викладаєте.'))
+				var age = parseInt(f.age.value, 10)
+				if (!(age >= A.AGE_MIN && age <= A.AGE_MAX)) return bad(f.age, t('Вкажіть вік від 10 до 99 років.'))
+				if (!f.gender.value) return bad(f.gender, t('Оберіть стать.'))
+				if (f.role.value !== 't' && !f.course.value) return bad(f.course, t('Оберіть курс.'))
+				if (!f.faculty.value) return bad(f.faculty, t('Оберіть факультет або інститут.'))
 			}
 			f.email.value = f.email.value.trim()
 			if (!f.email.value) return bad(f.email, t('Вкажіть email.'))
@@ -1105,7 +1148,7 @@ document.addEventListener('DOMContentLoaded', function () {
 			btn.textContent = t('Зачекайте...')
 			var job
 			if (kind === 'login') job = A.signIn(f.email.value, f.password.value)
-			else if (kind === 'register') job = A.signUp(f.name.value, f.email.value, f.password.value, f.role.value, f.subj ? f.subj.value : '')
+			else if (kind === 'register') job = A.signUp(f.name.value, f.email.value, f.password.value, f.role.value, f.subj ? f.subj.value : '', { age: f.age.value, g: f.gender.value, c: f.role.value === 't' ? '' : f.course.value, f: f.faculty.value })
 			else job = A.resetPassword(f.email.value).then(function () {
 				say(status, t('Якщо така пошта зареєстрована, лист для відновлення вже надіслано.'), true)
 			})

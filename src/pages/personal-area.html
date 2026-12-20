@@ -84,7 +84,8 @@
 <button type="submit" class="btn btn-primary">Показати</button>
 </form>
 <div class="admin-stats__kpis" data-st-kpis></div>
-<div class="admin-stats__chart" data-st-chart role="img" aria-label="Відвідувачі по днях"></div>
+<div class="admin-stats__chartwrap"><div class="admin-stats__chart" data-st-chart role="group" tabindex="0" aria-label="Відвідувачі по днях"></div></div>
+<p class="account__hint admin-stats__chint">Графік гортається: колесо миші, свайп або стрілки на клавіатурі. Наведіть на стовпчик, щоб побачити перегляди.</p>
 <div class="admin-stats__grid" data-st-grid></div>
 <h3 class="role-admin__h">Зареєстровані користувачі, що заходили</h3>
 <div class="role-admin__list" data-st-users></div>
@@ -236,8 +237,12 @@
 <div data-users-list-view>
 <h3 id="usersModalTitle" class="dslider__title">Список користувачів</h3>
 <div class="users__tabs" role="tablist" aria-label="Роль"><button type="button" role="tab" class="users__tab is-active" data-role-tab="s" aria-selected="true">Учні</button><button type="button" role="tab" class="users__tab" data-role-tab="t" aria-selected="false">Викладачі</button></div>
-<div class="users__filters">
+<div class="users__bar">
 <input type="search" data-f="q" maxlength="60" placeholder="Пошук за ім'ям" aria-label="Пошук за ім'ям">
+<select data-f="sort" aria-label="Сортування"><option value="seen">Нещодавно в мережі</option><option value="new">Нові учасники</option><option value="name">За ім'ям</option><option value="rating">За рейтингом</option><option value="reviews">За кількістю відгуків</option><option value="age">За віком</option></select>
+<button type="button" class="btn btn-secondary users__ftoggle" data-f-toggle aria-expanded="false" aria-controls="usersFilters">Фільтри <span class="users__fcount" data-f-count hidden></span></button>
+</div>
+<div class="users__filters" id="usersFilters" hidden>
 <select data-f="status" aria-label="Статус"><option value="">Будь-який статус</option><option value="on">В мережі</option><option value="off">Не в мережі</option></select>
 <select data-f="gender" aria-label="Стать"><option value="">Будь-яка стать</option><option value="m">Чоловік</option><option value="f">Жінка</option></select>
 <span class="users__age"><input type="number" data-f="ageMin" min="10" max="99" placeholder="Вік від" aria-label="Вік від"><input type="number" data-f="ageMax" min="10" max="99" placeholder="до" aria-label="Вік до"></span>
@@ -246,8 +251,7 @@
 <select data-f="faculty" aria-label="Факультет"><option value="">Будь-який факультет</option></select>
 <select data-f="contact" aria-label="Зв'язок"><option value="">Зв'язок: будь-який</option><option value="yes">Можна зв'язатися (є Telegram)</option><option value="no">Без Telegram</option></select>
 <select data-f="rating" aria-label="Мінімальний рейтинг"><option value="">Будь-який рейтинг</option><option value="3">Від 3 зірок</option><option value="4">Від 4 зірок</option><option value="4.5">Від 4,5 зірки</option></select>
-<select data-f="sort" aria-label="Сортування"><option value="name">За ім'ям</option><option value="rating">За рейтингом</option><option value="reviews">За кількістю відгуків</option><option value="online">Спершу в мережі</option></select>
-<button type="button" class="btn btn-secondary" data-f-reset>Скинути</button>
+<button type="button" class="btn btn-secondary" data-f-reset>Скинути фільтри</button>
 </div>
 <p class="users__count" data-users-count aria-live="polite"></p>
 <div class="users__results" data-users-results></div>

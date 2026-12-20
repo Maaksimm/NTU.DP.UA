@@ -27,6 +27,12 @@
 </fieldset>
 <div class="field" data-subj-wrap hidden><label for="rg-subj">Предмет, який ви викладаєте</label><select id="rg-subj" name="subj" data-subj-select><option value="">Оберіть предмет</option></select></div>
 <div class="field"><label for="rg-name">Ім'я</label><input id="rg-name" name="name" type="text" required minlength="2" maxlength="40" autocomplete="name" placeholder="Як вас бачитимуть у чаті"></div>
+<div class="two-field-row">
+<div class="field"><label for="rg-age">Вік</label><input id="rg-age" name="age" type="number" required min="10" max="99" inputmode="numeric" placeholder="Наприклад, 18"></div>
+<div class="field"><label for="rg-gender">Стать</label><select id="rg-gender" name="gender" required><option value="">Оберіть</option><option value="f">Жінка</option><option value="m">Чоловік</option></select></div>
+</div>
+<div class="field" data-course-wrap><label for="rg-course">Курс</label><select id="rg-course" name="course" required data-course-select><option value="">Оберіть курс</option></select></div>
+<div class="field"><label for="rg-faculty">Факультет або інститут</label><select id="rg-faculty" name="faculty" required data-faculty-select><option value="">Оберіть факультет</option></select></div>
 <div class="field"><label for="rg-email">Email</label><input id="rg-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="student@example.com"></div>
 <div class="field"><label for="rg-pass">Пароль</label><input id="rg-pass" name="password" type="password" required minlength="6" maxlength="128" autocomplete="new-password" placeholder="Щонайменше 6 символів, літери й цифри"></div>
 <div class="consent-field">

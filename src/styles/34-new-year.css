@@ -1,0 +1,47 @@
+/* ===== Новорічний сезон (1 грудня - 14 січня): блок на головній і сніг ===== */
+.ny{position:relative;overflow:hidden;color:#fff;background:radial-gradient(1.5px 1.5px at 12% 22%,rgba(255,255,255,.8),transparent 60%),radial-gradient(1.5px 1.5px at 34% 78%,rgba(255,255,255,.6),transparent 60%),radial-gradient(2px 2px at 58% 16%,rgba(255,255,255,.7),transparent 60%),radial-gradient(1.5px 1.5px at 82% 64%,rgba(255,255,255,.6),transparent 60%),radial-gradient(2px 2px at 92% 28%,rgba(255,255,255,.7),transparent 60%),radial-gradient(120% 80% at 85% 0%,rgba(79,195,247,.25),transparent 55%),linear-gradient(160deg,#0b2545 0%,#123a6b 55%,#1a6fc4 100%)}
+.ny__wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:48px;align-items:center}
+.ny h2{color:#fff;margin-bottom:16px}
+.ny p{max-width:620px;margin:0 0 12px;font-size:17px;line-height:1.7;color:rgba(255,255,255,.88)}
+.ny .actions{margin-top:22px}
+.ny .btn-secondary{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff}
+.ny .btn-secondary:hover{background:rgba(255,255,255,.22)}
+.ny-snow{position:fixed;inset:0;z-index:850;pointer-events:none}
+/* гірлянда під шапкою в сезон (клас ставить 19-new-year.js) */
+.ny-season .header::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:14px;pointer-events:none;background:radial-gradient(circle,#ff5c5c 3.5px,transparent 4.5px) 0 50%/60px 14px repeat-x,radial-gradient(circle,#ffd166 3.5px,transparent 4.5px) 20px 50%/60px 14px repeat-x,radial-gradient(circle,#4fc3f7 3.5px,transparent 4.5px) 40px 50%/60px 14px repeat-x;filter:drop-shadow(0 0 4px rgba(255,209,102,.7));animation:nyTwinkle 2.4s ease-in-out infinite}
+@keyframes nyTwinkle{50%{opacity:.55}}
+@media(prefers-reduced-motion:reduce){.ny-season .header::after{animation:none}}
+/* абітурієнтам: зимовий вступ (нульовий курс) */
+.winter__wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:32px;align-items:center}
+.winter p{max-width:680px;font-size:16.5px;line-height:1.7}
+.winter__badge{padding:26px 24px;border-radius:22px;background:linear-gradient(150deg,#0b2545,#1a6fc4);color:#fff}
+.winter__badge b{display:block;font:800 56px/1 Manrope,sans-serif;color:#ffd166;margin-bottom:8px}
+.winter__badge span{font-size:14.5px;line-height:1.5;color:rgba(255,255,255,.9)}
+@media(max-width:760px){.winter__wrap{grid-template-columns:1fr}}
+
+/* таймер до Нового року: скляні плитки */
+.ny__timer{padding:26px 24px 22px;border:1px solid rgba(255,255,255,.18);border-radius:26px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));box-shadow:0 24px 60px rgba(3,15,35,.35),inset 0 1px 0 rgba(255,255,255,.25);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-align:center}
+.ny__label{margin:0 0 16px;font:700 13px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ffd166}
+.ny__tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ny__tiles[hidden]{display:none}
+.ny__tile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 4px 12px;border-radius:16px;background:rgba(5,22,48,.45);border:1px solid rgba(255,255,255,.1)}
+.ny__tile b{font:800 clamp(30px,3.4vw,44px)/1 Manrope,sans-serif;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 18px rgba(255,209,102,.35)}
+.ny__tile:first-child b{color:#ffd166}
+.ny__tile span{font-size:12px;color:rgba(255,255,255,.7)}
+.ny__tile b.is-flip{animation:nyFlip .45s cubic-bezier(.16,1,.3,1)}
+@keyframes nyFlip{from{opacity:.2;transform:translateY(-35%)}to{opacity:1;transform:none}}
+.ny__hello{margin:6px 0;font:800 clamp(30px,4vw,44px)/1.1 Manrope,sans-serif;color:#ffd166}
+.ny__foot{margin:16px 0 0;font-size:13.5px;color:rgba(255,255,255,.75)}
+/* кульки на ниточках, що погойдуються */
+.ny__baubles{position:absolute;top:0;right:6%;display:flex;gap:34px;pointer-events:none}
+.ny__baubles i{position:relative;display:block;width:2px;height:70px;background:rgba(255,255,255,.35);transform-origin:top center;animation:nySwing 4s ease-in-out infinite}
+.ny__baubles i:nth-child(2){height:110px;animation-delay:-1.3s}
+.ny__baubles i:nth-child(3){height:50px;animation-delay:-2.6s}
+.ny__baubles i::after{content:"";position:absolute;left:50%;bottom:-26px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 6%,#ff7a7a 18%,#d62f45 70%);box-shadow:0 8px 18px rgba(0,0,0,.25)}
+.ny__baubles i:nth-child(2)::after{width:36px;height:36px;margin-left:-18px;bottom:-32px;background:radial-gradient(circle at 35% 30%,#fff 0 6%,#ffe29a 18%,#e0a400 70%)}
+.ny__baubles i:nth-child(3)::after{background:radial-gradient(circle at 35% 30%,#fff 0 6%,#9be3ff 18%,#1a8fd6 70%)}
+.ny__baubles i::before{content:"";position:absolute;left:50%;bottom:-2px;width:8px;height:5px;margin-left:-4px;border-radius:2px;background:#c9d3df;z-index:1}
+@keyframes nySwing{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-4deg)}}
+@media(max-width:860px){.ny__wrap{grid-template-columns:1fr;gap:32px}.ny__baubles{right:4%;gap:22px}.ny__baubles i{height:44px}.ny__baubles i:nth-child(2){height:66px}.ny__baubles i:nth-child(3){height:30px}}
+@media(max-width:420px){.ny__tiles{gap:6px}.ny__tile{padding:12px 2px 10px}.ny__tile span{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.ny__baubles i,.ny__tile b.is-flip{animation:none}}

@@ -123,9 +123,9 @@
 		if (kb) return { text: en() && kb.e.en ? kb.e.en : kb.e.a, links: kb.e.l || [] }
 		return {
 			text: en()
-				? 'I could not find an answer on this site. Try rephrasing the question, open the site map or the university news.'
-				: 'Не знайшла відповіді на цьому сайті. Спробуйте переформулювати питання, відкрийте мапу сайту або новини університету.',
-			links: [['Мапа сайту', 'sections.html'], ['Новини університету', 'news.html']]
+				? 'I could not find an answer on this site. Try rephrasing the question, or open the university news.'
+				: 'Не знайшла відповіді на цьому сайті. Спробуйте переформулювати питання, або відкрийте новини університету.',
+			links: [['Платформа', 'platform.html'], ['Новини університету', 'news.html']]
 		}
 	}
 

@@ -13,15 +13,9 @@
 	}
 	function isBad(x) { return window.NTU_isProfane ? window.NTU_isProfane(x) : false }
 
-	var FACULTIES = [
-		'Електротехнічний факультет', 'Факультет інформаційних технологій', 'Механіко-машинобудівний факультет',
-		'Факультет архітектури, будівництва та землеустрою', 'Фінансово-економічний факультет', 'Факультет менеджменту',
-		'Навчально-науковий інститут природокористування', 'Навчально-науковий інститут природничих наук та технологій',
-		'Навчально-науковий інститут гуманітарних і соціальних наук', 'Навчально-науковий інститут державного управління',
-		'Аспірантура і докторантура', 'Міжгалузевий інститут безперервної освіти'
-	]
-	var COURSES = ['1', '2', '3', '4', '5', '6', 'Магістратура', 'Аспірантура', 'Абітурієнт', 'Випускник', 'Не з університету']
-	var COURSE_LABEL = { '1': '1 курс', '2': '2 курс', '3': '3 курс', '4': '4 курс', '5': '5 курс', '6': '6 курс' }
+	var FACULTIES = A.FACULTIES
+	var COURSES = A.COURSES
+	var COURSE_LABEL = A.COURSE_LABEL
 	var GENDER = { m: 'Чоловік', f: 'Жінка' }
 	function courseText(c) { return t(COURSE_LABEL[c] || c) }
 
@@ -623,7 +617,7 @@
 			var users = r[0] || {}, profs = r[1] || {}, revs = r[2] || {}
 			all = Object.keys(users).map(function (uid) {
 				var u = users[uid] || {}, p = profs[uid] || {}, st = stat(revs[uid])
-				return { uid: uid, n: u.n || t('Гість'), a: u.a || '', s: p.hide ? 0 : (u.s || 0), hide: !!p.hide, g: p.g || '', age: p.age || null, c: p.c || '', f: p.f || '', tg: p.tg || '', avg: st.avg, count: st.count, role: p.role === 't' ? 't' : 's', subj: p.subj || '' }
+				return { uid: uid, n: u.n || t('Гість'), a: u.a || '', ts: u.ts || 0, s: p.hide ? 0 : (u.s || 0), hide: !!p.hide, g: p.g || '', age: p.age || null, c: p.c || '', f: p.f || '', tg: p.tg || '', avg: st.avg, count: st.count, role: p.role === 't' ? 't' : 's', subj: p.subj || '' }
 			})
 			loaded = true
 			render()
@@ -656,12 +650,18 @@
 		if (!loaded) return
 		var rows = all.filter(passes)
 		var by = F.sort.value
+		var byName = function (a, b) { return a.n.localeCompare(b.n, 'uk') }
 		rows.sort(function (a, b) {
-			if (by === 'rating') return (b.avg - a.avg) || (b.count - a.count)
-			if (by === 'reviews') return b.count - a.count
-			if (by === 'online') return (online(b.s) - online(a.s)) || a.n.localeCompare(b.n, 'uk')
-			return a.n.localeCompare(b.n, 'uk')
+			if (by === 'rating') return (b.avg - a.avg) || (b.count - a.count) || byName(a, b)
+			if (by === 'reviews') return (b.count - a.count) || byName(a, b)
+			if (by === 'name') return byName(a, b)
+			if (by === 'new') return (b.ts - a.ts) || byName(a, b)
+			// вік: без віку - в кінці
+			if (by === 'age') return ((a.age || 999) - (b.age || 999)) || byName(a, b)
+			// за замовчуванням: хто був у мережі останнім (приховані - в кінці)
+			return (b.s - a.s) || byName(a, b)
 		})
+		updateFilterCount()
 		countEl.textContent = t('Знайдено') + ': ' + rows.length + ' ' + t('з') + ' ' + all.filter(function (x) { return x.role === roleTab }).length
 		resultsBox.textContent = ''
 		if (!rows.length) { resultsBox.appendChild(el('p', 'users__msg', t('Нікого не знайдено. Змініть фільтри.'))); return }
@@ -697,9 +697,22 @@
 	Object.keys(F).forEach(function (k) { F[k].addEventListener(k === 'q' || k === 'ageMin' || k === 'ageMax' ? 'input' : 'change', render) })
 	document.addEventListener('ntu:lang', function () { if (loaded && !modal.hidden) render() })
 	$('[data-f-reset]', modal).addEventListener('click', function () {
-		Object.keys(F).forEach(function (k) { if (k !== 'sort') F[k].value = '' })
+		Object.keys(F).forEach(function (k) { if (k !== 'sort' && k !== 'q') F[k].value = '' })
 		render()
 	})
+	// фільтри згорнуті; кнопка «Фільтри» розгортає їх і показує, скільки фільтрів увімкнено
+	var fToggle = $('[data-f-toggle]', modal), fBox = $('#usersFilters', modal), fCount = $('[data-f-count]', modal)
+	fToggle.addEventListener('click', function () {
+		var open = fBox.hidden
+		fBox.hidden = !open
+		fToggle.setAttribute('aria-expanded', open ? 'true' : 'false')
+		fToggle.classList.toggle('is-open', open)
+	})
+	function updateFilterCount() {
+		var n = Object.keys(F).filter(function (k) { return k !== 'sort' && k !== 'q' && F[k].value }).length
+		fCount.hidden = !n
+		fCount.textContent = n ? String(n) : ''
+	}
 
 	/* ---------- profile view ---------- */
 	var profBox = $('[data-profile-box]', modal)

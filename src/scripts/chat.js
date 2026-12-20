@@ -135,6 +135,26 @@
 		if (node.classList) node.classList.remove('is-emoji-only')
 	}
 	function onCustom(fn) { customHooks.push(fn); if (CUSTOM.length) fn(CUSTOM) }
+	// групи власних емодзі (поле group у custom.json, за замовчуванням Kawaii) - ставимо на початок панелі
+	function customSections(pop, list, makeBtn) {
+		var groups = [], byName = {}
+		list.forEach(function (c) {
+			var g = c.group || 'Kawaii'
+			if (!byName[g]) { byName[g] = []; groups.push(g) }
+			byName[g].push(c)
+		})
+		var first = pop.firstChild
+		groups.forEach(function (g) {
+			var label = document.createElement('p')
+			label.className = 'chat-pop__label'
+			label.textContent = t(g)
+			var grid = document.createElement('div')
+			grid.className = 'chat-emoji-grid chat-emoji-grid--custom'
+			byName[g].forEach(function (c) { grid.appendChild(makeBtn(c)) })
+			pop.insertBefore(label, first)
+			pop.insertBefore(grid, first)
+		})
+	}
 	try {
 		fetch('assets/emoji/custom.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : [] }).then(function (list) {
 			CUSTOM = (Array.isArray(list) ? list : []).filter(function (c) {
@@ -145,7 +165,7 @@
 		}, function () {})
 	} catch (e) {}
 
-	window.NTU_MEDIA = { EMOJI: EMOJI, GIFS: GIFS, gifUrl: gifUrl, GIF_RE: GIF_RE, emojiNode: emojiNode, appendRich: appendRich, appendLinked: appendLinked, onCustom: onCustom, isCustom: function (code) { var m = /^:([a-z0-9_-]+):$/.exec(code || ''); return !!(m && CUSTOM_BY[m[1]]) } }
+	window.NTU_MEDIA = { EMOJI: EMOJI, GIFS: GIFS, gifUrl: gifUrl, GIF_RE: GIF_RE, emojiNode: emojiNode, appendRich: appendRich, appendLinked: appendLinked, onCustom: onCustom, customSections: customSections, isCustom: function (code) { var m = /^:([a-z0-9_-]+):$/.exec(code || ''); return !!(m && CUSTOM_BY[m[1]]) } }
 
 	var isProfane = window.NTU_isProfane || function () { return false }
 
@@ -301,17 +321,14 @@
 		emojiPop.appendChild(grid)
 	})
 	onCustom(function (list) {
-		emojiPop.appendChild(el('p', 'chat-pop__label', t('Kawaii')))
-		var grid = el('div', 'chat-emoji-grid chat-emoji-grid--custom')
-		list.forEach(function (c) {
+		customSections(emojiPop, list, function (c) {
 			var b = el('button', 'chat-emoji chat-emoji--img')
 			b.type = 'button'
 			b.setAttribute('aria-label', c.name || c.id)
 			b.appendChild(customImg(c))
 			b.addEventListener('click', function () { insertAtCursor(':' + c.id + ':') })
-			grid.appendChild(b)
+			return b
 		})
-		emojiPop.appendChild(grid)
 	})
 
 	/* --- панель GIF --- */
@@ -446,9 +463,7 @@
 		rmore.appendChild(grid)
 	})
 	onCustom(function (list) {
-		rmore.appendChild(el('p', 'chat-pop__label', t('Kawaii')))
-		var grid = el('div', 'chat-emoji-grid chat-emoji-grid--custom')
-		list.forEach(function (c) {
+		customSections(rmore, list, function (c) {
 			var code = ':' + c.id + ':'
 			ALLOWED[code] = 1
 			var b = el('button', 'chat-emoji chat-emoji--img')
@@ -456,9 +471,8 @@
 			b.setAttribute('aria-label', c.name || c.id)
 			b.appendChild(customImg(c))
 			b.addEventListener('click', function () { var mid = rpickMid; closeRpick(); toggleReact(mid, code) })
-			grid.appendChild(b)
+			return b
 		})
-		rmore.appendChild(grid)
 		render()
 	})
 	rpick.appendChild(rquick)
@@ -591,6 +605,7 @@
 	function render() {
 		hookAdmin()
 		var atBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 60
+		var prevTop = list.scrollTop
 		list.textContent = ''
 		if (!messages.length) list.appendChild(empty)
 		messages.forEach(function (m) {
@@ -689,6 +704,7 @@
 		})
 		if (typers.length) list.appendChild(typingRow())
 		if (atBottom || isOpen && messages.length && messages[messages.length - 1].u === myUid()) list.scrollTop = list.scrollHeight
+		else list.scrollTop = prevTop
 	}
 	/* ---------- реакції ---------- */
 	var reacts = {} // mid -> {uid: emoji}
@@ -1129,6 +1145,10 @@
 	else { form.hidden = true }
 
 	/* ---------- events ---------- */
+	// якщо список був унизу, при зміні його розміру (шапка, форма, картинки) лишаємо його внизу
+	var stickBottom = true
+	list.addEventListener('scroll', function () { stickBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 60 }, { passive: true })
+	if (window.ResizeObserver) new ResizeObserver(function () { if (isOpen && stickBottom) list.scrollTop = list.scrollHeight }).observe(list)
 	function open(kind) {
 		isOpen = true
 		document.dispatchEvent(new CustomEvent('ntu:panel', { detail: 'chat' }))
@@ -1143,10 +1163,11 @@
 		unread = 0
 		badge.hidden = true
 		list.scrollTop = list.scrollHeight
+		stickBottom = true
 		if (me() && kind === 'help' && !msgIn.value) msgIn.value = t('Потрібна допомога з предметом: ')
 		setTimeout(function () {
 			if (!canWrite()) { if (!me()) gLogin.focus(); return }
-			msgIn.focus()
+			msgIn.focus({ preventScroll: true })
 			msgIn.setSelectionRange(msgIn.value.length, msgIn.value.length)
 		}, 50)
 	}

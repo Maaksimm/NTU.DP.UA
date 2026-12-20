@@ -279,3 +279,16 @@ button:disabled{cursor:not-allowed}
 .account__card.has-bg-img::before{background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 55%,transparent),color-mix(in srgb,var(--surface) 85%,transparent))}
 [data-theme=dark] .account__card.has-bg-img::before{background:linear-gradient(180deg,rgba(19,36,59,.55),rgba(19,36,59,.85))}
 }
+/* верхній рядок списку: пошук, сортування, кнопка фільтрів; самі фільтри згорнуті */
+.users__bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px) auto;gap:10px;margin-bottom:12px}
+.users__bar input,.users__bar select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font:inherit;font-size:14px}
+.users__ftoggle{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;font-size:14px}
+.users__ftoggle::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.users__ftoggle.is-open::after{transform:translateY(2px) rotate(-135deg)}
+.users__fcount{min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--blue);color:#fff;font:800 12px/20px Manrope,sans-serif;text-align:center}
+.users__fcount[hidden]{display:none}
+.users__filters[hidden]{display:none}
+.users__filters:not([hidden]){animation:usersFold .2s ease-out}
+@keyframes usersFold{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media(max-width:520px){.users__bar{grid-template-columns:1fr 1fr}.users__bar input{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.users__filters:not([hidden]){animation:none}.users__ftoggle::after{transition:none}}

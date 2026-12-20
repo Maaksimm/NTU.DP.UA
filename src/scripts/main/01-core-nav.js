@@ -115,7 +115,6 @@ document.addEventListener('DOMContentLoaded', () => {
 	initAuthorsPage()
 	initGalleryLightbox()
 	initResourceFilter()
-	initAlumni()
 	initAdmissionTable()
 	initDormSlider()
 	initMediaFilter()

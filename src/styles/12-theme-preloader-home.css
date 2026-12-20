@@ -138,6 +138,7 @@ picture.wp{display:contents}
 .cc-dots button.is-active{width:28px;background:var(--blue)}
 .cc.is-static .cc-arrow,.cc.is-static .cc-dots{display:none}
 @media(max-width:1180px){.cc-prev{left:-8px}.cc-next{right:-8px}}
+@media(max-width:640px){.cc-prev{left:2px}.cc-next{right:2px}.cc-arrow{width:40px;height:40px}}
 /* phones: arrows go down to the dots row so they never cover card text */
 @media(max-width:768px){.cc-arrow{top:auto;bottom:-17px;width:44px;height:44px;box-shadow:0 6px 16px rgba(11,37,69,.14)}.cc-prev{left:0}.cc-next{right:0}.cc-dots{margin-top:30px;padding:0 54px;flex-wrap:wrap}}
 /* ===== Dynamic timeline ===== */

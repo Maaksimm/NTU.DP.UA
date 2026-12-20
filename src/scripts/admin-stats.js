@@ -62,10 +62,13 @@
 			bar.title = x.day + ': ' + x.visitors + ' ' + T('відвідувачів') + ', ' + x.views + ' ' + T('переглядів')
 			var i = el('i')
 			i.style.height = Math.max(2, Math.round(x.visitors / max * 120)) + 'px'
+			bar.appendChild(el('b', null, String(x.visitors)))
 			bar.appendChild(i)
 			bar.appendChild(el('small', null, x.day.slice(8) + '.' + x.day.slice(5, 7)))
 			chart.appendChild(bar)
 		})
+		// найсвіжіші дні - праворуч, тож одразу показуємо кінець графіка
+		requestAnimationFrame(function () { chart.style.scrollBehavior = 'auto'; chart.scrollLeft = chart.scrollWidth; chart.style.scrollBehavior = '' })
 		grid.textContent = ''
 		grid.appendChild(topBox(T('Сторінки'), d.pages, d.views))
 		grid.appendChild(topBox(T('Звідки прийшли'), d.sources, d.views))
@@ -86,6 +89,32 @@
 			usersBox.appendChild(row)
 		})
 	}
+	/* гортання графіка: колесо миші (вертикальне теж), перетягування мишею, стрілки */
+	chart.addEventListener('wheel', function (e) {
+		if (chart.scrollWidth <= chart.clientWidth) return
+		var dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY
+		var atStart = chart.scrollLeft <= 0, atEnd = chart.scrollLeft + chart.clientWidth >= chart.scrollWidth - 1
+		if ((dx < 0 && atStart) || (dx > 0 && atEnd)) return
+		e.preventDefault()
+		chart.scrollLeft += dx
+	}, { passive: false })
+	var drag = null
+	chart.addEventListener('pointerdown', function (e) {
+		if (e.pointerType !== 'mouse' || e.button !== 0) return
+		drag = { x: e.clientX, left: chart.scrollLeft }
+		chart.classList.add('is-drag')
+		chart.setPointerCapture(e.pointerId)
+	})
+	chart.addEventListener('pointermove', function (e) { if (drag) chart.scrollLeft = drag.left - (e.clientX - drag.x) })
+	function endDrag() { drag = null; chart.classList.remove('is-drag') }
+	chart.addEventListener('pointerup', endDrag)
+	chart.addEventListener('pointercancel', endDrag)
+	chart.addEventListener('keydown', function (e) {
+		var step = { ArrowRight: 120, ArrowLeft: -120, End: chart.scrollWidth, Home: -chart.scrollWidth }[e.key]
+		if (step === undefined) return
+		e.preventDefault()
+		chart.scrollLeft += step
+	})
 	function load() {
 		var r = range()
 		if (!r.from || !r.to) return

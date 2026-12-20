@@ -36,6 +36,8 @@ const listDir = (d, ext) => fs.existsSync(d) ? fs.readdirSync(d).filter(f => f.e
 const site = JSON.parse(read(path.join(SRC, 'data/site.json')))
 const menu = JSON.parse(read(path.join(SRC, 'data/menu.json'))).groups
 const partial = name => read(path.join(SRC, 'partials', name + '.html')).replace(/\s+$/, '')
+// <!-- @partial name --> in a page body inserts src/partials/name.html
+const includePartials = body => body.replace(/<!--\s*@partial\s+([a-z0-9-]+)\s*-->/g, (_, n) => partial(n))
 
 /* ---------------------------------------------------------------- clean output */
 fs.rmSync(OUT, { recursive: true, force: true })
@@ -277,7 +279,7 @@ for (const f of listDir(path.join(SRC, 'pages'), '.html')) {
 		if (!lastmodDb[f] || lastmodDb[f][0] !== h) lastmodDb[f] = [h, today]
 		fm.lastmod = lastmodDb[f][1]
 	}
-	const body = imgDims(glassArt(webpPictures(unifyCrumbs(fm, f, raw.slice(m[0].length).replace(/\s+$/, ''))), f))
+	const body = imgDims(glassArt(webpPictures(unifyCrumbs(fm, f, includePartials(raw.slice(m[0].length).replace(/\s+$/, '')))), f))
 	const scripts = [...site.scripts, ...(fm.scripts || [])].map(s => `<script src="${asset('assets/js/' + s)}"></script>`)
 	const html = ['<!DOCTYPE html>', '<html lang="uk">', head(fm), '', `<body data-page="${esc(fm.page)}">`,
 		'<a class="skip-link" href="#main">Перейти до змісту</a>', partial('preloader'), header(fm.page), body, '', footer(), ...scripts, '</body>', '</html>', ''].join('\n')

@@ -47,8 +47,8 @@
 			"en": "I am Miranda, the virtual student and AI assistant of the World Students platform. I search the knowledge base and the pages of this site, link you to the right section and, for exact data, point you to the university website. Please do not send me passwords, document numbers or other personal data - I do not need them.",
 			"l": [
 				[
-					"Мапа сайту",
-					"sections.html"
+					"Платформа",
+					"platform.html"
 				]
 			]
 		},
@@ -488,12 +488,12 @@
 				"library",
 				"books"
 			],
-			"a": "Наукова бібліотека: каталоги, репозиторій, електронні бази та сервіси - на сторінці «Бібліотека».",
-			"en": "The research library: catalogues, repository, e-resources and services are on the “Library” page.",
+			"a": "Наукова бібліотека: каталоги, репозиторій, електронні бази та сервіси - на сайті бібліотеки університету.",
+			"en": "The research library: catalogues, repository, e-resources and services are on the university library website.",
 			"l": [
 				[
-					"Бібліотека",
-					"library.html"
+					"Бібліотека НТУ «ДП»",
+					"https://nmu.org.ua/main/students/library/"
 				]
 			]
 		},
@@ -642,10 +642,6 @@
 				[
 					"Новини університету",
 					"news.html"
-				],
-				[
-					"Джерела",
-					"sources.html"
 				]
 			]
 		},

@@ -1,0 +1,27 @@
+/* ===== Блок Instagram (partials/ig-posts.html + 20-ig-posts.js): картка акаунта, пости випадають з анімацією ===== */
+.ig-card{border:1px solid var(--line);border-radius:24px;background:var(--surface);box-shadow:0 14px 40px rgba(11,37,69,.08);overflow:hidden}
+.ig-card__head{display:flex;align-items:center;gap:18px;padding:22px 24px}
+.ig-card__avatar{flex:none;display:grid;place-items:center;width:64px;height:64px;padding:3px;border-radius:50%;background:conic-gradient(from 200deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75)}
+.ig-card__avatar img{width:100%;height:100%;padding:8px;border-radius:50%;background:#fff;border:3px solid var(--surface);object-fit:contain}
+.ig-card__text{flex:1;min-width:0}
+.ig-card__title{margin:0 0 2px;font-size:clamp(20px,2.4vw,26px)}
+.ig-card__sub{margin:0;color:var(--muted);font-size:14.5px}
+.ig-card__actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.ig-card__toggle{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border:0;border-radius:99px;background:var(--blue);color:#fff;font:700 14.5px Manrope,sans-serif;cursor:pointer;box-shadow:0 10px 24px rgba(26,111,196,.28);transition:transform .2s,box-shadow .2s,background .2s}
+.ig-card__toggle:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(26,111,196,.34)}
+.ig-card__toggle:focus-visible,.ig-card__follow:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ig-card__toggle svg{width:18px;height:18px;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.ig-card.is-open .ig-card__toggle svg{transform:rotate(180deg)}
+.ig-card__follow{padding:12px 14px;border-radius:99px;color:var(--blue);font:700 14px Manrope,sans-serif}
+.ig-card__follow:hover{background:var(--blue-soft)}
+/* випадаюча частина: висота анімується через grid-template-rows 0fr -> 1fr */
+.ig-drop{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.16,1,.3,1)}
+.ig-card.is-open .ig-drop{grid-template-rows:1fr}
+.ig-drop__inner{min-height:0;overflow:hidden}
+.ig-posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;padding:4px 24px 8px;border-top:1px solid var(--line);padding-top:22px}
+.ig-posts .instagram-media{margin:0!important;min-width:0!important;width:100%!important;max-width:540px!important;border-radius:18px!important;opacity:0;transform:translateY(16px);transition:opacity .45s ease,transform .5s cubic-bezier(.16,1,.3,1)}
+.ig-card.is-open .ig-posts .instagram-media{opacity:1;transform:none;transition-delay:.12s}
+.ig-card.is-open .ig-posts .instagram-media:nth-child(2){transition-delay:.22s}
+.ig-drop__note{margin:0;padding:6px 24px 20px;font-size:12.5px;color:var(--muted)}
+@media(max-width:700px){.ig-card__head{flex-wrap:wrap;padding:18px}.ig-card__actions{width:100%;justify-content:flex-start}.ig-card__toggle{flex:1;justify-content:center}.ig-posts{padding-left:14px;padding-right:14px}}
+@media(prefers-reduced-motion:reduce){.ig-drop,.ig-card__toggle,.ig-card__toggle svg,.ig-posts .instagram-media{transition:none}}

@@ -63,8 +63,12 @@
 .admin-stats__kpi{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
 .admin-stats__kpi b{display:block;font:800 26px Manrope,sans-serif;color:var(--ink)}
 .admin-stats__kpi span{font-size:13px;color:var(--muted)}
-.admin-stats__chart{display:flex;align-items:flex-end;gap:4px;height:150px;padding:10px 4px 0;border-bottom:1px solid var(--line);overflow-x:auto}
-.admin-stats__bar{flex:1 0 14px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:14px}
+.admin-stats__chartwrap{position:relative;min-width:0;max-width:100%}
+.admin-stats__chart{display:flex;align-items:flex-end;gap:6px;height:180px;padding:22px 4px 6px;border-bottom:1px solid var(--line);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-behavior:smooth;scrollbar-width:thin;cursor:grab;touch-action:pan-x}
+.admin-stats__chart.is-drag{cursor:grabbing;scroll-behavior:auto;user-select:none}
+.admin-stats__chart:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.admin-stats__bar{flex:1 0 30px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:30px}
+.admin-stats__bar b{font:700 10.5px Manrope,sans-serif;color:var(--ink);margin-bottom:3px}
 .admin-stats__bar i{display:block;width:100%;max-width:34px;border-radius:6px 6px 0 0;background:var(--blue);min-height:2px}
 .admin-stats__bar small{margin-top:4px;font-size:10px;color:var(--muted);white-space:nowrap}
 .admin-stats__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
@@ -74,3 +78,7 @@
 .admin-stats__row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;position:relative;z-index:1}
 .admin-stats__row b{position:relative;z-index:1}
 .admin-stats__row::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:var(--w,0);background:var(--blue-soft);border-radius:6px}
+
+.admin-stats,.admin-stats .admin-stats__chartwrap{min-width:0}
+.admin-stats__chint{margin-top:6px}
+@media(prefers-reduced-motion:reduce){.admin-stats__chart{scroll-behavior:auto}}

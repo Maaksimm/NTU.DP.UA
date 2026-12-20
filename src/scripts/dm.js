@@ -408,10 +408,7 @@
 		pMore.appendChild(grid)
 	})
 	if (MEDIA.onCustom) MEDIA.onCustom(function (list) {
-		pMore.appendChild(el('p', 'chat-pop__label', t('Kawaii')))
-		var grid = el('div', 'chat-emoji-grid chat-emoji-grid--custom')
-		list.forEach(function (c) { grid.appendChild(pbtn(':' + c.id + ':', 'chat-emoji chat-emoji--img')) })
-		pMore.appendChild(grid)
+		MEDIA.customSections(pMore, list, function (c) { return pbtn(':' + c.id + ':', 'chat-emoji chat-emoji--img') })
 		if (cur) renderMsgs(false)
 	})
 	picker.appendChild(pQuick)
@@ -589,17 +586,14 @@
 		emojiPop.appendChild(grid)
 	})
 	if (MEDIA.onCustom) MEDIA.onCustom(function (list) {
-		emojiPop.appendChild(el('p', 'chat-pop__label', t('Kawaii')))
-		var grid = el('div', 'chat-emoji-grid chat-emoji-grid--custom')
-		list.forEach(function (c) {
+		MEDIA.customSections(emojiPop, list, function (c) {
 			var b = el('button', 'chat-emoji chat-emoji--img')
 			b.type = 'button'
 			b.setAttribute('aria-label', c.name || c.id)
 			b.appendChild(MEDIA.emojiNode(':' + c.id + ':'))
 			b.addEventListener('click', function () { insert(':' + c.id + ':') })
-			grid.appendChild(b)
+			return b
 		})
-		emojiPop.appendChild(grid)
 	})
 	var gifPop = el('div', 'chat-pop chat-pop--gif')
 	gifPop.hidden = true
