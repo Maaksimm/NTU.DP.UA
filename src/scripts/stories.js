@@ -207,7 +207,6 @@
 				b.addEventListener('click', function () { openViewer(gi) })
 				bar.appendChild(b)
 			})
-			if (!groups.length) bar.appendChild(el('p', 'stories__empty', t('Сторіз ще немає - будь першим!')))
 		}
 
 		/* ---------- перегляд ---------- */

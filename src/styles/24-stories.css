@@ -127,3 +127,4 @@ video.story-view__img{width:100%;height:100%;object-fit:contain;background:#000}
 .story-view__pliked{margin-left:auto;color:#ff3b5c;font-size:18px}
 .story-view__nobody{padding:22px 8px;text-align:center;color:var(--muted,#667);font-size:14px}
 @media(prefers-reduced-motion:reduce){.story-view__sheet{animation:none}}
+.account__stories .stories-head{align-items:center}.account__stories .stories-head h2{margin:0;font-size:20px}

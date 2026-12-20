@@ -167,7 +167,10 @@
           <div class="card"><h3 id="admStatLicence">-</h3><p>ліцензійний обсяг, місць</p></div>
           <div class="card"><h3 id="admStatApps">-</h3><p>заяв подано у 2026 році</p></div>
         </div>
-        <div class="res-toolbar reveal">
+        <details class="adm-drop reveal">
+          <summary class="adm-drop__sum"><span class="adm-drop__o">Показати всі освітні програми</span><span class="adm-drop__c">Згорнути програми</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="adm-drop__body">
+        <div class="res-toolbar">
           <input type="search" class="res-search" id="admSearch" maxlength="80" placeholder="Пошук за програмою чи спеціальністю" aria-label="Пошук освітньої програми">
           <div class="res-filters" role="group" aria-label="Рівень освіти">
             <button type="button" class="res-chip is-active" data-adm-level="bachelor">Бакалавр (після 11 класу)</button>
@@ -185,7 +188,7 @@
             <option value="apps">Більше заяв</option>
           </select>
         </div>
-        <div class="table-wrap reveal" style="overflow-x:auto">
+        <div class="table-wrap" style="overflow-x:auto">
           <table class="table adm-table">
             <thead>
               <tr><th>Освітня програма</th><th>Спеціальність</th><th>Бюджет, місць (до)</th><th>Контракт, місць</th><th>Вартість за рік, грн</th><th>Середній бал 2025 (бюджет / контракт)</th></tr>
@@ -194,7 +197,9 @@
           </table>
         </div>
         <p class="res-empty" id="admEmpty" hidden>Нічого не знайдено. Спробуйте інший запит.</p>
-        <p class="info-note reveal">«Бюджет, місць (до)» - максимальний обсяг державного замовлення, який може бути виділено на програму; фактична кількість залежить від результатів вступу. Середній бал 2025 року - орієнтир, а не прохідний бал 2026 року. Вартість - за рік навчання за контрактом (за кількома пропозиціями показано найнижчу). Остаточні умови дивіться на <a href="https://vstup.osvita.ua/r5/36/" target="_blank" rel="noopener">vstup.osvita.ua</a> та в ЄДЕБО.</p>
+        <p class="info-note">«Бюджет, місць (до)» - максимальний обсяг державного замовлення, який може бути виділено на програму; фактична кількість залежить від результатів вступу. Середній бал 2025 року - орієнтир, а не прохідний бал 2026 року. Вартість - за рік навчання за контрактом (за кількома пропозиціями показано найнижчу). Остаточні умови дивіться на <a href="https://vstup.osvita.ua/r5/36/" target="_blank" rel="noopener">vstup.osvita.ua</a> та в ЄДЕБО.</p>
+          </div>
+        </details>
       </div>
     </section>
 

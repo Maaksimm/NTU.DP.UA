@@ -4333,5 +4333,11 @@ window.I18N_EN = {
  "хвилини": "minutes",
  "хвилин": "minutes",
  "секунда": "second",
- "секунди": "seconds"
+ "секунди": "seconds",
+ "Мої сторіз": "My stories",
+ "Фото або відео до 60 секунд, видно 24 години.": "A photo or a video up to 60 seconds, visible for 24 hours.",
+ "Політехніка без зайвих пошуків": "Polytechnic without the extra searching",
+ "Розклад, стипендії, гуртожитки, вступ і конспекти від старших курсів зазвичай розкидані по десятку чатів і сайтів. Тут усе це поруч: відкрив, знайшов, пішов далі.": "Timetables, scholarships, dorms, admission and notes from senior students are usually scattered across a dozen chats and sites. Here it is all in one place: open, find, move on.",
+ "Показати всі освітні програми": "Show all study programmes",
+ "Згорнути програми": "Hide programmes"
 };
