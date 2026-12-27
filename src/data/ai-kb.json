@@ -349,7 +349,7 @@
 				],
 				[
 					"Калькулятор бала",
-					"calculator.html"
+					"abiturient.html"
 				],
 				[
 					"Вступ на сайті університету",
@@ -372,7 +372,7 @@
 			"l": [
 				[
 					"Калькулятор конкурсного бала",
-					"calculator.html"
+					"abiturient.html"
 				]
 			]
 		},
@@ -394,11 +394,11 @@
 			"l": [
 				[
 					"Освітні програми",
-					"programs.html"
+					"abiturient.html"
 				],
 				[
 					"Інститути й факультети",
-					"institutes.html"
+					"abiturient.html"
 				]
 			]
 		},
@@ -420,7 +420,7 @@
 			"l": [
 				[
 					"Розклад і календар",
-					"schedule.html"
+					"student-life.html"
 				],
 				[
 					"Підготовка до екзаменів",
@@ -444,11 +444,11 @@
 			"l": [
 				[
 					"Стипендії",
-					"scholarships.html"
+					"student-life.html"
 				],
 				[
 					"Оплата та гранти",
-					"funding.html"
+					"abiturient.html"
 				]
 			]
 		},
@@ -541,11 +541,11 @@
 			"l": [
 				[
 					"Міжнародна діяльність",
-					"international.html"
+					"https://nmu.org.ua/"
 				],
 				[
 					"Партнери",
-					"partners.html"
+					"https://nmu.org.ua/"
 				]
 			]
 		},
@@ -566,7 +566,7 @@
 			"l": [
 				[
 					"Наука та інновації",
-					"science.html"
+					"work.html"
 				]
 			]
 		},
@@ -588,15 +588,15 @@
 			"l": [
 				[
 					"Про університет",
-					"about.html"
+					"platform.html"
 				],
 				[
 					"Історія",
-					"history.html"
+					"https://nmu.org.ua/"
 				],
 				[
 					"Новини університету",
-					"news.html"
+					"events.html"
 				]
 			]
 		},
@@ -623,7 +623,7 @@
 				],
 				[
 					"Новини університету",
-					"news.html"
+					"events.html"
 				]
 			]
 		},
@@ -641,7 +641,7 @@
 			"l": [
 				[
 					"Новини університету",
-					"news.html"
+					"events.html"
 				]
 			]
 		},

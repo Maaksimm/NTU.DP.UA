@@ -1,4 +1,5 @@
 .topbar {
+	display: none;
 	height: 36px;
 	background: var(--blue-dark);
 	color: #d6e9ff;
@@ -8,10 +9,14 @@
 	height: 36px;
 	display: flex;
 	align-items: center;
-	justify-content: space-between;
+	justify-content: center;
 	gap: 20px;
 	white-space: nowrap;
 	overflow: hidden;
+}
+/* святкове привітання замість адреси: лише в сезон (1 грудня - 14 січня), клас ставить скрипт у <head> */
+html.ny-season .topbar {
+	display: block;
 }
 .topbar b {
 	color: #fff;

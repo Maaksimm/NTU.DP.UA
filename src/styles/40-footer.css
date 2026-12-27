@@ -1,0 +1,23 @@
+/* Footer, Apple-like: light grey, small text, three columns, hairlines. Loaded after 37-clean-look. */
+.footer { padding: 40px 0 22px; background: var(--section, #f5f5f7); border-top: 1px solid rgba(0, 0, 0, .06); color: var(--muted); font-size: 12.5px; }
+.footer::before { display: none; }
+.footer .container.footer-top { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin: 0 auto 26px; padding: 0 0 24px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.footer a.footer-logo { margin: 0; background: none; flex: none; }
+.footer-logo img { display: block; height: 34px; width: auto; }
+.footer-tagline { flex: 1 1 260px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.footer a.footer-ig { display: inline-grid; grid-template-columns: auto auto; grid-template-rows: auto auto; column-gap: 10px; align-items: center; margin: 0; padding: 8px 18px 8px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--text); text-decoration: none; transition: border-color .2s, color .2s, transform .2s; }
+.footer a.footer-ig:hover { color: #d62976; border-color: #d62976; transform: translateY(-1px); background-size: 0; }
+.footer-ig svg { grid-row: 1 / 3; width: 26px; height: 26px; color: #d62976; }
+.footer-ig span { font: 700 13px/1.2 Manrope, sans-serif; }
+.footer-ig small { color: var(--muted); font-size: 11.5px; line-height: 1.2; }
+.footer-cols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 24px 40px; margin-bottom: 26px; }
+.footer-col h4 { margin: 0 0 10px; color: var(--text); font-size: 12.5px; font-weight: 600; line-height: 1.4; letter-spacing: 0; }
+.footer-col:first-child { columns: 2; column-gap: 40px; }
+.footer-col:first-child h4 { column-span: all; }
+.footer-col a { margin: 0 0 8px; font-size: 12.5px; line-height: 1.4; break-inside: avoid; }
+.footer .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12px; }
+@media (max-width: 760px) {
+	.footer-cols { grid-template-columns: 1fr 1fr; }
+	.footer-col:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 460px) { .footer-col:first-child { columns: 1; } .footer-cols { grid-template-columns: 1fr; } }

@@ -496,6 +496,44 @@
 		}
 		return adminCache[uid]
 	}
+	/* «Переглянути як»: суперадмін бачить сайт як викладач ('t') або студент ('s'), поки не повернеться.
+	   Лише вигляд: права в базі не змінюються. Режим живе до кінця візиту (sessionStorage ntu-viewas). */
+	var VIEWAS_KEY = 'ntu-viewas'
+	api.isRealAdmin = api.isAdmin
+	api.viewAs = function () {
+		try { var v = sessionStorage.getItem(VIEWAS_KEY) || ''; return v === 't' || v === 's' ? v : '' } catch (e) { return '' }
+	}
+	api.isAdmin = function (uid) {
+		if (api.viewAs() && (!uid || (state.user && uid === state.user.uid))) return Promise.resolve(false)
+		return api.isRealAdmin(uid)
+	}
+	api.setViewAs = function (v) {
+		return api.isRealAdmin().then(function (yes) {
+			if (!yes) return false
+			try { v === 't' || v === 's' ? sessionStorage.setItem(VIEWAS_KEY, v) : sessionStorage.removeItem(VIEWAS_KEY) } catch (e) { return false }
+			location.reload()
+			return true
+		})
+	}
+	function viewAsBar() {
+		var v = api.viewAs()
+		if (!v || document.querySelector('.viewas-bar')) return
+		var bar = document.createElement('div')
+		bar.className = 'viewas-bar'
+		bar.setAttribute('role', 'status')
+		var txt = document.createElement('span')
+		txt.textContent = t('Ви переглядаєте сайт як') + ' ' + (v === 't' ? t('викладач') : t('студент'))
+		var back = document.createElement('button')
+		back.type = 'button'
+		back.textContent = t('Повернутися до суперкабінету')
+		back.addEventListener('click', function () { api.setViewAs('') })
+		bar.appendChild(txt)
+		bar.appendChild(back)
+		document.body.appendChild(bar)
+		document.documentElement.setAttribute('data-viewas', v)
+	}
+	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', viewAsBar)
+	else viewAsBar()
 
 	/* ---------- локальні вподобання (налаштування → Приватність і сповіщення) ---------- */
 	var PREF_DEF = { typing: true, sound: false, notify: false }

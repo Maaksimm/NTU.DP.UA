@@ -116,6 +116,27 @@
 		}).catch(function () { status.textContent = T('Не вдалося завантажити дані.') })
 	}
 
+	// перемикач «Переглянути як» бачить лише справжній суперадмін (навіть коли вже дивиться як інша роль)
+	var viewBox = document.querySelector('[data-viewas-box]')
+	if (viewBox && A.isRealAdmin) {
+		A.onChange(function (u) {
+			if (!u) { viewBox.hidden = true; return }
+			A.isRealAdmin().then(function (yes) {
+				viewBox.hidden = !yes
+				var cur = A.viewAs() || 'a'
+				Array.prototype.forEach.call(viewBox.querySelectorAll('[data-viewas]'), function (b) {
+					b.setAttribute('aria-pressed', b.getAttribute('data-viewas') === cur ? 'true' : 'false')
+				})
+			})
+		})
+		viewBox.addEventListener('click', function (e) {
+			var b = e.target.closest && e.target.closest('[data-viewas]')
+			if (!b) return
+			var v = b.getAttribute('data-viewas')
+			if ((A.viewAs() || 'a') !== v) A.setViewAs(v === 'a' ? '' : v)
+		})
+	}
+
 	A.onChange(function (u) {
 		A.isAdmin().then(function (yes) {
 			root.hidden = !yes

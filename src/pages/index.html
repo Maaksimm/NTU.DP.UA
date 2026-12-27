@@ -50,7 +50,6 @@
 			}
 		}
 	],
-	"scripts": ["stories.js"],
 	"sitemap": { "changefreq": "weekly", "priority": "1.0" }
 }
 -->
@@ -60,6 +59,9 @@
     <div class="container">
       <div class="reveal hero-big__text">
         <h1>Студентська платформа НТУ «ДП»</h1>
+        <p class="hero-big__sub">Від студентів - для студентів.</p>
+        <button type="button" class="hero-search" data-search-hero aria-label="Пошук по сайту"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="hero-search__t" data-search-hero-text>Шукати</span><kbd aria-hidden="true">/</kbd></button>
+        <div class="actions hero-big__actions"><button type="button" class="btn btn-primary" data-open-chat>Відкрити чат</button><a class="btn btn-secondary" href="platform.html">Детальніше</a></div>
       </div>
       <!-- Великий слайдер: фото кіностудії «Юність» (YouKnow studio), поруч із кожним .jpg лежить .webp -->
       <div class="reveal slider slider--hero" aria-roledescription="carousel" aria-label="Фото студентського життя">
@@ -106,12 +108,21 @@
   <!-- @partial chat-promo -->
   <!-- intro -->
   <section class="section home-intro" aria-labelledby="introTitle">
-    <div class="container home-intro__wrap reveal">
-      <h2 id="introTitle">Політехніка без зайвих пошуків</h2>
-      <p class="lead">Розклад, стипендії, гуртожитки, вступ і конспекти від старших курсів зазвичай розкидані по десятку чатів і сайтів. Тут усе це поруч: відкрив, знайшов, пішов далі.</p>
-      <p>Вступаєш? Зазирни в «Абітурієнтам»: там спеціальності, калькулятор бала і чесне пояснення, як проходить вступ 2026. Уже студент? Розклад, стипендії, гуртожитки і конспекти, якими діляться старші курси, лежать у «Студентам».</p>
-      <p>А найживіше тут - чат. Пишеш питання, і хтось зі своїх відповідає, часто за кілька хвилин. Вночі перед заліком теж. Якщо раптом тихо, є Міранда, наша віртуальна студентка: її кнопка внизу ліворуч на кожній сторінці.</p>
-      <div class="actions"><a class="btn btn-primary" href="abiturient.html">Абітурієнтам</a><a class="btn btn-secondary" href="student-info.html">Студентам</a></div>
+    <div class="container">
+      <div class="section-head section-head--center reveal">
+        <h2 id="introTitle">Усе для студента. В одному місці.</h2>
+      </div>
+      <div class="tiles">
+        <a class="tile reveal" href="platform.html"><strong>Платформа</strong><span>Хто ми і навіщо.</span></a>
+        <a class="tile reveal" href="student-life.html"><strong>Студентам</strong><span>Екзамени, конспекти, гуртожиток.</span></a>
+        <a class="tile reveal" href="work.html"><strong>Робота та проєкти</strong><span>Вакансії й команди.</span></a>
+        <a class="tile reveal" href="events.html"><strong>Зустрічі та події</strong><span>Що, де, коли.</span></a>
+        <a class="tile reveal" href="#chat" data-open-chat><strong>Чат</strong><span>Відповідь за кілька хвилин.</span></a>
+        <a class="tile reveal" href="teachers.html"><strong>Викладачам</strong><span>Корпуси, методички, тести.</span></a>
+        <a class="tile reveal" href="market.html"><strong>Маркет</strong><span>Від студентів студентам.</span></a>
+        <a class="tile reveal" href="homework-help.html"><strong>Взаємодопомога</strong><span>Допоможуть з будь-якого предмета.</span></a>
+        <a class="tile reveal" href="contact.html"><strong>Контакти</strong><span>Напишіть нам.</span></a>
+      </div>
     </div>
   </section>
   <!-- /intro -->
@@ -120,9 +131,8 @@
     <span class="ny__baubles" aria-hidden="true"><i></i><i></i><i></i></span>
     <div class="container ny__wrap reveal">
       <div class="ny__copy">
-        <h2 id="nyTitle">Сесія, свята і трохи снігу</h2>
-        <p>Грудень у Політехніці завжди однаковий: зранку заліки, ввечері гірлянди в гуртожитку і мандарини на підвіконні. Поки викладачі ставлять оцінки, ми ділимося в чаті конспектами, білетами і планами на канікули.</p>
-        <p>Здав останній залік? Напиши в чат, порадіємо разом. Ще ні? Там же підкажуть, що вчити першим.</p>
+        <h2 id="nyTitle">Вітаємо з Різдвом і Новим роком!</h2>
+        <p>Легкої сесії й теплих канікул.</p>
         <div class="actions"><button type="button" class="btn btn-primary" data-open-chat>Написати в чат</button><a class="btn btn-secondary" href="exam-prep.html">Підготовка до сесії</a></div>
       </div>
       <div class="ny__timer" data-ny-timer role="timer" aria-live="off">
@@ -134,17 +144,11 @@
     </div>
   </section>
   <!-- /new-year -->
-  <section class="stories-section" aria-label="Сторіз студентів">
-    <div class="container">
-      <div class="stories-head"><h2>Сторіз студентів</h2><a href="student-stories.html">Усі історії →</a></div>
-      <div class="stories" data-stories></div>
-    </div>
-  </section>
-  <!-- live-stats -->
+    <!-- live-stats -->
   <section class="section live-section">
     <div class="container">
       <div class="section-head reveal">
-        <h2>Трохи цифр про університет і про нас</h2>
+        <h2>Платформа в цифрах</h2>
       </div>
       <div class="live-stats">
         <div class="live-card reveal"><span class="live-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"
@@ -152,14 +156,14 @@
               <circle cx="12" cy="12" r="9" />
               <path d="M12 7v5l3 2" />
             </svg></span><strong class="live-card__big">125+ <small>років</small></strong><span
-            class="live-card__cap">Університет відкрився в 1899 році. Лічильник нижче рахує секунди, що минули відтоді.</span><span
+            class="live-card__cap">Секунд від 1899 року</span><span
             class="live-card__tick" data-live="since" data-live-arg="1899-01-01T00:00:00+02:00" aria-live="off">…</span>
         </div>
         <div class="live-card reveal"><span class="live-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"
               fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 12a8 8 0 0 1-11.7 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12Z" />
             </svg></span><strong class="live-card__big">24/7 <small>чат</small></strong><span
-            class="live-card__cap">Стільки повідомлень студенти вже написали в нашому чаті. Число оновлюється саме.</span><span
+            class="live-card__cap">Повідомлень у чаті</span><span
             class="live-card__tick" data-live="chat" data-live-arg="" aria-live="off">…</span></div>
         <div class="live-card reveal"><span class="live-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"
               fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -167,13 +171,13 @@
               <circle cx="9" cy="7" r="4" />
               <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
             </svg></span><strong class="live-card__big">Ми <small>World Students</small></strong><span
-            class="live-card__cap">Стільки людей уже зареєструвалися на платформі. Приєднуйтесь, будемо раді.</span><span
+            class="live-card__cap">Студентів на платформі</span><span
             class="live-card__tick" data-live="users" data-live-arg="" aria-live="off">…</span></div>
         <div class="live-card reveal"><span class="live-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"
               fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6" />
             </svg></span><strong class="live-card__big">47 <small>кафедр</small></strong><span
-            class="live-card__cap">На кафедрах готують гірників, енергетиків, айтівців, економістів і юристів.</span><span class="live-card__tick"
+            class="live-card__cap">Інститутів і факультетів</span><span class="live-card__tick"
             data-live="count" data-live-arg="9|інститутів і факультетів" aria-live="off">…</span></div>
       </div>
     </div>
@@ -182,9 +186,8 @@
   <section class="section ba-section">
     <div class="container">
       <div class="section-head reveal">
-        <h2>Дніпровська політехніка: зараз і в мріях студентів</h2>
-        <p>Потягніть повзунок: ліворуч головний корпус такий, який він зараз, праворуч вхід до університету, яким його бачать студенти у своїх мріях. <a
-            href="campus-dream.html">Дивитись усю візію →</a></p>
+        <h2>Зараз і в мріях</h2>
+        <p>Потягніть повзунок.</p>
       </div>
       <div class="ba reveal" data-ba role="group" aria-label="Порівняння: зараз і візія">
         <img class="ba__img" src="assets/img/Ntu-dream-university.jpg" alt="Візія оновленого входу до університету"
@@ -209,25 +212,25 @@
   <section class="section">
     <div class="container">
       <div class="section-head reveal">
-        <h2>Чим живе університет, крім пар</h2>
+        <h2>Більше, ніж пари</h2>
       </div>
       <div class="story" data-story>
         <div class="story__steps">
           <div class="story__step is-active" data-story-step="0">
             <h3>Лабораторії</h3>
-            <p>На практичних збирають схеми, програмують верстати з ЧПК і моделюють процеси на комп'ютері. Саме тут стає зрозуміло, навіщо була вся та теорія.</p>
+            <p>Схеми, верстати з ЧПК, моделювання.</p>
           </div>
           <div class="story__step" data-story-step="1">
             <h3>Команди</h3>
-            <p>Багато проєктів студенти роблять командами разом із компаніями-партнерами. Задачі там справжні, а не навчальні.</p>
+            <p>Справжні задачі з компаніями-партнерами.</p>
           </div>
           <div class="story__step" data-story-step="2">
             <h3>Пітчі й стартапи</h3>
-            <p>Свою ідею можна показати компаніям на пітчі або подати на грант Student Startup Fund чи PolyTECH EDU.</p>
+            <p>Покажи ідею компаніям або подай на грант.</p>
           </div>
           <div class="story__step" data-story-step="3">
             <h3>Нагороди</h3>
-            <p>Олімпіади, конкурси, іменні стипендії та навчання за кордоном за обміном. Тих, хто старається, тут помічають.</p>
+            <p>Олімпіади, конкурси, іменні стипендії.</p>
           </div>
         </div>
         <div class="story__stage">
@@ -257,44 +260,7 @@
     </div>
   </section>
   <!-- /story -->
-  <!-- news -->
-  <section class="section news-section" id="news">
-    <div class="container">
-      <div class="section-head news-head reveal">
-        <div>
-          <h2>Головне в університеті</h2>
-        </div><a class="btn btn-secondary" href="news.html">Усі новини університету</a>
-      </div>
-      <div class="news-grid">
-        <article class="news-card reveal"><a class="news-card__img" href="news.html#dorm-windows" tabindex="-1" aria-hidden="true">
-            <picture><source srcset="assets/img/news-dorm-windows.webp" type="image/webp"><img src="assets/img/news-dorm-windows.jpg" alt="" loading="lazy" decoding="async"></picture><span class="news-new">NEW</span>
-          </a>
-          <div class="news-card__body"><time datetime="2026-12-17">17.12.2026</time>
-            <h3><a href="news.html#dorm-windows">У гуртожитках замінюють вікна, пошкоджені обстрілами</a></h3>
-            <p>Фахівці зробили заміри ще у двох гуртожитках, де живуть переселенці. Роботи підтримують УВКБ ООН і Дніпровська міська рада.</p><a class="news-card__more" href="news.html#dorm-windows">Читати далі →</a>
-          </div>
-        </article>
-        <article class="news-card reveal"><a class="news-card__img" href="news.html#trofymenko" tabindex="-1" aria-hidden="true">
-            <picture><source srcset="assets/img/news-trofymenko.webp" type="image/webp"><img src="assets/img/news-trofymenko.jpg" alt="" loading="lazy" decoding="async"></picture><span class="news-new">NEW</span>
-          </a>
-          <div class="news-card__body"><time datetime="2026-12-16">16.12.2026</time>
-            <h3><a href="news.html#trofymenko">Заступник міністра освіти Микола Трофименко поспілкувався зі студентами</a></h3>
-            <p>Говорили про дуальну освіту і лабораторії, які університет створює разом із бізнесом.</p><a class="news-card__more" href="news.html#trofymenko">Читати далі →</a>
-          </div>
-        </article>
-        <article class="news-card reveal"><a class="news-card__img" href="news.html#neolith" tabindex="-1" aria-hidden="true">
-            <picture><source srcset="assets/img/news-neolith.webp" type="image/webp"><img src="assets/img/news-neolith.jpg" alt="" loading="lazy" decoding="async"></picture><span class="news-new">NEW</span>
-          </a>
-          <div class="news-card__body"><time datetime="2026-12-14">14.12.2026</time>
-            <h3><a href="news.html#neolith">Історики й геологи разом досліджують кам'яні знаряддя доби неоліту</a></h3>
-            <p>Знахідки з літніх розкопок студенти вивчають під поляризаційним мікроскопом.</p><a class="news-card__more" href="news.html#neolith">Читати далі →</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-  <!-- /news -->
-  <!-- @partial ig-posts -->
+    <!-- @partial ig-posts -->
   <!-- about-university -->
   <section class="section section-soft" id="about-university">
     <div class="container">
@@ -305,16 +271,6 @@
         <img src="assets/img/students-team-awards.jpg" alt="Команда студентів Дніпровської політехніки з нагородами «Битви вишів»"
           loading="lazy" decoding="async" width="1280" height="853">
       </figure>
-      <div class="seo-about reveal">
-        <p>Національний технічний університет «Дніпровська політехніка» (НТУ «ДП», Dnipro University of Technology,
-          колишній Національний гірничий університет) - один із найстаріших технічних університетів України. Його
-          історія почалася в 1899 році з Катеринославського вищого гірничого училища, а головний корпус і сьогодні
-          стоїть на проспекті Дмитра Яворницького, 19 у Дніпрі.</p>
-        <p>9 інститутів і факультетів, 47 кафедр, 114 освітніх програм - від гірництва й енергетики до ІТ, економіки та права. 19 наукових лабораторій і 17 університетів-партнерів у 10 країнах Європи.</p>
-        <div class="actions"><a class="btn btn-secondary" href="about.html">Про університет</a><a
-            class="btn btn-secondary" href="history.html">Історія з 1899 року</a><a class="btn btn-secondary"
-            href="programs.html">Освітні програми</a></div>
-      </div>
     </div>
   </section>
   <!-- /about-university -->

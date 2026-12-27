@@ -1,27 +1,11 @@
 {
 	"abiturient.html": [
-		"3731c811ab",
-		"2026-12-20"
-	],
-	"about.html": [
-		"04eeb11c87",
-		"2026-12-16"
-	],
-	"academic-council.html": [
-		"fec41c8869",
-		"2026-11-22"
-	],
-	"admission-office.html": [
-		"1c7e680a30",
-		"2026-12-16"
-	],
-	"applicant-guide.html": [
-		"1a108aa4f3",
-		"2026-12-20"
+		"3487fb5a89",
+		"2026-12-27"
 	],
 	"assignments.html": [
-		"628d823e9a",
-		"2026-12-16"
+		"b62d9f911e",
+		"2026-12-27"
 	],
 	"auth-action.html": [
 		"04d7b6abe1",
@@ -35,172 +19,80 @@
 		"e502b0926f",
 		"2026-12-09"
 	],
-	"calculator.html": [
-		"6d263465e9",
-		"2026-12-16"
-	],
-	"campus-dream.html": [
-		"3fb62b1d10",
-		"2026-12-16"
-	],
 	"campus.html": [
-		"f3ed8ad870",
-		"2026-12-16"
-	],
-	"conferences.html": [
-		"2726486c3e",
-		"2026-12-16"
+		"c04069db55",
+		"2026-12-27"
 	],
 	"contact.html": [
-		"4ab243e851",
-		"2026-12-16"
-	],
-	"education-process.html": [
-		"caea08e1e0",
-		"2026-12-20"
-	],
-	"education-quality.html": [
-		"904e4a8a36",
-		"2026-12-16"
-	],
-	"education.html": [
-		"862118db9f",
-		"2026-12-16"
+		"af2be42c63",
+		"2026-12-27"
 	],
 	"events.html": [
-		"0ecbf5c667",
-		"2026-12-20"
+		"4c255e10f5",
+		"2026-12-27"
 	],
 	"exam-prep.html": [
-		"f804e7ba33",
-		"2026-12-16"
+		"052d78f9c0",
+		"2026-12-27"
 	],
 	"forgot-password.html": [
 		"6117411ba3",
 		"2026-12-16"
 	],
-	"funding.html": [
-		"a11bbe9569",
-		"2026-12-16"
-	],
-	"history.html": [
-		"3ac447b16d",
-		"2026-12-16"
-	],
 	"homework-help.html": [
-		"f3226fdd21",
-		"2026-12-16"
+		"6bbe961c39",
+		"2026-12-27"
 	],
 	"index.html": [
-		"cbe8fdb46b",
-		"2026-12-20"
+		"2648d0dc9d",
+		"2026-12-27"
 	],
-	"institutes.html": [
-		"930c06fa15",
-		"2026-12-16"
-	],
-	"international.html": [
-		"002fa0af35",
-		"2026-12-16"
-	],
-	"journals.html": [
-		"d5f41ad515",
-		"2026-12-16"
+	"lecturers.html": [
+		"a0efa1e51f",
+		"2026-12-27"
 	],
 	"login.html": [
 		"7fe7824560",
 		"2026-12-16"
 	],
+	"market.html": [
+		"867f93842b",
+		"2026-12-27"
+	],
 	"materials.html": [
 		"98323b3b31",
 		"2026-12-16"
 	],
-	"media.html": [
-		"45333a23c9",
-		"2026-12-20"
-	],
-	"news.html": [
-		"27e041d458",
-		"2026-12-20"
-	],
-	"partners.html": [
-		"e3026cc76f",
-		"2026-12-16"
-	],
 	"personal-area.html": [
-		"ffb19f372b",
-		"2026-12-20"
+		"d0d232a199",
+		"2026-12-27"
 	],
 	"platform.html": [
-		"0ccdf07456",
-		"2026-12-20"
-	],
-	"pre-university.html": [
-		"fa8939b805",
-		"2026-12-16"
-	],
-	"programs.html": [
-		"e5bda5b449",
-		"2026-11-22"
-	],
-	"public-information.html": [
-		"c832ca7adb",
-		"2026-12-16"
+		"f7b56cc2e1",
+		"2026-12-27"
 	],
 	"rating.html": [
 		"2828277843",
 		"2026-12-09"
 	],
-	"rectorate.html": [
-		"77e6ec4196",
-		"2026-12-16"
-	],
 	"register.html": [
 		"4a6420ff11",
 		"2026-12-20"
 	],
-	"research-projects.html": [
-		"e510787a34",
-		"2026-12-16"
-	],
-	"schedule.html": [
-		"5cbd8d07df",
-		"2026-12-16"
-	],
-	"scholarships.html": [
-		"adca2b7738",
-		"2026-12-16"
-	],
-	"science.html": [
-		"d54bd03a27",
-		"2026-12-16"
-	],
-	"structure.html": [
-		"60daa4d9d7",
-		"2026-12-16"
-	],
-	"student-info.html": [
-		"5aa329f2d8",
-		"2026-12-16"
-	],
 	"student-life.html": [
-		"9fcce20f3b",
-		"2026-12-20"
-	],
-	"student-resources.html": [
-		"732f02297c",
-		"2026-12-20"
+		"2a68c7f494",
+		"2026-12-27"
 	],
 	"student-stories.html": [
 		"07eb81b446",
 		"2026-11-22"
 	],
-	"study-abroad.html": [
-		"614ee7f6f7",
-		"2026-12-16"
+	"teachers.html": [
+		"aa67970fad",
+		"2026-12-27"
 	],
-	"young-science.html": [
-		"44c4c62a9d",
-		"2026-12-16"
+	"work.html": [
+		"4049c7f462",
+		"2026-12-27"
 	]
 }

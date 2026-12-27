@@ -20,7 +20,8 @@
 		['Жести', '👍 👎 👌 ✌️ 🤞 🤟 🤘 👏 🙌 🤝 🙏 💪 👋 ✍️ 👀 🤙 👆 👉 🖐️'],
 		['Серця', '❤️ 🧡 💛 💚 💙 💜 🖤 🤍 💔 ❣️ 💕 💖 💯'],
 		['Навчання', '📚 📖 📝 ✏️ 📐 📏 🧮 💻 🖥️ ⌨️ 🎓 🏫 🔬 🧪 ⏰ 📅 ☕ 🍕 🧠 📎'],
-		['Інше', '🔥 ✨ ⭐ 🌟 🎉 🎊 🎁 🏆 ⚽ 🎮 🎧 🎵 🚀 💡 ✅ ❌ ⚡ 🇺🇦 🌈 🍀']
+		['Інше', '🔥 ✨ ⭐ 🌟 🎉 🎊 🎁 🏆 ⚽ 🎮 🎧 🎵 🚀 💡 ✅ ❌ ⚡ 🇺🇦 🌈 🍀'],
+		['Новий рік', '🎄 🎅 🤶 🧑‍🎄 ❄️ ☃️ ⛄ 🌨️ 🎁 🎀 🎉 🎊 🥳 🥂 🍾 🎆 🎇 ✨ 🌟 ⭐ 🔔 🕯️ 🦌 🧦 🧣 🧤 🍊 🍪 🥛 🫖 🍰 🎶 💫 🛷 ⛸️ 🏔️ 🪅 🎈']
 	]
 	var GIFS = [
 		['Привіт', 'xT9IgG50Fb7Mi0prBC CK0Eg2ymtfzTO2yVJD WS3i2y88foYpE584rI LPFNd1AJBoYcVUExmE Zwkxqa2c6C4avWnrq3 dzaUX7CAG0Ihi qGvmdlfJ0FtBSwxqA3 2oyfwkRTgdfMW7FTHd z2UMlACEJBF8dx58Y4 CKxQOrGaDqC5FhYr9v Sg4DwEJrCpGIU Cmr1OMJ2FN0B2'],
@@ -50,8 +51,19 @@
 		['Па-па', 'm9eG1qVjvN56H0MXt8 TOzV4yV9ia78pOr4Bg jUwpNzg9IcyrK 3o7WICht89LQdQZa2A 5BWuICFt68g7AbNMt2 m5B4JzuoIrrcbibbnc PF4NopbRuZj8I kaBU6pgv0OsPHz2yxy Xo2p7ETmZaQdd3MZqv UrcXN0zTfzTPi Ru9sjtZ09XOEg 7DzlajZNY5D0I'],
 		['Дедлайн', 'zMWTXLXa0KNek5yDPv Kx92SUYb8m5HINJL8y SwUpEicey6NNtGO4G2 23WkP7BaPCSgvLZYz0 U16OUT29Z6AbNqnqkn vu1TENU3Ymn1jutgaO o2ljIK5nTd55wsP9es a2sx8GRESFjqu4fYoc AspxmCZmV8kEG2VS8M wq1I3ILdsvYJub8Rwx jwxy5MXUWDKlUtQatg 26gsg1S8nihAfr70c'],
 		['Удачі', '12XDYvMJNcmLgQ tCxHdMIX3OD8KyNtjx Q2DBslD4yHQx0OPCi9 l3BwSPbqx3QGKEgpp2 3oeSAz6FqXCKuNFX6o EqF5Y99mEH29HcxXnq MYyIPGvh4e4gaXK61S pDgHg2Lcju3Ty UKWxGMEPjRwCA 3gM9hmQeWBLVXXrxvJ LJNP7qXusNsmhRKVUD 10AYkGR9M75nLW'],
-		['Вітаю', 'jJQC2puVZpTMO4vUs0 879RsXB8GvEuY95LNl ihef2mzZVbV4FygisP 7jyUZqUSrpyWUm754m 3o6fJ1BM7R2EBRDnxK Ov09jGgEThFKpxZ9eC g9582DNuQppxC AbM71atR2TJQq8c7vw DYPP3JTXIvPT3CPGhE TpNApZpyKgxlhYpXdv NbBJqE9xIoIeG0egGH Wrv5v6egIh7Ww']
+		['Вітаю', 'jJQC2puVZpTMO4vUs0 879RsXB8GvEuY95LNl ihef2mzZVbV4FygisP 7jyUZqUSrpyWUm754m 3o6fJ1BM7R2EBRDnxK Ov09jGgEThFKpxZ9eC g9582DNuQppxC AbM71atR2TJQq8c7vw DYPP3JTXIvPT3CPGhE TpNApZpyKgxlhYpXdv NbBJqE9xIoIeG0egGH Wrv5v6egIh7Ww'],
+		['Новий рік', 'feDB9YiI1m7SDCino3 iK9qjAhtU13UgPvCl1 lpTHlkVV4fVbwSeVAT sa6fW4dxwUkT75TfnE REpGrL1tIjfSR1y18F xAPBqtp5rknXhqVGsB 1ExID7zNI6Bsbs2d71 x3GBroVC37E42DmFRc NsTceS2EH3Mli ZW7GZxa37cuZi WYfQ45iRAjUewlq8DY NsKiCmWdA96V4w10N5 6VVsVaocKOQVQmV6Bx ecTaKSPqficSgrkHOH n8VXpmntZD4X9acX8H 6ZBpUX0CdJdaU ynfRHfcvJvYZyMokcs 36nLCXG4k5KIEVvHjc N9vMPfxnQWoN4bgFnQ'],
+		['Різдво', '9NbagFHfbQWazF4Qa8 ikTPDLtgOBpfYupzhS voCmVJc19hN34G5sPD D19Yv7cw3BbMp80tTk H2sqvbRNOXSrrYgoD9 hNBa3eb8B59rrUKmIp WmkqburJqXziM tRTG3AqhlOm5eS5FIa vSLIADRSTBuSI YmaroChJYV7B4VwST9 l0MYK69tY9PAenkjK PNaTIZZug1JT2 hKtBGZ6qYZmJVczCEr KnFOjDuYTLVVt4eU2V']
 	]
+	// новорічний сезон (як html.ny-season: 1 грудня - 14 січня): святкові емодзі й GIF показуємо першими
+	var NY_NOW = (function () { var d = new Date(); return d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 14) })()
+	var HOLIDAY = { 'Новий рік': 1, 'Різдво': 1 }
+	function holidayFirst(list) {
+		if (!NY_NOW) return list
+		return list.filter(function (g) { return HOLIDAY[g[0]] }).concat(list.filter(function (g) { return !HOLIDAY[g[0]] }))
+	}
+	EMOJI = holidayFirst(EMOJI)
+	GIFS = holidayFirst(GIFS)
 
 	function t(s) { return typeof T === 'function' ? T(s) : s }
 	function ls(k, v) {
@@ -193,6 +205,15 @@
 	var hiddenIds = (cfg.hiddenMessages || [])
 	var messages = []
 	var seen = {}
+	// групи (підчати): '' = загальний чат (chat/messages), інакше chat/rm/{room}; список груп - chat/rooms
+	var KEY_ROOM = 'ntu-chat-room'
+	var room = ''
+	try { room = sessionStorage.getItem(KEY_ROOM) || '' } catch (e) {}
+	if (!/^[A-Za-z0-9_-]{1,40}$/.test(room)) room = ''
+	var rooms = {}, roomsKey = ''
+	var editing = null // повідомлення, яке зараз редагуємо
+	function msgsPath() { return room ? 'chat/rm/' + room : 'chat/messages' }
+	function reactsPath() { return room ? 'chat/rr/' + room : 'chat/reactions' }
 	var lastSent = 0
 	var unread = 0
 	var isOpen = false
@@ -259,7 +280,7 @@
 		headBtns.appendChild(membersBtn)
 		headBtns.appendChild(themeBtn)
 	}
-	headBtns.appendChild(fullBtn)
+	// чат фіксованого розміру: кнопки «на весь екран» і ручки зміни розміру немає (2026-12-27)
 	headBtns.appendChild(close)
 	head.appendChild(headText)
 	head.appendChild(headBtns)
@@ -268,6 +289,27 @@
 	grip.type = 'button'
 	grip.setAttribute('aria-label', t('Змінити розмір чату (стрілки на клавіатурі, подвійний клік - стандартний розмір)'))
 	grip.title = t('Потягніть, щоб змінити розмір')
+
+	/* --- групи: смуга вкладок «Загальний · групи · + Група» і форма створення --- */
+	var roomsBar = el('div', 'chat-rooms')
+	roomsBar.setAttribute('role', 'tablist')
+	roomsBar.setAttribute('aria-label', t('Групи чату'))
+	roomsBar.hidden = true
+	var roomForm = el('form', 'chat-roomform')
+	roomForm.hidden = true
+	var roomName = el('input', 'chat-roomform__in')
+	roomName.type = 'text'
+	roomName.maxLength = 40
+	roomName.placeholder = t('Назва групи, напр. «ПЗ-24, 2 курс»')
+	roomName.setAttribute('aria-label', t('Назва групи'))
+	var roomOk = el('button', 'chat-roomform__ok', t('Створити'))
+	roomOk.type = 'submit'
+	var roomNo = el('button', 'chat-roomform__no', '✕')
+	roomNo.type = 'button'
+	roomNo.setAttribute('aria-label', t('Скасувати'))
+	roomForm.appendChild(roomName)
+	roomForm.appendChild(roomOk)
+	roomForm.appendChild(roomNo)
 
 	var list = el('div', 'chat-list')
 	list.setAttribute('aria-live', 'polite')
@@ -403,7 +445,16 @@
 	msgIn.setAttribute('aria-autocomplete', 'list')
 	msgIn.setAttribute('aria-controls', 'chatMentions')
 
+	var editLine = el('div', 'chat-editline')
+	editLine.hidden = true
+	var editLabel = el('span', 'chat-editline__t', t('Редагування повідомлення'))
+	var editCancel = el('button', 'chat-editline__x', '✕')
+	editCancel.type = 'button'
+	editCancel.setAttribute('aria-label', t('Скасувати редагування'))
+	editLine.appendChild(editLabel)
+	editLine.appendChild(editCancel)
 	form.appendChild(asLine)
+	form.appendChild(editLine)
 	form.appendChild(emojiPop)
 	form.appendChild(gifPop)
 	form.appendChild(mentionBox)
@@ -481,8 +532,9 @@
 	toast.hidden = true
 	toast.setAttribute('role', 'status')
 
-	panel.appendChild(grip)
 	panel.appendChild(head)
+	panel.appendChild(roomsBar)
+	panel.appendChild(roomForm)
 	panel.appendChild(list)
 	panel.appendChild(form)
 	panel.appendChild(gate)
@@ -584,6 +636,29 @@
 		})
 		return b
 	}
+	// своє текстове повідомлення можна змінити: текст іде в поле вводу, «Надіслати» зберігає зміну
+	function editBtn(m) {
+		var b = el('button', 'chat-msg__editbtn', '✎')
+		b.type = 'button'
+		b.title = t('Редагувати')
+		b.setAttribute('aria-label', t('Редагувати повідомлення'))
+		b.addEventListener('click', function (e) { e.stopPropagation(); startEdit(m) })
+		return b
+	}
+	function startEdit(m) {
+		editing = m
+		editLine.hidden = false
+		msgIn.value = m.t
+		msgIn.focus()
+		msgIn.setSelectionRange(msgIn.value.length, msgIn.value.length)
+	}
+	function stopEdit() {
+		if (!editing) return
+		editing = null
+		editLine.hidden = true
+		msgIn.value = ''
+	}
+	editCancel.addEventListener('click', function () { stopEdit(); msgIn.focus() })
 	function adminDelete(m) {
 		var del = el('button', 'chat-msg__del', '🗑')
 		del.type = 'button'
@@ -593,7 +668,7 @@
 			e.stopPropagation()
 			(window.NTU_AUTH && window.NTU_AUTH.confirm ? window.NTU_AUTH.confirm(t('Видалити це повідомлення для всіх?'), t('Видалити')) : Promise.resolve(window.confirm(t('Видалити це повідомлення для всіх?')))).then(function (ok) {
 				if (!ok) return
-				window.NTU_AUTH.db('DELETE', 'chat/messages/' + encodeURIComponent(m.id)).then(function () {
+				window.NTU_AUTH.db('DELETE', msgsPath() + '/' + encodeURIComponent(m.id)).then(function () {
 					if (window.NTU_AUTH.adminLog) window.NTU_AUTH.adminLog('chat.delete', m.u, (m.n || '') + ': ' + (m.t || (m.f && m.f.name) || ''))
 					messages = messages.filter(function (x) { return x.id !== m.id })
 					render()
@@ -674,8 +749,15 @@
 				tick.setAttribute('aria-label', tick.title)
 				meta.appendChild(tick)
 			}
-			if (chatAdmin && backend.remote && m.id) meta.appendChild(adminDelete(m))
-			else if (!mine && backend.remote && m.id && window.NTU_AUTH && window.NTU_AUTH.user) meta.appendChild(reportBtn(m))
+			if (m.e) {
+				var ed = el('span', 'chat-msg__edited', t('ред.'))
+				ed.title = t('Змінено') + ' ' + fmt(m.e)
+				meta.appendChild(ed)
+			}
+			if (mine && m.id && !bad && !GIF_RE.test(m.t) && (backend.remote || backend.edit)) meta.appendChild(editBtn(m))
+			var roomOwner = room && rooms[room] && rooms[room].o === myUid()
+			if ((chatAdmin || roomOwner) && backend.remote && m.id) meta.appendChild(adminDelete(m))
+			else if (!mine && !room && backend.remote && m.id && window.NTU_AUTH && window.NTU_AUTH.user) meta.appendChild(reportBtn(m))
 			b.appendChild(meta)
 			if (!bad) {
 				var addR = el('button', 'chat-msg__add')
@@ -833,9 +915,8 @@
 		if (save) ls(KEY_SIZE, c.join('x'))
 	}
 	function restoreSize() {
-		var m = /^(\d+)x(\d+)$/.exec(ls(KEY_SIZE) || '')
-		if (m && window.innerWidth > 520) applySize(+m[1], +m[2], false)
-		else applySize(0, 0, false)
+		// розмір фіксований: старий збережений розмір (ntu-chat-size) більше не застосовується
+		applySize(0, 0, false)
 	}
 	function setFull(on) {
 		var bottom = list.scrollHeight - list.scrollTop - list.clientHeight < 60
@@ -889,7 +970,13 @@
 	var addedOnce = false
 	function add(incoming) {
 		var added = 0, fresh = null
+		var changed = false
 		incoming.forEach(function (m) {
+			if (m && m.id && seen[m.id] && typeof m.t === 'string') {
+				var old = messages.find(function (x) { return x.id === m.id })
+				if (old && (old.t !== m.t || old.e !== m.e)) { old.t = m.t; old.e = m.e; changed = true }
+				return
+			}
 			if (!m || !m.id || seen[m.id] || typeof m.t !== 'string') return
 			if (hiddenIds.indexOf(m.id) >= 0) return
 			seen[m.id] = 1
@@ -900,7 +987,7 @@
 			else if (addedOnce && m.u !== myUid()) fresh = { n: m.n, t: 'GIF' }
 		})
 		addedOnce = true
-		if (!added) return
+		if (!added) { if (changed) render(); return }
 		if (fresh && window.NTU_AUTH && window.NTU_AUTH.alertNew && myUid()) window.NTU_AUTH.alertNew(t('Студентський чат') + ' · ' + (fresh.n || ''), fresh.t, isOpen)
 		messages.sort(function (a, b) { return a.ts - b.ts })
 		if (messages.length > 300) messages = messages.slice(-300)
@@ -915,20 +1002,22 @@
 		backend = {
 			remote: true,
 			load: function () {
-				return fetch(DB + '/chat/messages.json?orderBy=%22$key%22&limitToLast=200').then(function (r) {
+				var path = msgsPath()
+				return fetch(DB + '/' + path + '.json?orderBy=%22$key%22&limitToLast=200').then(function (r) {
 					if (!r.ok) throw new Error(r.status)
 					return r.json()
 				}).then(function (data) {
+					if (path !== msgsPath()) return [] // поки вантажили, перейшли в іншу групу
 					return Object.keys(data || {}).map(function (k) {
 						var v = data[k]
-						return { id: k, n: v.n, t: v.t, ts: v.ts, u: v.u }
+						return { id: k, n: v.n, t: v.t, ts: v.ts, u: v.u, e: typeof v.e === 'number' ? v.e : 0 }
 					})
 				})
 			},
 			save: function (m) {
 				var tk = window.NTU_AUTH && window.NTU_AUTH.remote ? window.NTU_AUTH.token() : Promise.resolve(null)
 				return tk.then(function (token) {
-					return fetch(DB + '/chat/messages.json' + (token ? '?auth=' + encodeURIComponent(token) : ''), {
+					return fetch(DB + '/' + msgsPath() + '.json' + (token ? '?auth=' + encodeURIComponent(token) : ''), {
 						method: 'POST',
 						headers: { 'Content-Type': 'application/json' },
 						body: JSON.stringify({ n: m.n, t: m.t, ts: m.ts, u: m.u })
@@ -939,7 +1028,7 @@
 				}).then(function (res) { return res.name })
 			},
 			loadReacts: function () {
-				return fetch(DB + '/chat/reactions.json?orderBy=%22$key%22&limitToLast=300').then(function (r) {
+				return fetch(DB + '/' + reactsPath() + '.json?orderBy=%22$key%22&limitToLast=300').then(function (r) {
 					if (!r.ok) throw new Error(r.status)
 					return r.json()
 				})
@@ -947,12 +1036,29 @@
 			react: function (mid, u, emoji) {
 				if (!/^[A-Za-z0-9_-]{1,40}$/.test(mid) || !window.NTU_AUTH) return Promise.reject(new Error('id'))
 				return window.NTU_AUTH.token().then(function (token) {
-					return fetch(DB + '/chat/reactions/' + mid + '/' + u + '.json?auth=' + encodeURIComponent(token), {
+					return fetch(DB + '/' + reactsPath() + '/' + mid + '/' + u + '.json?auth=' + encodeURIComponent(token), {
 						method: emoji ? 'PUT' : 'DELETE',
 						headers: { 'Content-Type': 'application/json' },
 						body: emoji ? JSON.stringify(emoji) : undefined
 					})
 				}).then(function (r) { if (!r.ok) throw new Error(r.status) })
+			},
+			// правило бази: змінювати можна лише своє повідомлення, ts і автор лишаються ті самі
+			edit: function (id, text) {
+				if (!/^[A-Za-z0-9_-]{1,40}$/.test(id) || !window.NTU_AUTH) return Promise.reject(new Error('id'))
+				return window.NTU_AUTH.db('PATCH', msgsPath() + '/' + id, { t: text, e: { '.sv': 'timestamp' } })
+			},
+			loadRooms: function () {
+				return fetch(DB + '/chat/rooms.json?orderBy=%22$key%22&limitToLast=40').then(function (r) {
+					if (!r.ok) throw new Error(r.status)
+					return r.json()
+				})
+			},
+			createRoom: function (name, u) {
+				return window.NTU_AUTH.db('POST', 'chat/rooms', { n: name, o: u, ts: { '.sv': 'timestamp' } }).then(function (res) { return res && res.name })
+			},
+			deleteRoom: function (rid) {
+				return window.NTU_AUTH.db('DELETE', 'chat/rooms/' + rid)
 			}
 		}
 	} else {
@@ -967,6 +1073,13 @@
 				all.push({ id: m.id, n: m.n, t: m.t, ts: m.ts, u: m.u })
 				ls(KEY_MSGS, JSON.stringify(all.slice(-500)))
 				return Promise.resolve(m.id)
+			},
+			edit: function (id, text) {
+				var all = []
+				try { all = JSON.parse(ls(KEY_MSGS) || '[]') } catch (e) {}
+				all.forEach(function (x) { if (x.id === id) { x.t = text; x.e = Date.now() } })
+				ls(KEY_MSGS, JSON.stringify(all))
+				return Promise.resolve()
 			},
 			loadReacts: function () {
 				try { return Promise.resolve(JSON.parse(ls('ntu-chat-reacts') || '{}')) } catch (e) { return Promise.resolve({}) }
@@ -1007,9 +1120,101 @@
 		status.textContent = t('на зв’язку')
 	}
 	function refresh() {
+		loadRooms()
 		return backend.load().then(function (list) { setStatus(true); add(list); return loadReacts() }, function () { setStatus(false) })
 			.then(function () { if (isOpen) { markSeen(); return loadSeen() } })
 	}
+
+	/* ---------- групи (підчати) ---------- */
+	function loadRooms() {
+		if (!backend.remote || !backend.loadRooms) { roomsBar.hidden = true; return }
+		backend.loadRooms().then(function (d) {
+			var k = JSON.stringify(d || {})
+			if (k === roomsKey) return
+			roomsKey = k
+			rooms = {}
+			Object.keys(d || {}).forEach(function (id) {
+				var r = d[id]
+				if (r && typeof r.n === 'string' && !isProfane(r.n)) rooms[id] = { n: r.n.slice(0, 40), o: r.o, ts: r.ts || 0 }
+			})
+			if (room && !rooms[room]) { switchRoom(''); return } // групу видалили
+			renderRooms()
+		}, function () {})
+	}
+	function roomTab(id, label) {
+		var b = el('button', 'chat-room' + (id === room ? ' is-active' : ''), label)
+		b.type = 'button'
+		b.setAttribute('role', 'tab')
+		b.setAttribute('aria-selected', id === room ? 'true' : 'false')
+		b.addEventListener('click', function () { if (id !== room) switchRoom(id) })
+		return b
+	}
+	function renderRooms() {
+		roomsBar.hidden = false
+		roomsBar.textContent = ''
+		roomsBar.appendChild(roomTab('', t('Загальний')))
+		Object.keys(rooms).sort(function (a, b) { return rooms[a].ts - rooms[b].ts }).forEach(function (id) { roomsBar.appendChild(roomTab(id, '# ' + rooms[id].n)) })
+		if (canWrite()) {
+			var add = el('button', 'chat-room chat-room--add', '+ ' + t('Група'))
+			add.type = 'button'
+			add.setAttribute('aria-label', t('Створити групу'))
+			add.addEventListener('click', function () { roomForm.hidden = !roomForm.hidden; if (!roomForm.hidden) roomName.focus() })
+			roomsBar.appendChild(add)
+		}
+		if (room && rooms[room] && (rooms[room].o === myUid() || chatAdmin)) {
+			var del = el('button', 'chat-room chat-room--del', '🗑')
+			del.type = 'button'
+			del.title = t('Видалити групу')
+			del.setAttribute('aria-label', del.title)
+			del.addEventListener('click', function () {
+				var ask = window.NTU_AUTH && window.NTU_AUTH.confirm ? window.NTU_AUTH.confirm(t('Видалити групу «') + rooms[room].n + '»?', t('Видалити')) : Promise.resolve(window.confirm(t('Видалити групу?')))
+				ask.then(function (ok) {
+					if (!ok) return
+					var rid = room
+					// спершу повідомлення і реакції (правило перевіряє власника групи), потім саму групу
+					var A = window.NTU_AUTH
+					Promise.all([A.db('DELETE', 'chat/rm/' + rid), A.db('DELETE', 'chat/rr/' + rid)]).then(function () { return backend.deleteRoom(rid) }).then(function () {
+						delete rooms[rid]
+						roomsKey = ''
+						switchRoom('')
+					}, function (err) { window.alert(err.message) })
+				})
+			})
+			roomsBar.appendChild(del)
+		}
+		var act = roomsBar.querySelector('.is-active')
+		if (act && act.scrollIntoView) act.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+	}
+	function switchRoom(id) {
+		room = id
+		try { id ? sessionStorage.setItem(KEY_ROOM, id) : sessionStorage.removeItem(KEY_ROOM) } catch (e) {}
+		stopEdit()
+		messages = []
+		seen = {}
+		reacts = {}
+		reactsKey = ''
+		typers = []
+		closeRpick()
+		empty.textContent = id ? t('У групі поки тихо. Напишіть першим!') : t('Поки що тут тихо. Напиши перше повідомлення!')
+		renderRooms()
+		render()
+		setStatus()
+		refresh()
+	}
+	roomNo.addEventListener('click', function () { roomForm.hidden = true; roomName.value = '' })
+	roomForm.addEventListener('submit', function (e) {
+		e.preventDefault()
+		var name = roomName.value.trim().replace(/\s+/g, ' ').slice(0, 40)
+		var u = me()
+		if (!u || !canWrite() || name.length < 2) { roomName.focus(); return }
+		if (isProfane(name)) { note.textContent = t('Нецензурна лексика заборонена. Будь ласка, спілкуйтеся ввічливо.'); return }
+		roomOk.disabled = true
+		backend.createRoom(name, u.uid).then(function (id) {
+			roomForm.hidden = true
+			roomName.value = ''
+			if (id) { rooms[id] = { n: name, o: u.uid, ts: Date.now() }; roomsKey = ''; switchRoom(id) }
+		}, function () { note.textContent = t('Не вдалося створити групу. Спробуйте ще раз.') }).then(function () { roomOk.disabled = false })
+	})
 
 	/* ---------- профіль по кліку ---------- */
 	function clickable(node, uid, name) {
@@ -1067,7 +1272,7 @@
 		return r
 	}
 	function pollTyping() {
-		if (!backend.remote || !isOpen || document.hidden) return
+		if (!backend.remote || !isOpen || document.hidden || room) return
 		fetch(DB + '/chat/typing.json').then(function (r) { return r.ok ? r.json() : null }).then(function (d) {
 			d = d || {}
 			var meId = myUid(), next = []
@@ -1086,7 +1291,7 @@
 	}
 	function iAmTyping() {
 		var A = window.NTU_AUTH, u = me()
-		if (!backend.remote || !A || !u || !canWrite()) return
+		if (!backend.remote || !A || !u || !canWrite() || room || editing) return
 		if (!msgIn.value.trim() || (A.pref && !A.pref('typing'))) { stopTyping(); return }
 		if (Date.now() - myTypingAt < 1500) return
 		myTypingAt = Date.now()
@@ -1104,20 +1309,21 @@
 	/* ---------- хто переглянув: chat/seen/{uid} = час останнього переглянутого повідомлення ---------- */
 	// seenMap, seenKey, seenWritten - оголошені вгорі
 	function seenCount(ts) {
+		if (room) return 0
 		var meId = myUid(), n = 0
 		Object.keys(seenMap).forEach(function (u) { if (u !== meId && typeof seenMap[u] === 'number' && seenMap[u] >= ts) n++ })
 		return n
 	}
 	function markSeen() {
 		var A = window.NTU_AUTH, u = me()
-		if (!backend.remote || !A || !u || document.hidden || !messages.length) return
+		if (!backend.remote || !A || !u || document.hidden || !messages.length || room) return
 		var last = messages[messages.length - 1].ts
 		if (last <= seenWritten) return
 		seenWritten = last
 		A.db('PUT', 'chat/seen/' + u.uid, last, true).catch(function () { seenWritten = 0 })
 	}
 	function loadSeen() {
-		if (!backend.remote) return
+		if (!backend.remote || room) return
 		return fetch(DB + '/chat/seen.json').then(function (r) { return r.ok ? r.json() : null }).then(function (d) {
 			var k = JSON.stringify(d || {})
 			if (k === seenKey) return
@@ -1149,8 +1355,13 @@
 	var stickBottom = true
 	list.addEventListener('scroll', function () { stickBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 60 }, { passive: true })
 	if (window.ResizeObserver) new ResizeObserver(function () { if (isOpen && stickBottom) list.scrollTop = list.scrollHeight }).observe(list)
-	function open(kind) {
+	// чат «фіксований»: відкритий чат лишається відкритим на наступних сторінках (до кінця візиту)
+	var KEY_OPEN = 'ntu-chat-open'
+	function keepOpen(on) { try { on ? sessionStorage.setItem(KEY_OPEN, '1') : sessionStorage.removeItem(KEY_OPEN) } catch (e) {} }
+	function wasOpen() { try { return sessionStorage.getItem(KEY_OPEN) === '1' } catch (e) { return false } }
+	function open(kind, restoring) {
 		isOpen = true
+		keepOpen(true)
 		document.dispatchEvent(new CustomEvent('ntu:panel', { detail: 'chat' }))
 		typingPrev = null
 		loadStats(true)
@@ -1165,6 +1376,7 @@
 		list.scrollTop = list.scrollHeight
 		stickBottom = true
 		if (me() && kind === 'help' && !msgIn.value) msgIn.value = t('Потрібна допомога з предметом: ')
+		if (restoring) return
 		setTimeout(function () {
 			if (!canWrite()) { if (!me()) gLogin.focus(); return }
 			msgIn.focus({ preventScroll: true })
@@ -1172,6 +1384,7 @@
 		}, 50)
 	}
 	function shut(noFocus) {
+		stopEdit()
 		closePops()
 		if (window.NTU_CHATMEMBERS) window.NTU_CHATMEMBERS.close(true)
 		if (CP) CP.closePicker()
@@ -1185,6 +1398,8 @@
 		if (isFull) setFull(false)
 		panel.hidden = true
 		root.classList.remove('is-open')
+		// закрили самі (кнопка, Esc) - не відкривати на наступній сторінці; згорнули через Students AI - так само
+		keepOpen(false)
 		if (noFocus !== true) fab.focus()
 	}
 	// відкрили Students AI - чат згортається
@@ -1198,6 +1413,7 @@
 		if (!mentionBox.hidden) { hideMentions(); return }
 		if (!emojiPop.hidden || !gifPop.hidden) { var b = !gifPop.hidden ? gifBtn : emojiBtn; closePops(); b.focus(); return }
 		if (isFull) { setFull(false); fullBtn.focus(); return }
+		if (editing) { stopEdit(); return }
 		shut()
 	})
 
@@ -1349,6 +1565,22 @@
 			return false
 		}).then(function (ok) { send.disabled = false; return ok })
 	}
+	function saveEdit(text) {
+		var m = editing
+		note.textContent = ''
+		if (!text) { note.textContent = t('Напишіть повідомлення або оберіть GIF.'); return }
+		if (text === m.t) { stopEdit(); return }
+		if (isProfane(text)) { note.textContent = t('Нецензурна лексика заборонена. Будь ласка, спілкуйтеся ввічливо.'); return }
+		send.disabled = true
+		backend.edit(m.id, text.slice(0, MAX_LEN)).then(function () {
+			m.t = text.slice(0, MAX_LEN)
+			m.e = Date.now()
+			stopEdit()
+			render()
+		}, function () {
+			note.textContent = t('Не вдалося зберегти зміну. Спробуйте ще раз.')
+		}).then(function () { send.disabled = false; msgIn.focus() })
+	}
 	function sendGif(id) {
 		if (!/^[A-Za-z0-9]{6,40}$/.test(id)) return
 		closePops()
@@ -1359,6 +1591,7 @@
 		hideMentions()
 		closePops()
 		var text = msgIn.value.trim().replace(/\s+/g, ' ')
+		if (editing) { saveEdit(text); return }
 		if (!text) { note.textContent = t('Напишіть повідомлення або оберіть GIF.'); msgIn.focus(); return }
 		deliver(text, false).then(function (ok) {
 			if (ok) msgIn.value = ''
@@ -1370,6 +1603,7 @@
 		document.body.appendChild(root)
 		setStatus(true)
 		refresh()
+		if (wasOpen() && window.innerWidth > 720) open(null, true)
 		setInterval(function () { if (!document.hidden) refresh() }, POLL_MS)
 	}
 	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount)

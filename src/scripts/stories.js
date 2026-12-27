@@ -15,6 +15,7 @@
 		A.isAdmin().then(function (v) { if (v !== isAdmin) { isAdmin = v; document.dispatchEvent(new Event('ntu:admin')) } })
 	})
 	var DAY = 24 * 60 * 60 * 1000
+	var SCHEDULE_MAX = 60 * DAY // сторіз можна запланувати не далі ніж на 60 днів
 	var STORY_MS = 6000
 	var MAX_CAPTION = 200
 	var MAX_TITLE = 120
@@ -43,6 +44,21 @@
 		return new Date(ts).toLocaleDateString(document.documentElement.lang === 'en' ? 'en-GB' : 'uk-UA')
 	}
 	function safeImg(u) { return typeof u === 'string' && /^https:\/\/ntu\.dp\.ua\/uploads\//.test(u) ? u : '' }
+	// музика сторіз: свій трек (наш сервер) або 30-секундний фрагмент з каталогу iTunes (пошук за назвою)
+	var CATALOG_RE = /^https:\/\/audio-ssl\.itunes\.apple\.com\//
+	function safeAudio(u) { return safeImg(u) || (typeof u === 'string' && u.length <= 300 && CATALOG_RE.test(u) ? u : '') }
+	/* пошук пісень у каталозі iTunes (безкоштовно, без ключа, CORS дозволено) -> [{url, title, art}] */
+	function searchSongs(q) {
+		var url = 'https://itunes.apple.com/search?media=music&entity=song&limit=25&country=UA&term=' + encodeURIComponent(q)
+		return fetch(url).then(function (r) {
+			if (!r.ok) throw new Error(t('Пошук музики зараз недоступний.'))
+			return r.json()
+		}).then(function (d) {
+			return (d.results || []).filter(function (x) { return CATALOG_RE.test(x.previewUrl || '') }).map(function (x) {
+				return { url: x.previewUrl, title: ((x.artistName || '') + ' - ' + (x.trackName || '')).slice(0, 80), art: x.artworkUrl60 || '' }
+			})
+		})
+	}
 	function profane(s) { return typeof window.NTU_isProfane === 'function' && window.NTU_isProfane(s) }
 	function seenSet() { try { return JSON.parse(localStorage.getItem(LS_SEEN) || '{}') } catch (e) { return {} } }
 	function markSeen(id) {
@@ -147,12 +163,12 @@
 		return uploadStoryFile(file)
 	}
 	function musicTitle(s) {
-		if (safeImg(s.mu)) return s.mt || t('Свій трек')
+		if (safeAudio(s.mu)) return s.mt || t('Свій трек')
 		return ''
 	}
 	/* програє музику сторіз; повертає stop() */
 	function playMusic(s) {
-		if (safeImg(s.mu)) {
+		if (safeAudio(s.mu)) {
 			var a = new Audio(s.mu)
 			a.loop = true
 			a.volume = 0.7
@@ -170,7 +186,10 @@
 			var since = Date.now() - DAY
 			return A.db('GET', 'stories?orderBy=%22ts%22&startAt=' + since, undefined, false).then(function (d) {
 				var by = {}
-				toList(d).filter(function (s) { return s.ts > since && (safeImg(s.img) || safeImg(s.v)) }).sort(function (a, b) { return a.ts - b.ts }).forEach(function (s) {
+				var meId = A.user && A.user.uid, now = Date.now()
+				// заплановані (ts у майбутньому) бачить лише автор, решта - з моменту ts і 24 години
+				toList(d).filter(function (s) { return s.ts > since && (s.ts <= now || s.u === meId) && (safeImg(s.img) || safeImg(s.v)) }).sort(function (a, b) { return a.ts - b.ts }).forEach(function (s) {
+					s.later = s.ts > now
 					if (!by[s.u]) by[s.u] = { u: s.u, n: s.n, items: [] }
 					by[s.u].items.push(s)
 				})
@@ -297,7 +316,7 @@
 			who.textContent = ''
 			who.appendChild(avatar(g.u, g.n, 'story-view__ava'))
 			who.appendChild(el('b', null, g.n || '?'))
-			ov.querySelector('.story-view__time').textContent = ago(s.ts)
+			ov.querySelector('.story-view__time').textContent = s.later ? t('Заплановано на') + ' ' + new Date(s.ts).toLocaleString(document.documentElement.lang === 'en' ? 'en-GB' : 'uk-UA', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) : ago(s.ts)
 			var cap = ov.querySelector('.story-view__cap')
 			cap.textContent = s.c || ''
 			cap.hidden = !s.c
@@ -603,7 +622,7 @@
 			var sel = el('select')
 			sel.id = 'storyMusic'
 			mlab.htmlFor = 'storyMusic'
-			var opts = [['', t('Без музики')], ['own', t('Свій трек (MP3)…')]]
+			var opts = [['', t('Без музики')], ['find', t('Знайти пісню за назвою…')], ['own', t('Свій трек (MP3)…')]]
 			opts.forEach(function (o) { var op = el('option', null, o[1]); op.value = o[0]; sel.appendChild(op) })
 			var play = el('button', 'story-compose__play')
 			play.type = 'button'
@@ -622,8 +641,77 @@
 			ownName.type = 'button'
 			ownName.hidden = true
 			ownName.title = t('Змінити трек')
-			ownName.addEventListener('click', function () { audioIn.click() }) // інакше вибрати інший трек не можна: select уже «Свій трек»
+			ownName.addEventListener('click', function () { if (sel.value === 'find') qIn.focus(); else audioIn.click() }) // інакше вибрати інший трек не можна: select уже «Свій трек»
 			box.appendChild(ownName)
+
+			// пошук пісні за назвою (каталог iTunes, фрагмент 30 с)
+			var found = el('div', 'story-music')
+			found.hidden = true
+			var qIn = el('input')
+			qIn.type = 'search'
+			qIn.placeholder = t('Назва пісні або виконавець')
+			qIn.setAttribute('aria-label', t('Назва пісні або виконавець'))
+			var chips = el('div', 'story-music__chips')
+			;['Новорічні пісні', 'Щедрик', 'Українські хіти', 'Christmas', 'Lo-fi', 'Pop hits'].forEach(function (c) {
+				var b = el('button', 'story-music__chip', t(c))
+				b.type = 'button'
+				b.addEventListener('click', function () { qIn.value = t(c); runSearch() })
+				chips.appendChild(b)
+			})
+			var list = el('div', 'story-music__list')
+			list.setAttribute('role', 'listbox')
+			found.appendChild(qIn)
+			found.appendChild(chips)
+			found.appendChild(list)
+			box.appendChild(found)
+			var picked = null, searchTimer = 0, searchSeq = 0
+			function showFound(items) {
+				list.textContent = ''
+				if (!items.length) { list.appendChild(el('p', 'account__hint', t('Нічого не знайшли. Спробуйте іншу назву.'))); return }
+				items.forEach(function (it) {
+					var row = el('button', 'story-music__row' + (picked && picked.url === it.url ? ' is-picked' : ''))
+					row.type = 'button'
+					row.setAttribute('role', 'option')
+					if (it.art) { var im = el('img'); im.src = it.art; im.alt = ''; im.loading = 'lazy'; row.appendChild(im) }
+					row.appendChild(el('span', null, it.title))
+					row.addEventListener('click', function () {
+						picked = it
+						list.querySelectorAll('.story-music__row').forEach(function (x) { x.classList.toggle('is-picked', x === row) })
+						ownName.textContent = '♪ ' + it.title
+						ownName.hidden = false
+						play.disabled = false
+						stopPrev()
+						play.click() // одразу програємо фрагмент, щоб було чути, що обрали
+					})
+					list.appendChild(row)
+				})
+			}
+			function runSearch() {
+				var q = qIn.value.trim()
+				if (q.length < 2) { list.textContent = ''; return }
+				var my = ++searchSeq
+				list.textContent = ''
+				list.appendChild(el('p', 'account__hint', t('Шукаємо…')))
+				searchSongs(q).then(function (items) { if (my === searchSeq) showFound(items) })
+					.catch(function (e) { if (my === searchSeq) { list.textContent = ''; list.appendChild(el('p', 'account__hint', e.message || t('Пошук музики зараз недоступний.'))) } })
+			}
+			qIn.addEventListener('input', function () { clearTimeout(searchTimer); searchTimer = setTimeout(runSearch, 350) })
+			qIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(searchTimer); runSearch() } })
+
+			// відкладена публікація: сторіз з'явиться в обраний час і буде видна 24 години (напр. щоденні святкові)
+			var whenRow = el('div', 'story-compose__when')
+			var whenLab = el('label', null, t('Показати пізніше'))
+			var whenIn = el('input')
+			whenIn.type = 'datetime-local'
+			whenIn.id = 'storyWhen'
+			whenLab.htmlFor = 'storyWhen'
+			var pad = function (n) { return (n < 10 ? '0' : '') + n }
+			var toLocal = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes()) }
+			whenIn.min = toLocal(new Date())
+			whenIn.max = toLocal(new Date(Date.now() + SCHEDULE_MAX))
+			whenRow.appendChild(whenLab)
+			whenRow.appendChild(whenIn)
+			box.appendChild(whenRow)
 
 			var msg = el('p', 'form-note-status', why)
 			box.appendChild(msg)
@@ -680,14 +768,23 @@
 			})
 			sel.addEventListener('change', function () {
 				stopPrev()
-				if (sel.value === 'own') { audioIn.click(); return }
+				found.hidden = sel.value !== 'find'
+				if (sel.value === 'own') { picked = null; found.hidden = true; audioIn.click(); return }
 				ownTrack = null
+				if (sel.value === 'find') {
+					ownName.hidden = !picked
+					play.disabled = !picked
+					if (!list.children.length) { qIn.value = t('Новорічні пісні'); runSearch() }
+					setTimeout(function () { qIn.focus() }, 30)
+					return
+				}
+				picked = null
 				ownName.hidden = true
-				play.disabled = !sel.value
+				play.disabled = true
 			})
 			audioIn.addEventListener('change', function () {
 				var f = audioIn.files && audioIn.files[0]
-				if (!f) { if (!ownTrack) sel.value = ''; return }
+				if (!f) { if (!ownTrack) { sel.value = ''; play.disabled = true } return }
 				if ((!/^audio\/(mpeg|mp3|mp4|x-m4a|ogg)$/.test(f.type) && !/\.(mp3|m4a|ogg)$/i.test(f.name)) || f.size > MAX_AUDIO_MB * 1024 * 1024) {
 					msg.textContent = t('Музика: MP3, M4A або OGG до 10 МБ.')
 					audioIn.value = ''
@@ -706,6 +803,11 @@
 					var a = new Audio(URL.createObjectURL(ownTrack))
 					a.play().catch(function () {})
 					stopPreview = function () { a.pause(); URL.revokeObjectURL(a.src) }
+				} else if (sel.value === 'find' && picked) {
+					var b = new Audio(picked.url)
+					b.play().catch(function () {})
+					b.addEventListener('ended', stopPrev)
+					stopPreview = function () { b.pause(); b.src = '' }
 				} else return
 				play.classList.add('is-playing')
 				play.setAttribute('aria-label', t('Зупинити'))
@@ -716,15 +818,20 @@
 				if (!file) { msg.textContent = t('Оберіть фото або відео.'); return }
 				if (profane(c)) { msg.textContent = t('Підпис містить недопустимі слова.'); return }
 				if (sel.value === 'own' && !ownTrack) { msg.textContent = t('Оберіть файл з музикою.'); return }
+				if (sel.value === 'find' && !picked) { msg.textContent = t('Оберіть пісню зі списку.'); return }
 				stopPrev()
 				send.disabled = true
 				msg.textContent = t('Завантажуємо…')
 				var u = A.user
-				var data = { u: u.uid, n: String(u.name || '').slice(0, 40), c: c, ts: { '.sv': 'timestamp' } }
+				var at = whenIn.value ? new Date(whenIn.value).getTime() : 0
+				if (at && (!isFinite(at) || at > Date.now() + SCHEDULE_MAX)) { msg.textContent = t('Оберіть дату не пізніше ніж за 60 днів.'); send.disabled = false; return }
+				if (at && at <= Date.now()) at = 0
+				var data = { u: u.uid, n: String(u.name || '').slice(0, 40), c: c, ts: at || { '.sv': 'timestamp' } }
 				var media = isVideo
 					? uploadStoryFile(file).then(function (url) { data.v = url })
 					: compress(file).then(uploadStoryFile).then(function (url) { data.img = url })
 				media.then(function () {
+					if (sel.value === 'find') { data.mu = picked.url; data.mt = picked.title; return }
 					if (sel.value === 'own') return uploadAudio(ownTrack).then(function (url) { data.mu = url; data.mt = ownTrack.name.replace(/\.[a-z0-9]+$/i, '').slice(0, 80) })
 				}).then(function () {
 					// вікно закрили під час завантаження - вважаємо це скасуванням і не публікуємо

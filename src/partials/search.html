@@ -1,0 +1,14 @@
+<button type="button" class="hsearch__btn" data-search-open aria-label="Пошук по сайту" aria-expanded="false" aria-controls="siteSearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+<div class="hsearch" id="siteSearch" role="dialog" aria-modal="false" aria-label="Пошук по сайту" hidden>
+<div class="hsearch__panel container">
+<form class="hsearch__form" role="search" data-search-form>
+<svg class="hsearch__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<label class="sr-only" for="siteSearchInput">Пошук по сайту</label>
+<input id="siteSearchInput" type="search" autocomplete="off" spellcheck="false" maxlength="80" data-search-input>
+<span class="hsearch__ph" data-search-ph aria-hidden="true"></span>
+<button type="button" class="hsearch__close" data-search-close aria-label="Закрити пошук">✕</button>
+</form>
+<p class="hsearch__label" data-search-label>Швидкі посилання</p>
+<ul class="hsearch__list" data-search-list aria-live="polite"></ul>
+</div>
+</div>

@@ -72,13 +72,23 @@ const asset = rel => {
 
 /* ---------------------------------------------------------------- chrome */
 const CHEV = '<svg class="mega__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
-const groupOf = key => (menu.find(g => g.items.some(i => i.nav === key)) || {}).key
+// a page belongs to the group whose own page it is (Події, Взаємодопомога...), otherwise to the first group listing it
+const groupOf = key => (menu.find(g => g.items.some(i => i.nav === key && i.href === g.href)) || menu.find(g => g.items.some(i => i.nav === key)) || {}).key
+// groups with one page are plain header links; "#chat" opens the chat panel instead of a page
+// (a dropdown with a single entry looks broken, so a group needs at least two pages besides its own to get one)
+const isSimple = g => g.items.filter(i => i.href !== g.href).length < 2
+const topAttrs = g => g.href === '#chat' ? ' data-open-chat role="button"' : ''
 
 function header(pageKey) {
 	const active = groupOf(pageKey)
 	const out = [partial('topbar'), '<header class="header">', '<div class="scroll-progress-bar" id="scrollProgress"></div>', '<div class="container header-inner">',
 		partial('brand'), '<nav class="nav mega" aria-label="Головне меню">']
 	for (const g of menu) {
+		if (isSimple(g)) {
+			const cur = g.key === active ? ' active" aria-current="page' : ''
+			out.push(`<div class="mega__item"><a href="${g.href}" class="nav__link mega__top mega__top--link${cur}" data-nav-group="${g.key}"${topAttrs(g)}>${g.label}</a></div>`)
+			continue
+		}
 		out.push('<div class="mega__item" data-mega>')
 		out.push(`<a href="${g.href}" class="nav__link mega__top${g.key === active ? ' active' : ''}" data-nav-group="${g.key}" aria-haspopup="true" aria-expanded="false" aria-controls="mega-${g.key}">${g.label}${CHEV}</a>`)
 		out.push(`<div class="mega__panel" id="mega-${g.key}">`)
@@ -92,11 +102,12 @@ function header(pageKey) {
 		}
 		out.push('</ul></div></div>')
 	}
-	out.push('</nav>', partial('account-button'), partial('display-prefs'))
+	out.push('</nav>', partial('search'), partial('account-button'), partial('display-prefs'))
 	out.push('<button class="burger" onclick="toggleMenu()" aria-label="Меню" aria-controls="mobileNav" aria-expanded="false"><span></span><span></span><span></span></button>')
 	out.push('</div>', '</header>')
 	out.push('<div class="mobile-nav" id="mobileNav"><a href="index.html" data-nav="home" class="mobile-nav__home">Головна</a>')
 	for (const g of menu) {
+		if (isSimple(g)) { out.push(`<a href="${g.href}" class="mobile-nav__home" data-nav-group="${g.key}"${topAttrs(g)}>${g.label}</a>`); continue }
 		out.push(`<details class="mnav"${g.key === active ? ' open' : ''}><summary>${g.label}</summary><div class="mnav__links">`)
 		const seen = new Set()
 		for (const it of g.items) {
@@ -110,14 +121,23 @@ function header(pageKey) {
 	return out.join('\n')
 }
 
+// Footer (Apple-like): brand line + Instagram, three short link columns, a thin bottom line.
+// Columns are picked from menu.json by group key, so labels and URLs stay in one place.
 function footer() {
-	const cols = menu.map(g => {
-		const seen = new Set()
-		const links = g.items.filter(it => !it.href.includes('#') && !seen.has(it.href) && seen.add(it.href)).map(it => `<a href="${it.href}">${it.label}</a>`)
-		return `<div><h4>${g.label}</h4>${links.join('')}</div>`
-	})
-	return ['<footer class="footer">', partial('footer-brand'), '<div class="container footer-grid footer-grid--menu">', ...cols, '</div>',
-		'<div class="container footer-bottom">© <span id="year"></span> · Студентська платформа · World Students</div>', '</footer>'].join('\n')
+	const byKey = k => menu.find(g => g.key === k)
+	const link = (href, label) => `<a href="${href}"${href === '#chat' ? ' data-open-chat role="button"' : ''}>${label}</a>`
+	const top = k => { const g = byKey(k); return g ? link(g.href, g.label) : '' }
+	const seen = new Set()
+	const study = (byKey('students')?.items || []).filter(it => !it.href.includes('#') && !seen.has(it.href) && seen.add(it.href)).map(it => link(it.href, it.label))
+	const platform = byKey('platform')?.items || []
+	const cols = [
+		['Студентам', study.join('')],
+		['Спільнота', ['events', 'chat', 'help', 'market', 'work'].map(top).join('')],
+		['Платформа', platform.map(it => link(it.href, it.label)).join('') + top('teachers') + top('contact')],
+	]
+	return ['<footer class="footer">', partial('footer-brand'),
+		'<nav class="container footer-cols" aria-label="Розділи сайту">', ...cols.map(([h, l]) => `<div class="footer-col"><h4>${h}</h4>${l}</div>`), '</nav>',
+		'<div class="container footer-bottom"><span>© <span id="year"></span> World Students · Студентська платформа НТУ «ДП»</span><span>Від студентів для студентів</span></div>', '</footer>'].join('\n')
 }
 
 function head(fm) {
@@ -165,7 +185,7 @@ function head(fm) {
 		'<link rel="manifest" href="site.webmanifest">',
 		// applies saved display preferences before the first paint (no flash of the wrong theme);
 		// the preloader shows only on the first page of a visit (class no-pl hides it on the following pages)
-		"<script>try{var d=document.documentElement,t=sessionStorage.getItem('ntu-theme')||'light';d.setAttribute('data-theme',t);d.lang=localStorage.getItem('ntu-lang')||'uk';var f=localStorage.getItem('ntu-fs');if(f)d.setAttribute('data-fs',f);if(localStorage.getItem('ntu-bw')==='1')d.setAttribute('data-bw','1');if(sessionStorage.getItem('ntu-pl')||(document.referrer&&new URL(document.referrer).host===location.host))d.classList.add('no-pl')}catch(e){}</script>",
+		"<script>try{var d=document.documentElement,t=sessionStorage.getItem('ntu-theme')||'light';d.setAttribute('data-theme',t);d.lang=localStorage.getItem('ntu-lang')||'uk';var f=localStorage.getItem('ntu-fs');if(f)d.setAttribute('data-fs',f);if(localStorage.getItem('ntu-bw')==='1')d.setAttribute('data-bw','1');var n=new Date(),nm=n.getMonth();if(nm===11||(nm===0&&n.getDate()<=14))d.classList.add('ny-season');if(sessionStorage.getItem('ntu-pl')||(document.referrer&&new URL(document.referrer).host===location.host))d.classList.add('no-pl')}catch(e){}</script>",
 		`<link rel="stylesheet" href="${asset('assets/css/style.css')}">`,
 		`<script type="application/ld+json">${JSON.stringify(ld.length > 1 ? ld : ld[0]).replace(/</g, '\\u003c')}</script>`,
 		'</head>'].filter(x => x !== null).join('\n')
@@ -332,5 +352,15 @@ write(path.join(OUT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<u
 		return `<url><loc>${site.url}${p.path === 'index.html' ? '' : p.path}</loc><lastmod>${p.lastmod}</lastmod><changefreq>${sm.changefreq}</changefreq><priority>${sm.priority}</priority></url>`
 	}).join('\n') +
 	'\n</urlset>\n')
+
+/* ---------------------------------------------------------------- redirects */
+// Removed pages (src/data/redirects.json: old file -> new URL) become tiny noindex pages that forward visitors and
+// search engines; unzipping the release over public_html overwrites the old pages on the server.
+const redirects = JSON.parse(read(path.join(SRC, 'data/redirects.json')))
+for (const [from, to] of Object.entries(redirects)) {
+	if (pages.some(p => p.file === from)) throw new Error('redirects.json: ' + from + ' is a real page')
+	const url = /^https?:/.test(to) ? to : site.url + (to === 'index.html' ? '' : to)
+	write(path.join(OUT, from), `<!DOCTYPE html>\n<html lang="uk"><head><meta charset="UTF-8"><meta name="robots" content="noindex, follow"><link rel="canonical" href="${esc(url)}"><meta http-equiv="refresh" content="0; url=${esc(url)}"><title>Сторінку перенесено</title><script>location.replace(${JSON.stringify(url)})</script></head><body><p><a href="${esc(url)}">Сторінку перенесено</a></p></body></html>\n`)
+}
 
 console.log(`Built ${pages.length} pages (${indexable.length} in sitemap) -> ${path.relative(ROOT, OUT) || '.'}`)

@@ -12,15 +12,16 @@
 }
 -->
 <main id="main">
-    <section class="page-hero">
-      <div class="container reveal">
-        <div class="breadcrumb"><a href="index.html">Головна</a>› Студентське життя</div>
-        <h1>Студентське життя</h1>
-        <p class="lead">Навчання - це лише частина шляху. Твоя особистість гартується на хакатонах, у спортивних
-          секціях, на творчих фестивалях і в студентських проєктах. Тут - реальні фото кампусу,
-          соцмережі університету та відео про те, як усе відбувається насправді.</p>
-      </div>
-    </section>
+    <section class="xp-hero">
+<div class="container">
+<div class="breadcrumb"><a href="index.html">Головна</a>› Студентське життя</div>
+<p class="ap-eyebrow">Студентам</p>
+<h1>Студентське життя</h1>
+<p class="xp-hero__sub">Хакатони, спорт, сцена й друзі на все життя.</p>
+<div class="actions ap-actions"><a class="btn btn-primary" href="#dormitories">Гуртожитки</a><button type="button" class="btn btn-secondary" data-open-chat>Відкрити чат</button></div>
+<div class="xp-hero__media"><img src="assets/img/first-year-day-05.jpg" alt="Студенти на сцені Дніпровської політехніки"><div class="xp-hero__chips" aria-hidden="true"><span>🏆 Спорт</span><span>🎭 Творчість</span><span>🏠 Гуртожитки</span><span>🎬 Відео</span></div></div>
+</div>
+</section>
 
     <section class="hero">
       <div class="container hero-grid">
@@ -49,25 +50,6 @@
             щоденному житті.</p>
         </div>
         <div class="grid-4">
-          <div class="card reveal">
-            <h3><svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 3 6 8h12Z" />
-                <path d="M7 8v10M11 8v10M13 8v10M17 8v10" />
-                <path d="M4 21h16" />
-              </svg>Університет</h3>
-            <p>Дізнайся про історію створення, ректорат, інститути та унікальний кампус у центрі міста.</p>
-            <a href="about.html">Читати історію →</a>
-          </div>
-          <div class="card reveal">
-            <h3><svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z" />
-                <path d="M4 5.5v15" />
-              </svg>Навчання</h3>
-            <p>Актуальні освітні програми, силабуси, доступ до індивідуальних траєкторій та сесійного розкладу.</p>
-            <a href="about.html#specialties">Переглянути спеціальності →</a>
-          </div>
           <div class="card reveal">
             <h3><svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -142,7 +124,7 @@
             <p>Щорічні ІТ-змагання, PolyTech Hack, інженерні виставки, Дні першокурсника та Студвесна в актовій залі
               головного корпусу.</p>
           </div>
-          <div class="card reveal">
+          <div class="card reveal" id="sport">
             <h3><svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="9" />
@@ -219,7 +201,7 @@
 </div>
         <p style="margin-top:14px;color:var(--muted);font-size:13.5px">Більше відео - на<a
             href="https://www.youtube.com/channel/UCxGd3_ed1r0HSPDcN3BsRqA" target="_blank" rel="noopener"> офіційному
-            YouTube-каналі</a> університету або на сторінці <a href="media.html">«Фото і відео»</a>.</p>
+            YouTube-каналі</a> університету.</p>
       </div>
     </section>
 
@@ -431,7 +413,7 @@
       <button type="button" class="lightbox__nav lightbox__nav--next" id="lightboxNext"
         aria-label="Наступне фото">›</button>
       <div class="lightbox__figure">
-        <img class="lightbox__img" id="lightboxImg" src="" alt="">
+        <img class="lightbox__img" id="lightboxImg" alt="">
         <p class="lightbox__caption" id="lightboxCaption"></p>
       </div>
     </div>

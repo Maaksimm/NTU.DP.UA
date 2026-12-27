@@ -125,7 +125,7 @@
 			text: en()
 				? 'I could not find an answer on this site. Try rephrasing the question, or open the university news.'
 				: 'Не знайшла відповіді на цьому сайті. Спробуйте переформулювати питання, або відкрийте новини університету.',
-			links: [['Платформа', 'platform.html'], ['Новини університету', 'news.html']]
+			links: [['Платформа', 'platform.html'], ['Зустрічі та події', 'events.html']]
 		}
 	}
 
@@ -146,7 +146,7 @@
 		age: 'Я зовсім молодий - з’явився у 2026 році разом з оновленою платформою World Students. А університету, до речі, вже понад 125 років: його історія почалася в 1899-му.',
 		love: ['Дякую, дуже приємно! 😊', 'Ви теж класні! 💙', 'Ох, засоромили 😊 Дякую!'],
 		rude: 'Розумію, що буває неприємно. Я намагаюся допомогти - спробуйте переформулювати питання, і я зроблю все можливе.',
-		bored: 'Нудно? Можна зазирнути в студентський чат праворуч унизу, переглянути події на events.html, фото й відео на media.html або перевірити, хто зараз у рейтингу на rating.html.',
+		bored: 'Нудно? Можна зазирнути в студентський чат праворуч унизу, переглянути події на events.html, знайти річ у «Купи-продай» на market.html або перевірити, хто зараз у рейтингу на rating.html.',
 		lazy: ['Маленький крок краще, ніж жодного: поставте таймер на 25 хвилин і просто почніть. Після - 5 хвилин відпочинку. Це техніка «Помодоро», і вона працює 🍅', 'Згадайте, навіщо ви вступили - і зробіть сьогодні хоча б одну маленьку справу для цього. Поради з підготовки є на exam-prep.html.'],
 		jokes: ['Студент на іспиті: «Можна я відповім своїми словами?» Викладач: «Можна, але бажано - правильними» 😄', 'Чому програмісти плутають Хелловін і Різдво? Бо Oct 31 = Dec 25 🎃🎄', 'Сесія - це коли за три дні вивчаєш те, що не встиг за пів року. І найдивніше - іноді виходить 😅', '- Ти готовий до іспиту?\n- Морально - так. Фізично - теж. Інтелектуально - є питання 🙂'],
 		meName: function (n) { return 'Приємно познайомитися, ' + n + '! 🙂 Чим можу допомогти?' },
@@ -166,7 +166,7 @@
 		age: 'I am very young - I appeared in 2026 with the new World Students platform. The university itself dates back to 1899.',
 		love: ['Thank you, that is very kind! 😊', 'You are great too! 💙'],
 		rude: 'I understand it can be frustrating. I am trying to help - try rephrasing the question.',
-		bored: 'Bored? Check the student chat, events.html, media.html or see who is on top at rating.html.',
+		bored: 'Bored? Check the student chat, events.html, market.html or see who is on top at rating.html.',
 		lazy: ['Set a 25-minute timer and just start, then rest for 5 minutes - the Pomodoro technique works 🍅'],
 		jokes: ['Why do programmers mix up Halloween and Christmas? Because Oct 31 = Dec 25 🎃🎄', 'An exam session is when you learn in three days what you missed in half a year 😅'],
 		meName: function (n) { return 'Nice to meet you, ' + n + '! 🙂 How can I help?' },
@@ -353,7 +353,7 @@
 	fab.setAttribute('aria-label', t('Відкрити чат з Мірандою'))
 	fab.setAttribute('aria-expanded', 'false')
 	var AVATAR = '<picture><source srcset="assets/img/miranda.webp" type="image/webp"><img src="assets/img/miranda.jpg" alt="" width="64" height="64" decoding="async"></picture>'
-	fab.innerHTML = AVATAR + '<span class="ai-fab__online" aria-hidden="true"></span>'
+	fab.innerHTML = AVATAR + '<span class="ai-fab__online" aria-hidden="true"></span><span class="ai-fab__snow" aria-hidden="true"><i>❄</i><i>✦</i><i>❄</i></span>'
 	var panel = el('section', 'ai-panel')
 	panel.hidden = true
 	panel.setAttribute('role', 'dialog')

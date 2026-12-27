@@ -1,0 +1,92 @@
+<!--
+{
+	"title": "Вакансії, стажування й проєкти для студентів - НТУ «ДП»",
+	"description": "Вакансії, стажування, підробіток і проєкти для студентів Дніпровської політехніки. Додайте вакансію або знайдіть першу роботу ще під час навчання.",
+	"page": "work",
+	"scripts": ["jobs.js"],
+	"sitemap": { "changefreq": "daily", "priority": "0.8" },
+	"breadcrumbs": [["Головна", "index.html"], ["Робота та проєкти", "work.html"]]
+}
+-->
+<main id="main">
+<section class="xp-hero">
+<div class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Головна</a><span class="crumb-sep">›</span><span aria-current="page">Робота та проєкти</span></nav>
+<p class="ap-eyebrow">Робота та проєкти</p>
+<h1>Перша робота. Ще під час навчання.</h1>
+<p class="xp-hero__sub">Вакансії, стажування й проєкти від студентів і роботодавців.</p>
+<div class="actions ap-actions"><a class="btn btn-primary" href="#vacancies">Дивитися вакансії</a><button type="button" class="btn btn-secondary" data-open-modal="jobModal">Додати вакансію</button></div>
+<div class="xp-hero__media mk-scene--work mk-scene" role="img" aria-label="Перша робота студента: портфель, ноутбук, ракета, графік зростання"><img class="mk-i mk-i--main" src="assets/art/briefcase.png" alt="" width="256" height="256"><img class="mk-i mk-i--1" src="assets/art/laptop.png" alt="" width="256" height="256"><img class="mk-i mk-i--2" src="assets/art/rocket.png" alt="" width="256" height="256"><img class="mk-i mk-i--3" src="assets/art/chart_increasing.png" alt="" width="256" height="256"><img class="mk-i mk-i--4" src="assets/art/trophy.png" alt="" width="256" height="256"><img class="mk-i mk-i--5" src="assets/art/light_bulb.png" alt="" width="256" height="256"><img class="mk-i mk-i--6" src="assets/art/spiral_calendar.png" alt="" width="256" height="256"><img class="mk-i mk-i--7" src="assets/art/necktie.png" alt="" width="256" height="256"><img class="mk-i mk-i--8" src="assets/art/money_with_wings.png" alt="" width="256" height="256"><img class="mk-i mk-i--9" src="assets/art/gear.png" alt="" width="256" height="256"><img class="mk-i mk-i--10" src="assets/art/hot_beverage.png" alt="" width="256" height="256"><img class="mk-i mk-i--11" src="assets/art/bullseye.png" alt="" width="256" height="256"><img class="mk-i mk-i--12" src="assets/art/handshake.png" alt="" width="256" height="256"><img class="mk-i mk-i--13" src="assets/art/glowing_star.png" alt="" width="256" height="256"><span class="xp-tag xp-tag--1" aria-hidden="true">💻 Junior Frontend <b>Віддалено</b></span><span class="xp-tag xp-tag--2" aria-hidden="true">🚀 Стажування QA <b>Гібрид</b></span><span class="xp-tag xp-tag--3" aria-hidden="true">☕ Підробіток <b>Вечори</b></span></div>
+</div>
+</section>
+
+<section class="xp-sec" id="vacancies" data-jobs>
+<div class="container">
+<div class="xp-head reveal"><h2>Вакансії.</h2><p>Оновлюються щохвилини. Кожне оголошення живе 60 днів.</p></div>
+<div class="jobs__bar">
+<div class="jobs__chips" role="group" aria-label="Тип оголошення"><button type="button" class="job-chip is-active" data-jobs-ty="" aria-pressed="true">Усі</button><button type="button" class="job-chip" data-jobs-ty="job" aria-pressed="false">Робота</button><button type="button" class="job-chip" data-jobs-ty="intern" aria-pressed="false">Стажування</button><button type="button" class="job-chip" data-jobs-ty="part" aria-pressed="false">Підробіток</button><button type="button" class="job-chip" data-jobs-ty="project" aria-pressed="false">Проєкти</button></div>
+<input type="search" class="jobs__q" data-jobs-q placeholder="Посада, компанія або місто" aria-label="Пошук вакансій">
+</div>
+<p class="jobs__count" data-jobs-count aria-live="polite"></p>
+<div class="jobs__list" data-jobs-list><p class="job__empty">Завантажуємо...</p></div>
+<div class="actions ap-actions"><button type="button" class="btn btn-primary" data-open-modal="jobModal">Додати вакансію</button></div>
+</div>
+</section>
+
+<section class="xp-sec xp-sec--dark">
+<div class="container">
+<div class="xp-head reveal"><p class="ap-eyebrow">Як знайти роботу</p><h2>Чотири кроки.</h2></div>
+<div class="xp-steps">
+<div class="xp-step reveal"><h3>Профіль</h3><p>Заповніть кабінет: факультет, курс, «Про мене».</p></div>
+<div class="xp-step reveal"><h3>Фільтр</h3><p>Робота, стажування, підробіток або проєкт.</p></div>
+<div class="xp-step reveal"><h3>Відгук</h3><p>Кнопка «Відгукнутися» веде прямо до роботодавця.</p></div>
+<div class="xp-step reveal"><h3>Співбесіда</h3><p>Порадьтеся в чаті зі старшокурсниками.</p></div>
+</div>
+</div>
+</section>
+
+<section class="xp-sec" id="projects">
+<div class="container">
+<div class="xp-row reveal">
+<div class="xp-row__text"><p class="ap-eyebrow">Проєктна робота</p><h2>Зберіть команду.</h2><p>Є ідея? Додайте її як проєкт - і знайдіть дизайнера, розробника чи маркетолога серед студентів.</p><div class="actions ap-actions" style="justify-content:flex-start"><button type="button" class="btn btn-primary" data-open-modal="jobModal">Додати проєкт</button><a class="btn btn-secondary" href="events.html">Хакатони</a></div></div>
+<div class="xp-row__media mk-scene--pass mk-scene" role="img" aria-label="Студентський проєкт: пазл, ідея, інструменти, команда"><img class="mk-i mk-i--main" src="assets/art/puzzle_piece.png" alt="" width="256" height="256" loading="lazy"><img class="mk-i mk-s1" src="assets/art/light_bulb.png" alt="" width="256" height="256" loading="lazy"><img class="mk-i mk-s2" src="assets/art/hammer_and_wrench.png" alt="" width="256" height="256" loading="lazy"><img class="mk-i mk-s3" src="assets/art/handshake.png" alt="" width="256" height="256" loading="lazy"><img class="mk-i mk-s4" src="assets/art/memo.png" alt="" width="256" height="256" loading="lazy"><img class="mk-i mk-s5" src="assets/art/rocket.png" alt="" width="256" height="256" loading="lazy"><img class="mk-i mk-s6" src="assets/art/trophy.png" alt="" width="256" height="256" loading="lazy"></div>
+</div>
+<div class="xp-row xp-row--rev reveal" id="employers">
+<div class="xp-row__text"><p class="ap-eyebrow">Роботодавцям</p><h2>Шукаєте студентів?</h2><p>Розмістіть вакансію безкоштовно. Її побачать студенти всіх інститутів Політехніки.</p><div class="actions ap-actions" style="justify-content:flex-start"><button type="button" class="btn btn-primary" data-open-modal="jobModal">Розмістити вакансію</button><a class="btn btn-secondary" href="contact.html">Написати нам</a></div></div>
+<div class="xp-row__media mk-scene--meet mk-scene" role="img" aria-label="Роботодавцю: вакансія, яку побачать студенти"><img class="mk-i mk-i--main" src="assets/art/necktie.png" alt="" width="256" height="256" loading="lazy"><img class="mk-i mk-s1" src="assets/art/briefcase.png" alt="" width="256" height="256" loading="lazy"><img class="mk-i mk-s2" src="assets/art/speech_balloon.png" alt="" width="256" height="256" loading="lazy"><img class="mk-i mk-s3" src="assets/art/check_mark_button.png" alt="" width="256" height="256" loading="lazy"><img class="mk-i mk-s4" src="assets/art/memo.png" alt="" width="256" height="256" loading="lazy"><img class="mk-i mk-s5" src="assets/art/bullseye.png" alt="" width="256" height="256" loading="lazy"><img class="mk-i mk-s6" src="assets/art/chart_increasing.png" alt="" width="256" height="256" loading="lazy"></div>
+</div>
+</div>
+</section>
+
+<section class="xp-sec xp-sec--soft">
+<div class="container xp-cta reveal">
+<h2>Портфоліо.</h2>
+<p>Покажіть свої роботи - розкажіть історію успіху.</p>
+<div class="actions ap-actions"><a class="btn btn-primary" href="student-stories.html">Історії успіху</a><button type="button" class="btn btn-secondary" data-open-chat>Запитати в чаті</button></div>
+</div>
+</section>
+
+<div class="modal" id="jobModal" role="dialog" aria-modal="true" aria-labelledby="jobModalTitle" hidden>
+<div class="modal__box">
+<button type="button" class="modal__close" data-close-modal aria-label="Закрити">✕</button>
+<div class="form-head"><h3 id="jobModalTitle">Нове оголошення</h3><p>Вакансія, стажування, підробіток або проєкт.</p></div>
+<div class="jobs__gate" data-jobs-gate hidden><p></p><div class="actions ap-actions"><a class="btn btn-primary" href="login.html">Увійти</a><a class="btn btn-secondary" href="register.html">Зареєструватися</a></div></div>
+<form data-jobs-form novalidate>
+<div class="two-field-row">
+<div class="field"><label for="jb-ty">Тип<span class="required">*</span></label><select id="jb-ty" name="ty"><option value="job">Робота</option><option value="intern">Стажування</option><option value="part">Підробіток</option><option value="project">Проєкт</option></select></div>
+<div class="field"><label for="jb-fmt">Формат</label><select id="jb-fmt" name="fmt"><option value="">Не важливо</option><option value="office">В офісі</option><option value="remote">Віддалено</option><option value="hybrid">Гібрид</option></select></div>
+</div>
+<div class="field"><label for="jb-ti">Посада або назва проєкту<span class="required">*</span></label><input id="jb-ti" name="ti" type="text" maxlength="100" required placeholder="Наприклад: Junior QA, бариста, UI-дизайнер у проєкт"></div>
+<div class="two-field-row">
+<div class="field"><label for="jb-co">Компанія</label><input id="jb-co" name="co" type="text" maxlength="80" placeholder="Назва компанії або команди"></div>
+<div class="field"><label for="jb-city">Місто</label><input id="jb-city" name="city" type="text" maxlength="40" placeholder="Дніпро"></div>
+</div>
+<div class="field"><label for="jb-sal">Оплата</label><input id="jb-sal" name="sal" type="text" maxlength="40" placeholder="Наприклад: від 15 000 ₴ або волонтерство"></div>
+<div class="field"><label for="jb-d">Опис<span class="required">*</span></label><textarea id="jb-d" name="d" rows="4" maxlength="1500" required placeholder="Що робити, вимоги, графік"></textarea></div>
+<div class="field"><label for="jb-ct">Як відгукнутися<span class="required">*</span></label><input id="jb-ct" name="ct" type="text" maxlength="200" required placeholder="Посилання, @нік у Telegram або пошта"></div>
+<button class="btn btn-primary btn-primary--full" type="submit">Опублікувати</button>
+<p class="form-note-status" data-jobs-note aria-live="polite"></p>
+</form>
+</div>
+</div>
+</main>

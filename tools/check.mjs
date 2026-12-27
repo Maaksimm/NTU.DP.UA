@@ -27,7 +27,9 @@ const CYR = /[А-Яа-яІіЇїЄєҐґ]/
 const missing = new Map()
 const need = (s, where) => { s = norm(s); if (s && CYR.test(s) && !(s in dict) && !missing.has(s)) missing.set(s, where) }
 
-const pages = fs.readdirSync(DIST).filter(f => f.endsWith('.html'))
+// redirect stubs of removed pages (src/data/redirects.json) are not real pages
+const redirectStubs = new Set(Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/redirects.json'), 'utf8'))))
+const pages = fs.readdirSync(DIST).filter(f => f.endsWith('.html') && !redirectStubs.has(f))
 const titles = new Map()
 for (const f of pages) {
 	const html = fs.readFileSync(path.join(DIST, f), 'utf8')

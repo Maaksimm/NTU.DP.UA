@@ -557,9 +557,10 @@
 	var lessonsLoadedFor = null
 	A.onChange(function (u) {
 		if (!u) return
-		var tch = u.role === 't'
+		var va = A.viewAs ? A.viewAs() : ''
+		var tch = va ? va === 't' : u.role === 't'
 		if (roleLine) {
-			roleLine.textContent = roleText(u.role, u.subj, u.roleReq)
+			roleLine.textContent = va ? roleText(va, va === 't' ? u.subj : '', null) : roleText(u.role, u.subj, u.roleReq)
 			var ab = A.authorBadge && A.authorBadge(u.uid)
 			if (ab) { roleLine.appendChild(document.createTextNode(' ')); roleLine.appendChild(ab) }
 		}

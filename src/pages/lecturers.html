@@ -1,0 +1,50 @@
+<!--
+{
+	"title": "Про викладачів - World Students",
+	"description": "Викладачі Дніпровської політехніки на платформі World Students: предмети, оцінки й відгуки студентів, особисті повідомлення.",
+	"page": "lecturers",
+	"scripts": ["lecturers.js"],
+	"breadcrumbs": [["Головна", "index.html"], ["Студентам", "student-life.html"], ["Про викладачів", "lecturers.html"]]
+}
+-->
+<main id="main">
+<section class="xp-hero">
+<div class="container">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Головна</a><span class="crumb-sep">›</span><span aria-current="page">Про викладачів</span></nav>
+<p class="ap-eyebrow">Викладачі</p>
+<h1>Знай свого викладача.</h1>
+<p class="xp-hero__sub">Предмет, оцінка й чесні відгуки студентів. І можна написати напряму.</p>
+<div class="actions ap-actions"><a class="btn btn-primary" href="#list">Усі викладачі</a><a class="btn btn-secondary" href="rating.html">Рейтинг</a></div>
+<div class="xp-hero__media"><img src="assets/img/nmu-classroom.jpg" alt="Заняття в аудиторії Дніпровської політехніки"><div class="xp-hero__chips" aria-hidden="true"><span>📚 Предмет</span><span>★ Оцінка</span><span>💬 Відгуки</span><span>✉ Повідомлення</span></div></div>
+</div>
+</section>
+
+<section class="xp-sec" id="list" data-lect>
+<div class="container">
+<div class="xp-head reveal"><h2>Викладачі на платформі.</h2><p>Відкрийте профіль, щоб залишити відгук.</p></div>
+<div class="lect__bar" data-lect-bar hidden><input type="search" data-lect-q placeholder="Ім'я або предмет" aria-label="Пошук викладача"><span data-lect-count></span></div>
+<div class="lect__guest" data-lect-guest hidden><h3>Увійдіть, щоб побачити викладачів.</h3><p>Список і відгуки доступні зареєстрованим студентам.</p><div class="actions ap-actions"><a class="btn btn-primary" href="login.html">Увійти</a><a class="btn btn-secondary" href="register.html">Зареєструватися</a></div></div>
+<div class="lect__grid" data-lect-grid></div>
+</div>
+</section>
+
+<section class="xp-sec xp-sec--soft">
+<div class="container">
+<div class="xp-steps">
+<div class="xp-step reveal"><h3>Знайдіть</h3><p>Пошук за іменем або предметом.</p></div>
+<div class="xp-step reveal"><h3>Подивіться</h3><p>Оцінка - середнє з відгуків студентів.</p></div>
+<div class="xp-step reveal"><h3>Оцініть</h3><p>Один відгук від кожного студента, можна змінити.</p></div>
+<div class="xp-step reveal"><h3>Напишіть</h3><p>Особисте повідомлення в кабінеті.</p></div>
+</div>
+</div>
+</section>
+
+<section class="xp-sec">
+<div class="container">
+<div class="xp-row reveal">
+<div class="xp-row__text"><p class="ap-eyebrow">Для викладачів</p><h2>Ви викладач?</h2><p>Подайте заявку на роль у кабінеті. Після підтвердження ви з'явитеся в цьому списку.</p><a class="btn btn-primary" href="personal-area.html">Подати заявку</a></div>
+<div class="xp-row__media"><img src="assets/img/nmu-lab-demo.jpg" alt="Викладач проводить практичне заняття" loading="lazy"></div>
+</div>
+</div>
+</section>
+</main>
