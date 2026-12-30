@@ -13,7 +13,20 @@
 	var GIF_RE = /^\[gif:([A-Za-z0-9]{6,40})\]$/
 	// @нік у Telegram: 5-32 символи (латиниця, цифри, _), не частина email чи іншого слова
 	var MENTION_RE = /(^|[^A-Za-z0-9_@.])@([A-Za-z0-9_]{5,32})(?![A-Za-z0-9_])/g
-	function gifUrl(id) { return 'https://media.giphy.com/media/' + id + '/200w.gif' }
+	// WebP of the same GIPHY rendition is ~4x lighter than 200w.gif (2.9 MB -> 0.67 MB for some)
+	function gifUrl(id) { return 'https://media.giphy.com/media/' + id + '/200w.webp' }
+	// GIFs in the closed panel are not loaded: the hidden chat used to pull ~14 MB on every page (slow phones)
+	function lazyGif(img, id) {
+		var url = gifUrl(id)
+		if (isOpen) img.src = url
+		else img.setAttribute('data-gif-src', url)
+	}
+	function loadGifs(scope) {
+		Array.prototype.forEach.call(scope.querySelectorAll('img[data-gif-src]'), function (im) {
+			im.src = im.getAttribute('data-gif-src')
+			im.removeAttribute('data-gif-src')
+		})
+	}
 
 	var EMOJI = [
 		['Смайли', '😀 😃 😄 😁 😆 😅 🤣 😂 🙂 😉 😊 😇 🥰 😍 🤩 😘 😋 😛 😜 🤪 😎 🤓 🧐 🤔 🤨 😐 😑 🙄 😏 😴 🥱 😮 😲 😳 🥺 😢 😭 😤 😠 😡 🤯 😱 🤗 🤭 🤫 😬 🥳 🤐 🤒'],
@@ -414,7 +427,7 @@
 			b.type = 'button'
 			b.setAttribute('aria-label', t('Надіслати GIF'))
 			var im = el('img')
-			im.src = gifUrl(id)
+			lazyGif(im, id)
 			im.alt = ''
 			im.loading = 'lazy'
 			b.appendChild(im)
@@ -815,7 +828,7 @@
 			var gm = !bad && GIF_RE.exec(m.t)
 			if (gm) {
 				var gi = el('img', 'chat-gif')
-				gi.src = gifUrl(gm[1])
+				lazyGif(gi, gm[1])
 				gi.alt = 'GIF'
 				gi.loading = 'lazy'
 				b.classList.add('has-gif')
@@ -1480,6 +1493,7 @@
 		clearInterval(typingTimer)
 		typingTimer = setInterval(function () { pollTyping(); loadStats() }, 2000)
 		panel.hidden = false
+		loadGifs(panel)
 		root.classList.add('is-open')
 		unread = 0
 		badge.hidden = true

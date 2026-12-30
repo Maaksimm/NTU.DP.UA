@@ -622,7 +622,8 @@
 		})
 		gifCats.appendChild(c)
 	})
-	if (MEDIA.GIFS.length) showGifs(MEDIA.GIFS[0][1].split(' '))
+	// the picker is filled on first open, so the hidden GIFs are not downloaded with the page
+	var gifsShown = false
 
 	var row = el('div', 'chat-form__row')
 	;[attach, emojiBtn, gifBtn, input, send].forEach(function (x) { row.appendChild(x) })
@@ -631,7 +632,10 @@
 	function closePops() { emojiPop.hidden = true; gifPop.hidden = true; emojiBtn.classList.remove('is-active'); gifBtn.classList.remove('is-active') }
 	function toggle(pop, btn) { var open = pop.hidden; closePops(); if (open) { pop.hidden = false; btn.classList.add('is-active') } }
 	emojiBtn.addEventListener('click', function () { toggle(emojiPop, emojiBtn) })
-	gifBtn.addEventListener('click', function () { toggle(gifPop, gifBtn) })
+	gifBtn.addEventListener('click', function () {
+		if (!gifsShown && MEDIA.GIFS.length) { gifsShown = true; showGifs(MEDIA.GIFS[0][1].split(' ')) }
+		toggle(gifPop, gifBtn)
+	})
 	modal.addEventListener('click', function (e) {
 		if (!e.target.closest('.chat-pop') && !e.target.closest('.chat-tool--emoji') && !e.target.closest('.chat-tool--gif')) closePops()
 	})
