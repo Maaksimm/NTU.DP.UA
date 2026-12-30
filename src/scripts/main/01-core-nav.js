@@ -105,9 +105,11 @@ document.addEventListener('DOMContentLoaded', () => {
 		const height =
 			document.documentElement.scrollHeight -
 			document.documentElement.clientHeight
-		const scrolled = height > 0 ? (winScroll / height) * 100 : 0
+		// 0..1 only: above 100% (iOS bounce, page height changing while images load) the bar made the page wider
+		// than the screen for a moment, the phone zoomed out and the chat / Miranda buttons jumped up and down.
+		const scrolled = height > 0 ? Math.min(1, Math.max(0, winScroll / height)) : 0
 		const progressBar = document.getElementById('scrollProgress')
-		if (progressBar) progressBar.style.width = scrolled + '%'
+		if (progressBar) progressBar.style.transform = 'scaleX(' + scrolled + ')'
 	})
 	initContactForm()
 	initSliders()

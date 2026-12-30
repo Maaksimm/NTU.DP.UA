@@ -1,7 +1,7 @@
 /* ===== Floating chat ===== */
 .chat{position:fixed;right:22px;bottom:22px;z-index:900;font-family:Onest,sans-serif}
 .chat-fab{position:relative;display:grid;place-items:center;width:58px;height:58px;margin-left:auto;border:0;border-radius:50%;background:linear-gradient(135deg,#1a6fc4,#155aa0);color:#fff;cursor:pointer;box-shadow:0 12px 30px rgba(26,111,196,.4);transition:transform .2s}
-.chat-fab:hover{transform:translateY(-2px) scale(1.04)}
+@media(hover:hover){.chat-fab:hover{transform:translateY(-2px) scale(1.04)}}
 .chat-fab:focus-visible,.chat-send:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .chat-fab svg{width:27px;height:27px}
 .chat-fab__badge{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:#e5484d;color:#fff;font:800 12px/22px Manrope,sans-serif;text-align:center}
@@ -75,7 +75,7 @@
 .tip-card p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55}
 @media(max-width:1100px){.plan-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.plan-grid,.tips-grid{grid-template-columns:1fr}}
-@media(max-width:992px){.tips-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:641px) and (max-width:992px){.tips-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ===== Media gallery page ===== */
 .mg-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}

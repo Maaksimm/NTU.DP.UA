@@ -212,6 +212,20 @@
 	if (!/^[A-Za-z0-9_-]{1,40}$/.test(room)) room = ''
 	var rooms = {}, roomsKey = ''
 	var editing = null // повідомлення, яке зараз редагуємо
+	var replying = null // {id, n, t}: повідомлення, на яке відповідаємо (як у Telegram)
+	var REPLY_LEN = 100
+	// Цитата з бази: лише очікувана форма (id ключа RTDB, ім'я до 40, уривок до REPLY_LEN), інакше null.
+	function cleanReply(r) {
+		if (!r || typeof r !== 'object' || typeof r.id !== 'string' || !/^[-_A-Za-z0-9]{1,40}$/.test(r.id)) return null
+		return { id: r.id, n: typeof r.n === 'string' ? r.n.slice(0, 40) : '', t: typeof r.t === 'string' ? r.t.slice(0, REPLY_LEN) : '' }
+	}
+	// Уривок оригіналу для цитати: GIF - «GIF», нецензурне не цитуємо.
+	function replySnippet(m) {
+		if (GIF_RE.test(m.t)) return 'GIF'
+		if (isProfane(m.t)) return t('Повідомлення приховано')
+		var s = String(m.t || '').replace(/\s+/g, ' ').trim()
+		return s.length > REPLY_LEN ? s.slice(0, REPLY_LEN - 1) + '…' : s
+	}
 	function msgsPath() { return room ? 'chat/rm/' + room : 'chat/messages' }
 	function reactsPath() { return room ? 'chat/rr/' + room : 'chat/reactions' }
 	var lastSent = 0
@@ -453,7 +467,24 @@
 	editCancel.setAttribute('aria-label', t('Скасувати редагування'))
 	editLine.appendChild(editLabel)
 	editLine.appendChild(editCancel)
+	var replyLine = el('div', 'chat-replyline')
+	replyLine.hidden = true
+	var replyBody = el('button', 'chat-replyline__body')
+	replyBody.type = 'button'
+	replyBody.title = t('Показати повідомлення')
+	var replyWho = el('span', 'chat-replyline__who')
+	var replyText = el('span', 'chat-replyline__t')
+	replyBody.appendChild(replyWho)
+	replyBody.appendChild(replyText)
+	replyBody.addEventListener('click', function () { if (replying) jumpTo(replying.id) })
+	var replyCancel = el('button', 'chat-replyline__x', '✕')
+	replyCancel.type = 'button'
+	replyCancel.setAttribute('aria-label', t('Скасувати відповідь'))
+	replyCancel.addEventListener('click', function () { stopReply(); msgIn.focus() })
+	replyLine.appendChild(replyBody)
+	replyLine.appendChild(replyCancel)
 	form.appendChild(asLine)
+	form.appendChild(replyLine)
 	form.appendChild(editLine)
 	form.appendChild(emojiPop)
 	form.appendChild(gifPop)
@@ -645,7 +676,81 @@
 		b.addEventListener('click', function (e) { e.stopPropagation(); startEdit(m) })
 		return b
 	}
+	function replyBtn(m, shownName) {
+		var b = el('button', 'chat-msg__replybtn', '↩')
+		b.type = 'button'
+		b.title = t('Відповісти')
+		b.setAttribute('aria-label', t('Відповісти на повідомлення'))
+		b.addEventListener('click', function (e) { e.stopPropagation(); startReply(m, shownName) })
+		return b
+	}
+	function startReply(m, shownName) {
+		if (!m || !m.id || /^l/.test(m.id) && backend.remote) return
+		if (editing) stopEdit()
+		replying = { id: m.id, n: String(shownName || m.n || t('Гість')).slice(0, 40), t: replySnippet(m) }
+		replyWho.textContent = t('Відповідь') + ' ' + replying.n
+		replyText.textContent = ''
+		appendRich(replyText, replying.t)
+		replyLine.hidden = false
+		msgIn.focus()
+	}
+	function stopReply() {
+		replying = null
+		replyLine.hidden = true
+	}
+	// Прокрутити до оригіналу й коротко підсвітити його; старіших за 200 останніх у стрічці немає.
+	function jumpTo(mid) {
+		var node = byMid(mid)
+		if (!node) { flash(t('Цього повідомлення вже немає в стрічці')); return }
+		node.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+		node.classList.remove('is-flash')
+		void node.offsetWidth
+		node.classList.add('is-flash')
+		setTimeout(function () { node.classList.remove('is-flash') }, 1600)
+	}
+	function quoteNode(r) {
+		var q = el('button', 'chat-quote')
+		q.type = 'button'
+		q.title = t('Показати повідомлення')
+		var bad = isProfane(r.n) || (!GIF_RE.test(r.t) && isProfane(r.t))
+		var qn = el('span', 'chat-quote__who', bad ? t('Гість') : (r.n || t('Гість')))
+		qn.style.color = colorFor(r.n || '')
+		var qt = el('span', 'chat-quote__t')
+		appendRich(qt, bad ? t('Повідомлення приховано') : (r.t || '…'))
+		q.appendChild(qn)
+		q.appendChild(qt)
+		q.addEventListener('click', function (e) { e.stopPropagation(); jumpTo(r.id) })
+		return q
+	}
+	// Свайп повідомлення вліво на телефоні - відповісти (як у Telegram).
+	var SWIPE_REPLY = 56
+	function swipeToReply(bubble, m, shownName) {
+		var x0 = 0, y0 = 0, dx = 0, active = false, horizontal = null
+		bubble.addEventListener('touchstart', function (e) {
+			if (e.touches.length !== 1 || e.target.closest('a,button')) return
+			x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; active = true; horizontal = null
+		}, { passive: true })
+		bubble.addEventListener('touchmove', function (e) {
+			if (!active) return
+			var mx = e.touches[0].clientX - x0, my = e.touches[0].clientY - y0
+			if (horizontal === null && (Math.abs(mx) > 8 || Math.abs(my) > 8)) horizontal = Math.abs(mx) > Math.abs(my)
+			if (!horizontal) return
+			dx = Math.max(-SWIPE_REPLY - 14, Math.min(0, mx))
+			bubble.style.transform = 'translateX(' + dx + 'px)'
+			bubble.classList.toggle('is-swipe-ready', dx <= -SWIPE_REPLY)
+		}, { passive: true })
+		function end() {
+			if (!active) return
+			active = false
+			bubble.style.transform = ''
+			bubble.classList.remove('is-swipe-ready')
+			if (horizontal && dx <= -SWIPE_REPLY) startReply(m, shownName)
+		}
+		bubble.addEventListener('touchend', end)
+		bubble.addEventListener('touchcancel', end)
+	}
 	function startEdit(m) {
+		if (replying) stopReply()
 		editing = m
 		editLine.hidden = false
 		msgIn.value = m.t
@@ -705,6 +810,8 @@
 				who.appendChild(ab)
 			}
 			b.appendChild(who)
+			var rq = cleanReply(m.r)
+			if (rq) b.appendChild(quoteNode(rq))
 			var gm = !bad && GIF_RE.exec(m.t)
 			if (gm) {
 				var gi = el('img', 'chat-gif')
@@ -754,11 +861,13 @@
 				ed.title = t('Змінено') + ' ' + fmt(m.e)
 				meta.appendChild(ed)
 			}
+			if (m.id && !bad && myUid()) meta.appendChild(replyBtn(m, shownName))
 			if (mine && m.id && !bad && !GIF_RE.test(m.t) && (backend.remote || backend.edit)) meta.appendChild(editBtn(m))
 			var roomOwner = room && rooms[room] && rooms[room].o === myUid()
 			if ((chatAdmin || roomOwner) && backend.remote && m.id) meta.appendChild(adminDelete(m))
 			else if (!mine && !room && backend.remote && m.id && window.NTU_AUTH && window.NTU_AUTH.user) meta.appendChild(reportBtn(m))
 			b.appendChild(meta)
+			if (!bad && m.id && myUid()) swipeToReply(b, m, shownName)
 			if (!bad) {
 				var addR = el('button', 'chat-msg__add')
 				addR.type = 'button'
@@ -1010,7 +1119,7 @@
 					if (path !== msgsPath()) return [] // поки вантажили, перейшли в іншу групу
 					return Object.keys(data || {}).map(function (k) {
 						var v = data[k]
-						return { id: k, n: v.n, t: v.t, ts: v.ts, u: v.u, e: typeof v.e === 'number' ? v.e : 0 }
+						return { id: k, n: v.n, t: v.t, ts: v.ts, u: v.u, e: typeof v.e === 'number' ? v.e : 0, r: cleanReply(v.r) }
 					})
 				})
 			},
@@ -1020,7 +1129,7 @@
 					return fetch(DB + '/' + msgsPath() + '.json' + (token ? '?auth=' + encodeURIComponent(token) : ''), {
 						method: 'POST',
 						headers: { 'Content-Type': 'application/json' },
-						body: JSON.stringify({ n: m.n, t: m.t, ts: m.ts, u: m.u })
+						body: JSON.stringify(m.r ? { n: m.n, t: m.t, ts: m.ts, u: m.u, r: m.r } : { n: m.n, t: m.t, ts: m.ts, u: m.u })
 					})
 				}).then(function (r) {
 					if (!r.ok) throw new Error(r.status)
@@ -1070,7 +1179,7 @@
 			save: function (m) {
 				var all = []
 				try { all = JSON.parse(ls(KEY_MSGS) || '[]') } catch (e) {}
-				all.push({ id: m.id, n: m.n, t: m.t, ts: m.ts, u: m.u })
+				all.push({ id: m.id, n: m.n, t: m.t, ts: m.ts, u: m.u, r: m.r || null })
 				ls(KEY_MSGS, JSON.stringify(all.slice(-500)))
 				return Promise.resolve(m.id)
 			},
@@ -1189,6 +1298,7 @@
 		room = id
 		try { id ? sessionStorage.setItem(KEY_ROOM, id) : sessionStorage.removeItem(KEY_ROOM) } catch (e) {}
 		stopEdit()
+		stopReply()
 		messages = []
 		seen = {}
 		reacts = {}
@@ -1553,9 +1663,11 @@
 		if (Date.now() - lastSent < 2000) { note.textContent = t('Не так швидко - зачекайте секунду'); return Promise.resolve(false) }
 		lastSent = Date.now()
 		var m = { n: name.slice(0, 40), t: text.slice(0, MAX_LEN), ts: Date.now(), u: u.uid, id: 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) }
+		if (replying) m.r = { id: replying.id, n: replying.n, t: replying.t }
 		send.disabled = true
 		return backend.save(m).then(function (id) {
 			m.id = id || m.id
+			if (m.r) stopReply()
 			stopTyping()
 			add([m])
 			list.scrollTop = list.scrollHeight
